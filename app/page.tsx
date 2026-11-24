@@ -1,25 +1,25 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import IntegrationsTicker from "@/components/IntegrationsTicker";
-import BentoSection from "@/components/BentoSection";
+import MetricsRow from "@/components/MetricsRow";
+import ThreePillars from "@/components/ThreePillars";
+import DunaModules from "@/components/DunaModules";
+import DunaTestimonial from "@/components/DunaTestimonial";
 import StoreSection from "@/components/StoreSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
-import FaqSection from "@/components/FaqSection";
-import CtaSection from "@/components/CtaSection";
+import DunaCta from "@/components/DunaCta";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#0B0909] selection:bg-[#7522E8] selection:text-white">
+    <main className="min-h-screen flex flex-col bg-[#FAFAF9] text-[#1C1917] selection:bg-[#1C1917] selection:text-white font-sans">
       <Navbar />
       <Hero />
-      <IntegrationsTicker />
-      <BentoSection />
+      <MetricsRow />
+      <ThreePillars />
+      <DunaModules />
+      <DunaTestimonial />
       <StoreSection />
-      <TestimonialsSection />
-      <FaqSection />
-      <CtaSection />
+      <DunaCta />
       <ContactSection />
       <Footer />
     </main>

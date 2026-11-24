@@ -3,37 +3,22 @@
 @tailwind utilities;
 
 :root {
-  --bg: #FAF9F6;
-  --fg: #0B0909;
+  --bg: #FAFAF9;
+  --fg: #1C1917;
 }
 
 body {
   background-color: var(--bg);
   color: var(--fg);
-  font-family: 'Figtree', sans-serif;
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   letter-spacing: -0.015em;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle lookfor-style grid line background */
-.lookfor-grid {
-  background-size: 60px 60px;
+/* Subtle architectural grid pattern */
+.duna-grid {
+  background-size: 48px 48px;
   background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
-}
-
-/* Smooth marquee animation for integrations ticker */
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 30s linear infinite;
-}
-.animate-marquee:hover {
-  animation-play-state: paused;
+    linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
 }

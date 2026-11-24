@@ -1,7 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import MetricsRow from "@/components/MetricsRow";
-import ThreePillars from "@/components/ThreePillars";
 import DunaModules from "@/components/DunaModules";
 import IntegrationsSection from "@/components/IntegrationsSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
@@ -18,7 +17,6 @@ export default function HomePage() {
       <Navbar />
       <Hero />
       <MetricsRow />
-      <ThreePillars />
       <DunaModules />
       <IntegrationsSection />
       <TestimonialsSection />

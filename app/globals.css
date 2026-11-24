@@ -3,41 +3,25 @@
 @tailwind utilities;
 
 :root {
-  --bg: #0B0C0E;
-  --fg: #F4F4F0;
+  --bg: #FFFFFF;
+  --fg: #0F172A;
 }
 
 body {
   background-color: var(--bg);
   color: var(--fg);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Machine Blueprint Grid - Crisp, subtle, non-distracting */
-.blueprint-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-  background-size: 20px 20px;
+/* Subtle architectural dot grid */
+.studio-grid {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-/* Industrial Precision Ruler Border */
-.ruler-border {
-  border-image: repeating-linear-gradient(
-    90deg,
-    #262A33,
-    #262A33 9px,
-    #363B47 10px,
-    #262A33 11px,
-    #262A33 20px
-  ) 1;
-}
-
-/* Tactile Machine Button feel */
-.btn-tactile {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 2px 4px rgba(0, 0, 0, 0.4);
-}
-.btn-tactile:active {
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
-  transform: translateY(1px);
+/* Crisp hairline borders */
+.hairline-border {
+  border: 1px solid #E2E8F0;
 }

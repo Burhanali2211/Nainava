@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nainava | Physical & Digital Engineering Lab",
-  description: "Custom software, Arduino/ESP32/Raspberry Pi hardware, 3D printing, laser cutting, and electronics store based in Kashmir, India.",
+  title: "Nainava | Software & Hardware Engineering Studio",
+  description: "Custom software, web applications, IoT systems, 3D printing, and digital products engineered in Srinagar, Kashmir.",
 };
 
 export default function RootLayout({
@@ -12,8 +12,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
-      <body className="bg-brand-dark text-slate-100 min-h-screen antialiased selection:bg-brand-accent selection:text-black">
+    <html lang="en" className="scroll-smooth">
+      <body className="bg-white text-slate-900 min-h-screen antialiased selection:bg-slate-900 selection:text-white">
         {children}
       </body>
     </html>

@@ -8,24 +8,23 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // High-end Industrial Hardware Palette (Teenage Engineering / Dieter Rams vibe)
-        canvas: {
-          base: '#0B0C0E',      // Deep matte graphite
-          surface: '#121417',   // Tactile chassis dark
-          raised: '#1A1D23',    // Elevated modular block
-          border: '#262A33',    // Precision machine edge
-          borderLight: '#363B47'
-        },
-        accent: {
-          orange: '#FF5C00',    // Signal Safety Orange (industrial tactile trigger)
-          yellow: '#FFB800',    // Caution Yellow
-          bone: '#F4F4F0',      // Off-white / Bone chassis
-          muted: '#8E95A5'      // Muted technical slate
+        studio: {
+          bg: '#FFFFFF',
+          surface: '#F8FAFC',
+          card: '#FFFFFF',
+          border: '#E2E8F0',
+          borderSubtle: '#F1F5F9',
+          textMain: '#0F172A',
+          textMuted: '#64748B',
+          textSubtle: '#94A3B8',
+          accent: '#0284C7',     // Precision Tech Blue
+          accentHover: '#0369A1',
+          dark: '#0F172A'
         }
       },
       fontFamily: {
+        sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
-        sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
       }
     },
   },

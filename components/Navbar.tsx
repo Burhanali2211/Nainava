@@ -1,72 +1,66 @@
 "use client";
 
 import React, { useState } from "react";
-import { MessageSquare, Phone, Terminal, Menu, X } from "lucide-react";
-import { WHATSAPP_NUMBER, COMPANY_PHONE, WORKSHOP_LOCATION } from "@/lib/data";
+import { MessageSquare, Phone, ArrowUpRight, Menu, X } from "lucide-react";
+import { WHATSAPP_NUMBER, COMPANY_PHONE } from "@/lib/data";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#0B0C0E]/95 backdrop-blur-md border-b border-[#262A33]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-20">
           
-          {/* Brand Mark */}
-          <div className="flex items-center space-x-3">
-            <a href="#" className="flex items-center space-x-2.5">
-              <span className="w-7 h-7 bg-[#FF5C00] text-black font-mono font-black flex items-center justify-center text-sm rounded-sm">
-                N
+          {/* Brand */}
+          <a href="#" className="flex items-center gap-2.5">
+            <span className="w-7 h-7 bg-slate-900 text-white font-mono font-bold flex items-center justify-center text-xs rounded">
+              N
+            </span>
+            <div className="flex flex-col">
+              <span className="text-base font-semibold tracking-tight text-slate-900 font-sans">
+                Nainava
               </span>
-              <div className="flex flex-col">
-                <span className="text-base font-bold tracking-tight text-[#F4F4F0] font-mono">
-                  NAINAVA
-                </span>
-                <span className="text-[10px] text-[#8E95A5] font-mono tracking-wider">
-                  LAB-01 // SRINAGAR
-                </span>
-              </div>
-            </a>
-          </div>
+              <span className="text-[10px] text-slate-500 font-mono">
+                Srinagar, Kashmir
+              </span>
+            </div>
+          </a>
 
-          {/* Machine Menu Links */}
-          <nav className="hidden md:flex items-center space-x-6 text-xs font-mono text-[#8E95A5]">
-            <a href="#services" className="hover:text-[#F4F4F0] transition-colors">
-              [ 01_CAPABILITIES ]
-            </a>
-            <a href="#estimator" className="hover:text-[#F4F4F0] transition-colors text-[#F4F4F0]">
-              [ 02_COST_CALCULATOR ]
-            </a>
-            <a href="#store" className="hover:text-[#F4F4F0] transition-colors">
-              [ 03_HARDWARE_PARTS ]
-            </a>
-            <a href="#use-cases" className="hover:text-[#F4F4F0] transition-colors">
-              [ 04_REGIONAL_WORK ]
-            </a>
-            <a href="#contact" className="hover:text-[#F4F4F0] transition-colors">
-              [ 05_CONTACT ]
-            </a>
+          {/* Navigation */}
+          <nav className="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+            <a href="#software" className="hover:text-slate-900 transition-colors">Software & Apps</a>
+            <a href="#hardware" className="hover:text-slate-900 transition-colors">IoT & Hardware</a>
+            <a href="#fabrication" className="hover:text-slate-900 transition-colors">3D & Fabrication</a>
+            <a href="#store" className="hover:text-slate-900 transition-colors">Store</a>
+            <a href="#contact" className="hover:text-slate-900 transition-colors">Contact</a>
           </nav>
 
-          {/* Action Button */}
-          <div className="hidden sm:flex items-center space-x-3">
+          {/* Direct CTA */}
+          <div className="hidden sm:flex items-center gap-3">
             <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Nainava Lab, I want to discuss an engineering project.")}`}
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Nainava, I want to discuss a software/hardware project.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1A1D23] hover:bg-[#262A33] text-[#F4F4F0] border border-[#363B47] text-xs font-mono rounded-sm transition-all btn-tactile"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-all"
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span>WHATSAPP WORKSHOP</span>
+              <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
+              <span>WhatsApp</span>
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-all"
+            >
+              <span>Start a Project</span>
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center">
+          {/* Mobile Toggle */}
+          <div className="md:hidden">
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="p-1.5 text-[#8E95A5] hover:text-white border border-[#262A33] rounded-sm"
-              aria-label="Toggle navigation"
+              className="p-2 text-slate-600 hover:text-slate-900"
+              aria-label="Toggle menu"
             >
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -76,50 +70,21 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {menuOpen && (
-        <div className="md:hidden bg-[#121417] border-b border-[#262A33] px-4 py-4 space-y-3 font-mono text-xs">
-          <a
-            href="#services"
-            onClick={() => setMenuOpen(false)}
-            className="block py-1.5 text-[#8E95A5] hover:text-white"
-          >
-            01 // CAPABILITIES
-          </a>
-          <a
-            href="#estimator"
-            onClick={() => setMenuOpen(false)}
-            className="block py-1.5 text-white"
-          >
-            02 // COST CALCULATOR
-          </a>
-          <a
-            href="#store"
-            onClick={() => setMenuOpen(false)}
-            className="block py-1.5 text-[#8E95A5] hover:text-white"
-          >
-            03 // HARDWARE STORE
-          </a>
-          <a
-            href="#use-cases"
-            onClick={() => setMenuOpen(false)}
-            className="block py-1.5 text-[#8E95A5] hover:text-white"
-          >
-            04 // REGIONAL WORK
-          </a>
-          <a
-            href="#contact"
-            onClick={() => setMenuOpen(false)}
-            className="block py-1.5 text-[#8E95A5] hover:text-white"
-          >
-            05 // WORKSHOP CONTACT
-          </a>
-          <div className="pt-2 border-t border-[#262A33]">
+        <div className="md:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-3 text-sm font-medium text-slate-700">
+          <a href="#software" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-slate-900">Software & Apps</a>
+          <a href="#hardware" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-slate-900">IoT & Hardware</a>
+          <a href="#fabrication" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-slate-900">3D & Fabrication</a>
+          <a href="#store" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-slate-900">Products & Store</a>
+          <a href="#contact" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-slate-900">Contact Us</a>
+          <div className="pt-3 border-t border-slate-100">
             <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Nainava Lab, I want to discuss a project.")}`}
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Nainava, I want to discuss a project.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="block text-center py-2 bg-[#FF5C00] text-black font-bold rounded-sm"
+              className="flex items-center justify-center gap-2 py-2.5 bg-slate-900 text-white rounded-md text-xs font-semibold"
             >
-              CHAT ON WHATSAPP
+              <MessageSquare className="w-3.5 h-3.5" />
+              <span>Chat on WhatsApp</span>
             </a>
           </div>
         </div>

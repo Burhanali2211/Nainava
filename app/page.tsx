@@ -4,6 +4,7 @@ import IntegrationsTicker from "@/components/IntegrationsTicker";
 import BentoSection from "@/components/BentoSection";
 import StoreSection from "@/components/StoreSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import FaqSection from "@/components/FaqSection";
 import CtaSection from "@/components/CtaSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
@@ -17,6 +18,7 @@ export default function HomePage() {
       <BentoSection />
       <StoreSection />
       <TestimonialsSection />
+      <FaqSection />
       <CtaSection />
       <ContactSection />
       <Footer />

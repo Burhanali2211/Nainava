@@ -40,30 +40,26 @@ export default function ThreePillars() {
           </p>
         </div>
 
-        {/* 3 Pillars Window Frame Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* 3 Pillars Clean Architecture Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {PILLARS.map((p, idx) => {
             const Icon = p.icon;
             return (
               <div
                 key={idx}
-                className="bg-[#FAFAF9] rounded-2xl border border-[#D6D3D1] shadow-sm overflow-hidden flex flex-col justify-between transition-all hover:border-[#A8A29E]"
+                className="group bg-[#FAFAF9] rounded-2xl sm:rounded-3xl border border-[#E7E5E4] p-8 sm:p-9 shadow-sm flex flex-col justify-between transition-all duration-300 hover:shadow-md hover:border-[#D6D3D1] hover:bg-white"
               >
-                {/* Window Chrome Header */}
-                <div className="h-9 px-4 bg-[#F5F5F4] border-b border-[#E7E5E4] flex items-center justify-between text-[11px] font-mono text-[#78716C]">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#D6D3D1]"></span>
-                    <span className="w-2 h-2 rounded-full bg-[#D6D3D1]"></span>
+                <div>
+                  <div className="flex items-center justify-between mb-8">
+                    <div className="w-11 h-11 rounded-2xl bg-white border border-[#E7E5E4] flex items-center justify-center text-[#1C1917] shadow-sm group-hover:scale-105 transition-transform">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#78716C]">
+                      {p.tag}
+                    </span>
                   </div>
-                  <span>{p.tag}</span>
-                </div>
 
-                {/* Window Body */}
-                <div className="p-7">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-[#E7E5E4] flex items-center justify-center text-[#1C1917] mb-6 shadow-2xs">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-[#1C1917] mb-2 leading-snug">
+                  <h3 className="text-xl font-semibold text-[#1C1917] mb-3 leading-snug">
                     {p.title}
                   </h3>
                   <p className="text-sm text-[#78716C] leading-relaxed">

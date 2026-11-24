@@ -5,19 +5,19 @@ import { WHATSAPP_NUMBER } from "@/lib/data";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-white pt-24 sm:pt-36 lg:pt-48 pb-16 sm:pb-24">
+    <section className="relative bg-white pt-20 sm:pt-24 pb-8 sm:pb-16 flex flex-col items-center">
       
-      {/* Full Artwork Background - Fitted naturally without cropping or artificial zoom */}
-      <div className="absolute top-0 inset-x-0 w-full flex justify-center pointer-events-none select-none z-0">
+      {/* Full Artwork Image - Rendered in full with zero cropping and natural white bottom blend */}
+      <div className="w-full max-w-[1536px] mx-auto pointer-events-none select-none flex justify-center">
         <img
           src="/images/duna/hero-artwork.webp"
           alt="Duna Landscape Painting Artwork"
-          className="w-full max-w-[1920px] h-auto object-contain object-top"
+          className="w-full h-auto object-contain block"
         />
       </div>
 
-      {/* Floating Center Hero Content matching Duna Reference */}
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-24 sm:pt-32 lg:pt-44">
+      {/* Floating Center Hero Content - Positioned over the lower white dissolve */}
+      <div className="relative z-10 -mt-28 sm:-mt-44 md:-mt-56 lg:-mt-72 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         
         {/* Floating Translucent Pill Badge in lake reflection area */}
         <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-black/60 hover:bg-black/75 backdrop-blur-md text-white text-xs font-medium mb-6 transition-colors shadow-sm cursor-pointer border border-white/10">

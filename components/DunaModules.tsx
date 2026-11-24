@@ -9,7 +9,6 @@ const MODULES = [
     tag: "MODULE 01 // DIGITAL PLATFORMS",
     title: "Drive revenues with bespoke software & web applications",
     desc: "Fast, high-converting digital storefronts, billing engines, and mobile portals designed to operate seamlessly across Kashmir and India.",
-    windowTitle: "nainava.app / customer-onboarding",
     bullets: [
       "Sub-second load times on mobile 4G networks",
       "Direct WhatsApp order dispatch and customer confirmations",
@@ -22,7 +21,6 @@ const MODULES = [
     tag: "MODULE 02 // IOT INFRASTRUCTURE",
     title: "Automate monitoring with ESP32 & Arduino hardware",
     desc: "From freezing cold warnings in agricultural apple storage to automated water controllers, we build circuits that directly trigger phone alerts.",
-    windowTitle: "esp32-gateway.local / telemetry-feed",
     bullets: [
       "Industrial sensor channels: temperature, humidity, and liquid level",
       "Instant WhatsApp webhook triggers without third-party fees",
@@ -35,7 +33,6 @@ const MODULES = [
     tag: "MODULE 03 // RAPID FABRICATION",
     title: "Sub-millimeter 3D printing & precision laser milling",
     desc: "Fabricate snap-fit electronic casings, laser-engraved acrylic display stands, and replacement mechanical parts locally in 24 to 48 hours.",
-    windowTitle: "fabrication-cad.cam / toolpath-inspector",
     bullets: [
       "Materials: PLA+, PETG (75°C heat-resistant), optical resin",
       "Dimensional tolerances verified at ±0.12mm",
@@ -48,8 +45,8 @@ const MODULES = [
 
 export default function DunaModules() {
   return (
-    <section id="modules" className="py-20 sm:py-28 bg-white border-b border-[#E7E5E4]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+    <section id="modules" className="py-24 sm:py-32 lg:py-36 bg-white border-b border-[#E7E5E4]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-28 sm:space-y-36">
         
         {MODULES.map((mod, idx) => {
           const isEven = idx % 2 === 1;
@@ -57,7 +54,7 @@ export default function DunaModules() {
           return (
             <div
               key={idx}
-              className={`grid grid-cols-1 lg:grid-cols-12 gap-12 items-center ${
+              className={`grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center ${
                 isEven ? "lg:flex-row-reverse" : ""
               }`}
             >
@@ -97,36 +94,20 @@ export default function DunaModules() {
                 </div>
               </div>
 
-              {/* Duna Window-Like Frame (7 cols) */}
+              {/* Aesthetic Artwork Showcase Canvas (7 cols) */}
               <div className={`lg:col-span-7 ${isEven ? "lg:order-1" : ""}`}>
-                <div className="rounded-2xl border border-[#D6D3D1] bg-white shadow-sm overflow-hidden transition-all hover:border-[#A8A29E]">
+                <div className="group relative rounded-3xl overflow-hidden bg-[#FAFAF9] border border-[#E7E5E4] shadow-[0_20px_50px_rgba(28,25,23,0.07)] transition-all duration-500 hover:shadow-[0_28px_60px_rgba(28,25,23,0.12)] hover:border-[#D6D3D1]">
                   
-                  {/* macOS Style Window Frame Top Bar */}
-                  <div className="h-10 px-4 bg-[#F5F5F4] border-b border-[#E7E5E4] flex items-center justify-between">
-                    {/* Window Controls */}
-                    <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#E7E5E4] border border-[#D6D3D1]"></span>
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#E7E5E4] border border-[#D6D3D1]"></span>
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#E7E5E4] border border-[#D6D3D1]"></span>
-                    </div>
+                  {/* Generous natural breathing canvas */}
+                  <div className="relative aspect-[16/11] sm:aspect-[16/10] w-full overflow-hidden bg-[#F5F5F4]">
+                    <img
+                      src={mod.image}
+                      alt={mod.alt}
+                      className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
 
-                    {/* Window Title / Address Bar */}
-                    <div className="px-3 py-1 rounded bg-white border border-[#E7E5E4] text-[11px] font-mono text-[#78716C] shadow-2xs">
-                      {mod.windowTitle}
-                    </div>
-
-                    <div className="w-10"></div>
-                  </div>
-
-                  {/* Window Content Canvas */}
-                  <div className="p-3 sm:p-5 bg-[#FAFAF9]">
-                    <div className="rounded-xl border border-[#E7E5E4] overflow-hidden shadow-2xs">
-                      <img
-                        src={mod.image}
-                        alt={mod.alt}
-                        className="w-full h-auto object-cover"
-                      />
-                    </div>
+                    {/* Soft gradient bottom vignette for subtle editorial depth */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent pointer-events-none opacity-40 group-hover:opacity-20 transition-opacity duration-500" />
                   </div>
 
                 </div>

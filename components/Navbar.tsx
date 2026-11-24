@@ -1,87 +1,81 @@
 "use client";
 
 import React, { useState } from "react";
-import { MessageSquare, Phone, ArrowUpRight, Menu, X } from "lucide-react";
-import { WHATSAPP_NUMBER, COMPANY_PHONE } from "@/lib/data";
+import { MessageSquare, ArrowRight, Menu, X, Sparkles } from "lucide-react";
+import { WHATSAPP_NUMBER } from "@/lib/data";
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
-          
-          {/* Brand */}
-          <a href="#" className="flex items-center gap-2.5">
-            <span className="w-7 h-7 bg-slate-900 text-white font-mono font-bold flex items-center justify-center text-xs rounded">
-              N
-            </span>
-            <div className="flex flex-col">
-              <span className="text-base font-semibold tracking-tight text-slate-900 font-sans">
-                Nainava
-              </span>
-              <span className="text-[10px] text-slate-500 font-mono">
-                Srinagar, Kashmir
-              </span>
-            </div>
+    <div className="sticky top-4 z-50 px-4 sm:px-6 max-w-5xl mx-auto">
+      <header className="bg-white/85 backdrop-blur-md border border-[#EAEAEA] rounded-full px-5 sm:px-6 py-3 flex items-center justify-between shadow-sm">
+        
+        {/* Brand Logo */}
+        <a href="#" className="flex items-center gap-2.5">
+          <span className="w-8 h-8 rounded-full bg-[#0B0909] text-white flex items-center justify-center font-bold text-xs tracking-wider">
+            N
+          </span>
+          <span className="text-base font-bold tracking-tight text-[#0B0909]">
+            nainava
+          </span>
+        </a>
+
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#6B6B6B]">
+          <a href="#solutions" className="hover:text-[#0B0909] transition-colors">Solutions</a>
+          <a href="#bento" className="hover:text-[#0B0909] transition-colors">Platform</a>
+          <a href="#hardware" className="hover:text-[#0B0909] transition-colors">Hardware Lab</a>
+          <a href="#store" className="hover:text-[#0B0909] transition-colors">Store</a>
+          <a href="#contact" className="hover:text-[#0B0909] transition-colors">Contact</a>
+        </nav>
+
+        {/* CTAs */}
+        <div className="hidden sm:flex items-center gap-2.5">
+          <a
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Nainava team, I want to discuss a project.")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#0B0909] bg-[#F5F5F7] hover:bg-[#EAEAEA] rounded-full transition-all"
+          >
+            <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
+            <span>WhatsApp</span>
           </a>
 
-          {/* Navigation */}
-          <nav className="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
-            <a href="#software" className="hover:text-slate-900 transition-colors">Software & Apps</a>
-            <a href="#hardware" className="hover:text-slate-900 transition-colors">IoT & Hardware</a>
-            <a href="#fabrication" className="hover:text-slate-900 transition-colors">3D & Fabrication</a>
-            <a href="#store" className="hover:text-slate-900 transition-colors">Store</a>
-            <a href="#contact" className="hover:text-slate-900 transition-colors">Contact</a>
-          </nav>
-
-          {/* Direct CTA */}
-          <div className="hidden sm:flex items-center gap-3">
-            <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Nainava, I want to discuss a software/hardware project.")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-all"
-            >
-              <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
-              <span>WhatsApp</span>
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-all"
-            >
-              <span>Start a Project</span>
-            </a>
-          </div>
-
-          {/* Mobile Toggle */}
-          <div className="md:hidden">
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="p-2 text-slate-600 hover:text-slate-900"
-              aria-label="Toggle menu"
-            >
-              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0B0909] hover:bg-neutral-800 rounded-full transition-all shadow-sm"
+          >
+            <span>Start a Project</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
         </div>
-      </div>
+
+        {/* Mobile toggle */}
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="md:hidden p-1.5 text-neutral-700"
+          aria-label="Toggle Navigation"
+        >
+          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+
+      </header>
 
       {/* Mobile Drawer */}
-      {menuOpen && (
-        <div className="md:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-3 text-sm font-medium text-slate-700">
-          <a href="#software" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-slate-900">Software & Apps</a>
-          <a href="#hardware" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-slate-900">IoT & Hardware</a>
-          <a href="#fabrication" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-slate-900">3D & Fabrication</a>
-          <a href="#store" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-slate-900">Products & Store</a>
-          <a href="#contact" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-slate-900">Contact Us</a>
-          <div className="pt-3 border-t border-slate-100">
+      {mobileOpen && (
+        <div className="md:hidden mt-2 p-5 bg-white border border-[#EAEAEA] rounded-3xl shadow-lg space-y-3 text-sm font-medium text-[#110909]">
+          <a href="#solutions" onClick={() => setMobileOpen(false)} className="block py-1 text-[#6B6B6B] hover:text-[#0B0909]">Solutions</a>
+          <a href="#bento" onClick={() => setMobileOpen(false)} className="block py-1 text-[#6B6B6B] hover:text-[#0B0909]">Platform</a>
+          <a href="#hardware" onClick={() => setMobileOpen(false)} className="block py-1 text-[#6B6B6B] hover:text-[#0B0909]">Hardware Lab</a>
+          <a href="#store" onClick={() => setMobileOpen(false)} className="block py-1 text-[#6B6B6B] hover:text-[#0B0909]">Store</a>
+          <a href="#contact" onClick={() => setMobileOpen(false)} className="block py-1 text-[#6B6B6B] hover:text-[#0B0909]">Contact</a>
+          <div className="pt-3 border-t border-[#EAEAEA]">
             <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Nainava, I want to discuss a project.")}`}
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Nainava team, I want to discuss a project.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 py-2.5 bg-slate-900 text-white rounded-md text-xs font-semibold"
+              className="flex items-center justify-center gap-2 py-2.5 bg-[#0B0909] text-white rounded-full text-xs font-semibold"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>Chat on WhatsApp</span>
@@ -89,6 +83,6 @@ export default function Navbar() {
           </div>
         </div>
       )}
-    </header>
+    </div>
   );
 }

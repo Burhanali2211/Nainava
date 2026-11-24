@@ -5,24 +5,24 @@ import { Plus, X } from "lucide-react";
 
 const FAQ_ITEMS = [
   {
-    q: "What kind of onboarding and support can we expect for software and custom apps?",
-    a: "Our onboarding is direct and straightforward. We design and launch your website or billing application, train your team in plain words, and provide hands-on local support via phone and WhatsApp whenever you need assistance."
+    q: "What kind of onboarding and support can we expect for custom web apps and hardware?",
+    a: "Our implementation is straightforward, and onboarding is designed to be fast. We design and launch your software or hardware prototypes within days, provide complete source code and schematics, and offer direct local phone and WhatsApp support whenever you need assistance."
   },
   {
-    q: "How fast is your 3D printing and laser cutting turnaround in Srinagar?",
-    a: "Standard 3D prints in PLA+ or PETG and laser-cut acrylic panels are completed within 24 to 48 hours. You can inspect and collect your finished parts directly at our Srinagar workshop or have them dispatched via local courier."
+    q: "How fast is Nainava's 3D printing and laser cutting turnaround in Srinagar?",
+    a: "Standard functional 3D prints (in PLA+, PETG, or ABS) and precision laser-cut acrylic panels are completed within 24 to 48 hours. You can inspect and collect your finished parts directly at our Srinagar workshop or have them dispatched via local courier across Jammu & Kashmir."
   },
   {
-    q: "Can you build custom IoT hardware that connects directly to WhatsApp or my phone?",
-    a: "Yes. We build embedded controllers using ESP32, Arduino, and Raspberry Pi that send automatic alerts, sensor thresholds (such as temperature, water levels, or security triggers), and receipts straight to WhatsApp without requiring expensive third-party subscriptions."
+    q: "Can you create custom IoT agents to trigger relays, alert via WhatsApp, or log telemetry?",
+    a: "Yes. We build embedded controllers using ESP32, STM32, and Raspberry Pi that send automatic sensor alerts (temperature thresholds, water levels, or security triggers) and receipts directly to WhatsApp without requiring expensive monthly third-party cloud subscriptions."
   },
   {
     q: "Do you build final-year engineering projects for college students?",
-    a: "Yes. We assist students from NIT Srinagar, Kashmir University, IUST, and polytechnics with genuine microcontrollers, sensor kits, custom 3D printed housings, and functional circuit testing so your demonstration is completely ready for viva."
+    a: "Yes. We assist students from NIT Srinagar, Kashmir University, SSM, IUST, and polytechnics with genuine microcontrollers, verified sensor kits, custom 3D-printed housings, and functional circuit testing so your viva demonstration is completely ready and fully functional."
   },
   {
-    q: "How does pricing and payment work for custom development?",
-    a: "We believe in transparent, upfront estimates with zero hidden fees. We provide a milestone-based roadmap: an initial advance to begin prototyping, progress review links, and the final payment upon delivery and handover."
+    q: "How does Nainava count development milestones and transparent pricing?",
+    a: "We believe in transparent, upfront estimates with zero hidden fees. We provide a milestone-based roadmap: an initial advance to begin prototyping, live progress review links, and the final payment upon delivery and handover."
   }
 ];
 
@@ -38,12 +38,12 @@ export default function FaqSection() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Title */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-14 sm:mb-16">
           <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0B0909] tracking-tight">
             Frequently Asked Questions
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#6B6B6B]">
-            Everything you need to know about our engineering process and workshop in Srinagar.
+            Clear, transparent details about our engineering process and workshop in Srinagar.
           </p>
         </div>
 
@@ -60,6 +60,7 @@ export default function FaqSection() {
                 <button
                   onClick={() => toggle(idx)}
                   className="w-full p-6 sm:p-7 text-left flex items-center justify-between gap-4 focus:outline-none"
+                  aria-expanded={isOpen}
                 >
                   <span className="text-sm sm:text-base font-bold text-[#0B0909] leading-snug">
                     {item.q}

@@ -1,131 +1,125 @@
 "use client";
 
 import React, { useState } from "react";
-import { MessageSquare, Phone, Menu, X, Cpu, Layers, Code, ShoppingBag } from "lucide-react";
-import { WHATSAPP_NUMBER, COMPANY_PHONE } from "@/lib/data";
+import { MessageSquare, Phone, Terminal, Menu, X } from "lucide-react";
+import { WHATSAPP_NUMBER, COMPANY_PHONE, WORKSHOP_LOCATION } from "@/lib/data";
 
 export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-brand-dark/95 backdrop-blur-md border-b border-brand-border">
+    <header className="sticky top-0 z-50 bg-[#0B0C0E]/95 backdrop-blur-md border-b border-[#262A33]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
+        <div className="flex items-center justify-between h-16">
           
-          {/* Logo & Operational Status */}
+          {/* Brand Mark */}
           <div className="flex items-center space-x-3">
-            <a href="#" className="flex items-center space-x-2">
-              <div className="w-9 h-9 rounded bg-brand-surface border border-brand-accent/40 flex items-center justify-center text-brand-accent font-mono font-bold text-lg glow-cyan">
+            <a href="#" className="flex items-center space-x-2.5">
+              <span className="w-7 h-7 bg-[#FF5C00] text-black font-mono font-black flex items-center justify-center text-sm rounded-sm">
                 N
-              </div>
+              </span>
               <div className="flex flex-col">
-                <span className="text-xl font-bold tracking-wider text-white">NAINAVA</span>
-                <span className="text-[10px] text-slate-400 font-mono tracking-wide flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-brand-emerald animate-pulse"></span>
-                  Workshop Active · Srinagar
+                <span className="text-base font-bold tracking-tight text-[#F4F4F0] font-mono">
+                  NAINAVA
+                </span>
+                <span className="text-[10px] text-[#8E95A5] font-mono tracking-wider">
+                  LAB-01 // SRINAGAR
                 </span>
               </div>
             </a>
           </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-300">
-            <a href="#services" className="hover:text-brand-accent transition-colors">Services</a>
-            <a href="#estimator" className="hover:text-brand-accent transition-colors flex items-center gap-1">
-              <span>Cost Estimator</span>
-              <span className="text-[10px] bg-brand-accent/20 text-brand-accent px-1.5 py-0.5 rounded font-mono">Live</span>
+          {/* Machine Menu Links */}
+          <nav className="hidden md:flex items-center space-x-6 text-xs font-mono text-[#8E95A5]">
+            <a href="#services" className="hover:text-[#F4F4F0] transition-colors">
+              [ 01_CAPABILITIES ]
             </a>
-            <a href="#store" className="hover:text-brand-accent transition-colors">Hardware Store</a>
-            <a href="#use-cases" className="hover:text-brand-accent transition-colors">Local Projects</a>
-            <a href="#process" className="hover:text-brand-accent transition-colors">How We Work</a>
+            <a href="#estimator" className="hover:text-[#F4F4F0] transition-colors text-[#F4F4F0]">
+              [ 02_COST_CALCULATOR ]
+            </a>
+            <a href="#store" className="hover:text-[#F4F4F0] transition-colors">
+              [ 03_HARDWARE_PARTS ]
+            </a>
+            <a href="#use-cases" className="hover:text-[#F4F4F0] transition-colors">
+              [ 04_REGIONAL_WORK ]
+            </a>
+            <a href="#contact" className="hover:text-[#F4F4F0] transition-colors">
+              [ 05_CONTACT ]
+            </a>
           </nav>
 
-          {/* CTA Buttons */}
+          {/* Action Button */}
           <div className="hidden sm:flex items-center space-x-3">
             <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Nainava team, I would like to discuss a project with you.")}`}
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Nainava Lab, I want to discuss an engineering project.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded text-xs font-semibold bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-600/30 transition-all glow-emerald"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1A1D23] hover:bg-[#262A33] text-[#F4F4F0] border border-[#363B47] text-xs font-mono rounded-sm transition-all btn-tactile"
             >
-              <MessageSquare className="w-3.5 h-3.5" />
-              <span>WhatsApp Direct</span>
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded text-xs font-semibold bg-brand-accent text-slate-950 hover:bg-cyan-300 transition-all"
-            >
-              <span>Get Free Quote</span>
+              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>WHATSAPP WORKSHOP</span>
             </a>
           </div>
 
-          {/* Mobile menu trigger */}
+          {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center">
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded text-slate-400 hover:text-white focus:outline-none"
-              aria-label="Toggle navigation menu"
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="p-1.5 text-[#8E95A5] hover:text-white border border-[#262A33] rounded-sm"
+              aria-label="Toggle navigation"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </div>
 
       {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-brand-surface border-b border-brand-border px-4 pt-3 pb-6 space-y-3">
+      {menuOpen && (
+        <div className="md:hidden bg-[#121417] border-b border-[#262A33] px-4 py-4 space-y-3 font-mono text-xs">
           <a
             href="#services"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-sm text-slate-200 hover:text-brand-accent"
+            onClick={() => setMenuOpen(false)}
+            className="block py-1.5 text-[#8E95A5] hover:text-white"
           >
-            Services & Capabilities
+            01 // CAPABILITIES
           </a>
           <a
             href="#estimator"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-sm text-slate-200 hover:text-brand-accent"
+            onClick={() => setMenuOpen(false)}
+            className="block py-1.5 text-white"
           >
-            Instant Cost Estimator
+            02 // COST CALCULATOR
           </a>
           <a
             href="#store"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-sm text-slate-200 hover:text-brand-accent"
+            onClick={() => setMenuOpen(false)}
+            className="block py-1.5 text-[#8E95A5] hover:text-white"
           >
-            Hardware Store & Parts
+            03 // HARDWARE STORE
           </a>
           <a
             href="#use-cases"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-sm text-slate-200 hover:text-brand-accent"
+            onClick={() => setMenuOpen(false)}
+            className="block py-1.5 text-[#8E95A5] hover:text-white"
           >
-            Local Projects & Case Studies
+            04 // REGIONAL WORK
           </a>
           <a
-            href="#process"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-sm text-slate-200 hover:text-brand-accent"
+            href="#contact"
+            onClick={() => setMenuOpen(false)}
+            className="block py-1.5 text-[#8E95A5] hover:text-white"
           >
-            How We Work
+            05 // WORKSHOP CONTACT
           </a>
-          <div className="pt-3 border-t border-brand-border flex flex-col gap-2">
+          <div className="pt-2 border-t border-[#262A33]">
             <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Nainava team, I want to discuss a project.")}`}
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Nainava Lab, I want to discuss a project.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-emerald-600 text-white font-medium text-sm"
+              className="block text-center py-2 bg-[#FF5C00] text-black font-bold rounded-sm"
             >
-              <MessageSquare className="w-4 h-4" />
-              Chat on WhatsApp
-            </a>
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-brand-card border border-brand-border text-slate-200 font-medium text-sm"
-            >
-              Contact Workshop
+              CHAT ON WHATSAPP
             </a>
           </div>
         </div>

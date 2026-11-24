@@ -2,84 +2,69 @@
 
 import React from "react";
 import { USE_CASES, WHATSAPP_NUMBER } from "@/lib/data";
-import { GraduationCap, Store, Sprout, Wrench, MessageSquare, ArrowRight } from "lucide-react";
+import { ArrowUpRight, Check, AlertCircle } from "lucide-react";
 
 export default function UseCasesSection() {
-  const getIcon = (tag: string) => {
-    switch (tag) {
-      case "Academic": return <GraduationCap className="w-5 h-5 text-brand-accent" />;
-      case "Local Business": return <Store className="w-5 h-5 text-brand-emerald" />;
-      case "Agriculture": return <Sprout className="w-5 h-5 text-brand-amber" />;
-      default: return <Wrench className="w-5 h-5 text-purple-400" />;
-    }
-  };
-
   return (
-    <section id="use-cases" className="py-20 bg-brand-dark border-b border-brand-border">
+    <section id="use-cases" className="py-16 bg-[#0B0C0E] border-b border-[#262A33]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-brand-emerald text-xs font-mono mb-4">
-            <span>Built For Real People in Kashmir</span>
-          </div>
-          <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
-            How we solve everyday problems for businesses, students, and makers.
+        {/* Header */}
+        <div className="pb-6 border-b border-[#262A33]">
+          <span className="text-[11px] font-mono tracking-widest text-[#FF5C00] uppercase font-bold block mb-2">
+            [ FIELD NOTES 04 // REAL REGIONAL DEPLOYMENTS ]
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#F4F4F0] font-sans tracking-tight">
+            Built for problems faced right here in Kashmir.
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-300">
-            We don't deal in hypothetical theories. Here are four real ways we help people right here in our valley every single week.
+          <p className="mt-2 text-xs sm:text-sm text-[#8E95A5] font-sans max-w-2xl">
+            Practical hardware and software solutions engineered for students, local businesses, agriculture, and technicians.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {USE_CASES.map((item, idx) => (
+        {/* Case Cards */}
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {USE_CASES.map((uc, i) => (
             <div
-              key={idx}
-              className="bg-brand-surface rounded-2xl border border-brand-border p-6 sm:p-7 flex flex-col justify-between hover:border-slate-600 transition-all"
+              key={i}
+              className="bg-[#121417] border border-[#262A33] p-6 rounded-sm font-mono text-xs flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-lg bg-brand-dark flex items-center justify-center border border-brand-border">
-                    {getIcon(item.tag)}
-                  </div>
-                  <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-brand-dark text-slate-400 border border-brand-border">
-                    {item.audience}
-                  </span>
+                <div className="flex items-center justify-between pb-2 mb-3 border-b border-[#262A33] text-[10px] text-[#8E95A5]">
+                  <span>CASE FILE 0{i + 1}</span>
+                  <span className="text-white font-bold">{uc.audience.toUpperCase()}</span>
                 </div>
 
-                <h3 className="text-lg sm:text-xl font-bold text-white mb-3">
-                  {item.title}
+                <h3 className="text-base font-bold text-white mb-4 font-sans">
+                  {uc.title}
                 </h3>
 
-                <div className="space-y-3 text-xs sm:text-sm text-slate-300">
-                  <div className="p-3 rounded-lg bg-brand-dark/60 border border-brand-border/70">
-                    <span className="text-[11px] font-mono uppercase text-red-400 font-bold block mb-1">
-                      The Obstacle:
-                    </span>
-                    <p>{item.problem}</p>
+                <div className="space-y-3 mb-6">
+                  <div className="p-3 bg-[#0B0C0E] border border-[#1F232B] rounded-sm">
+                    <span className="text-[10px] text-red-400 font-bold block mb-1">THE BOTTLENECK:</span>
+                    <p className="text-xs text-[#8E95A5] font-sans leading-relaxed">{uc.problem}</p>
                   </div>
 
-                  <div className="p-3 rounded-lg bg-brand-dark/60 border border-brand-border/70">
-                    <span className="text-[11px] font-mono uppercase text-brand-accent font-bold block mb-1">
-                      Our Practical Solution:
-                    </span>
-                    <p>{item.solution}</p>
+                  <div className="p-3 bg-[#0B0C0E] border border-[#1F232B] rounded-sm">
+                    <span className="text-[10px] text-[#FF5C00] font-bold block mb-1">WHAT WE ASSEMBLED:</span>
+                    <p className="text-xs text-white font-sans leading-relaxed">{uc.solution}</p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-brand-border flex items-center justify-between gap-3">
-                <span className="text-xs font-mono text-emerald-400">
-                  Result: {item.benefit}
+              <div className="pt-3 border-t border-[#262A33] flex items-center justify-between">
+                <span className="text-[11px] text-emerald-400 font-bold">
+                  OUTCOME: {uc.benefit}
                 </span>
 
                 <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Nainava, I have a requirement similar to: ${item.title}`)}`}
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Nainava, I want to discuss a project similar to: ${uc.title}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs text-brand-accent hover:underline font-mono shrink-0"
+                  className="inline-flex items-center gap-1 text-[#FF5C00] hover:underline"
                 >
-                  <span>Ask about this</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>INQUIRE</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
 

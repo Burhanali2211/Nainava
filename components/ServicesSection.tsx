@@ -2,135 +2,109 @@
 
 import React, { useState } from "react";
 import { SERVICES, ServiceItem, WHATSAPP_NUMBER } from "@/lib/data";
-import { Globe, Cpu, Printer, CheckCircle2, Clock, MessageSquare, ArrowRight } from "lucide-react";
+import { Globe, Cpu, Printer, Clock, MessageSquare, ArrowRight, Check } from "lucide-react";
 
 export default function ServicesSection() {
-  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [filter, setFilter] = useState<string>("all");
 
-  const filteredServices = activeCategory === "all" 
-    ? SERVICES 
-    : SERVICES.filter(s => s.category === activeCategory);
+  const filtered = filter === "all" ? SERVICES : SERVICES.filter(s => s.category === filter);
 
   return (
-    <section id="services" className="py-20 bg-brand-dark border-b border-brand-border">
+    <section id="services" className="py-16 bg-[#0B0C0E] border-b border-[#262A33]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-brand-accent text-xs font-mono mb-4">
-              <span>What We Build</span>
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
-              Three clear engineering capabilities under one roof.
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#262A33]">
+          <div>
+            <span className="text-[11px] font-mono tracking-widest text-[#FF5C00] uppercase font-bold block mb-2">
+              [ DIRECTORY 01 // CORE WORKSHOP CAPABILITIES ]
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#F4F4F0] font-sans tracking-tight">
+              Hardware fabrication, embedded circuits & software under one roof.
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-300">
-              No need to hire three different companies for hardware, software, and physical casings. We handle everything from the initial drawing to working delivery.
-            </p>
           </div>
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex items-center gap-1.5 p-1 bg-[#121417] border border-[#262A33] rounded-sm font-mono text-xs">
             {[
-              { id: "all", label: "All Capabilities" },
-              { id: "software", label: "Web & Apps" },
-              { id: "hardware", label: "IoT & Electronics" },
-              { id: "fabrication", label: "3D & Laser" },
-            ].map(tab => (
+              { id: "all", label: "ALL" },
+              { id: "software", label: "SOFTWARE" },
+              { id: "hardware", label: "EMBEDDED" },
+              { id: "fabrication", label: "FABRICATION" },
+            ].map(b => (
               <button
-                key={tab.id}
-                onClick={() => setActiveCategory(tab.id)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                  activeCategory === tab.id
-                    ? "bg-brand-surface text-brand-accent border border-brand-accent/40"
-                    : "bg-brand-surface/40 text-slate-400 hover:text-white border border-brand-border"
+                key={b.id}
+                onClick={() => setFilter(b.id)}
+                className={`px-3 py-1.5 rounded-sm transition-all ${
+                  filter === b.id ? "bg-[#FF5C00] text-black font-bold" : "text-[#8E95A5] hover:text-white"
                 }`}
               >
-                {tab.label}
+                {b.label}
               </button>
             ))}
           </div>
         </div>
 
-        {/* Services Cards */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {filteredServices.map(service => {
-            const isSoftware = service.category === "software";
-            const isHardware = service.category === "hardware";
-
-            return (
-              <div
-                key={service.id}
-                className="flex flex-col justify-between bg-brand-surface rounded-2xl border border-brand-border hover:border-slate-600 transition-all p-6 sm:p-7 relative group"
-              >
-                <div>
-                  {/* Category icon & turnaround */}
-                  <div className="flex items-center justify-between mb-4">
-                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                      isSoftware ? "bg-cyan-500/10 text-brand-accent" :
-                      isHardware ? "bg-amber-500/10 text-brand-amber" :
-                      "bg-emerald-500/10 text-brand-emerald"
-                    }`}>
-                      {isSoftware && <Globe className="w-5 h-5" />}
-                      {isHardware && <Cpu className="w-5 h-5" />}
-                      {!isSoftware && !isHardware && <Printer className="w-5 h-5" />}
-                    </div>
-
-                    <span className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-400 bg-brand-dark px-2.5 py-1 rounded border border-brand-border">
-                      <Clock className="w-3 h-3 text-brand-accent" />
-                      {service.turnaroundTime}
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl font-bold text-white mb-1">{service.title}</h3>
-                  <p className="text-xs text-brand-accent font-medium mb-3">{service.tagline}</p>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">{service.description}</p>
-
-                  {/* Real World Applications */}
-                  <div className="mb-6 pt-4 border-t border-brand-border/60">
-                    <span className="text-[11px] font-mono uppercase text-slate-400 tracking-wider block mb-2">
-                      Practical Examples:
-                    </span>
-                    <ul className="space-y-1.5">
-                      {service.realWorldExamples.map((ex, i) => (
-                        <li key={i} className="text-xs text-slate-300 flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-slate-500 mt-1.5 shrink-0"></span>
-                          <span>{ex}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Deliverables checklist */}
-                  <div className="pt-4 border-t border-brand-border/60 mb-6">
-                    <span className="text-[11px] font-mono uppercase text-slate-400 tracking-wider block mb-2">
-                      What You Receive:
-                    </span>
-                    <ul className="space-y-1.5">
-                      {service.deliverables.map((del, i) => (
-                        <li key={i} className="text-xs text-slate-200 flex items-center gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-brand-emerald shrink-0" />
-                          <span>{del}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+        {/* Rack units grid */}
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {filtered.map((service, idx) => (
+            <div
+              key={service.id}
+              className="bg-[#121417] border border-[#262A33] p-6 rounded-sm flex flex-col justify-between font-mono text-xs relative"
+            >
+              <div>
+                <div className="flex items-center justify-between pb-3 border-b border-[#262A33] text-[#8E95A5] text-[11px]">
+                  <span>UNIT 0{idx + 1} // {service.badge.toUpperCase()}</span>
+                  <span className="text-emerald-400">{service.turnaroundTime}</span>
                 </div>
 
-                {/* Card Action */}
-                <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Nainava, I want to discuss your service: ${service.title}`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-brand-dark hover:bg-brand-card text-white border border-brand-border text-xs font-medium transition-colors"
-                >
-                  <MessageSquare className="w-3.5 h-3.5 text-brand-accent" />
-                  <span>Ask About This on WhatsApp</span>
-                </a>
+                <h3 className="text-lg font-bold text-white mt-4 mb-1 font-sans">
+                  {service.title}
+                </h3>
+                <span className="text-[11px] text-[#FF5C00] block mb-3">
+                  {service.tagline}
+                </span>
 
+                <p className="text-xs text-[#8E95A5] leading-relaxed mb-6 font-sans">
+                  {service.description}
+                </p>
+
+                {/* Practical examples */}
+                <div className="p-3 bg-[#0B0C0E] border border-[#1F232B] rounded-sm mb-4">
+                  <span className="text-[10px] text-white font-bold block mb-1">PRACTICAL USAGE:</span>
+                  <ul className="space-y-1 text-[11px] text-[#8E95A5]">
+                    {service.realWorldExamples.map((ex, i) => (
+                      <li key={i} className="flex items-start gap-1.5">
+                        <span className="text-[#FF5C00] font-bold">›</span>
+                        <span>{ex}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Deliverables list */}
+                <div className="space-y-1.5 mb-6 text-[11px] text-[#8E95A5]">
+                  <span className="text-[10px] text-white font-bold block">INCLUDED WITH DELIVERY:</span>
+                  {service.deliverables.map((del, i) => (
+                    <div key={i} className="flex items-center gap-2">
+                      <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span>{del}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-            );
-          })}
+
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Nainava, I want to commission: ${service.title}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 bg-[#1A1D23] hover:bg-[#262A33] text-white border border-[#363B47] rounded-sm transition-all text-xs font-mono btn-tactile"
+              >
+                <MessageSquare className="w-3.5 h-3.5 text-[#FF5C00]" />
+                <span>INQUIRE VIA WHATSAPP</span>
+              </a>
+
+            </div>
+          ))}
         </div>
 
       </div>

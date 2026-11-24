@@ -1,162 +1,139 @@
 "use client";
 
 import React, { useState } from "react";
-import { MessageSquare, Phone, MapPin, Mail, Send, CheckCircle2 } from "lucide-react";
+import { MessageSquare, Phone, MapPin, Send, Check } from "lucide-react";
 import { WHATSAPP_NUMBER, COMPANY_PHONE, WORKSHOP_LOCATION } from "@/lib/data";
 
 export default function ContactSection() {
   const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [service, setService] = useState("3D Printing / Laser Cutting");
-  const [details, setDetails] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [contact, setContact] = useState("");
+  const [category, setCategory] = useState("3D Printing / Laser Cutting");
+  const [notes, setNotes] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
-    const msg = `Hello Nainava! My name is ${name} (${phone}).\nI am inquiring about: ${service}.\nDetails: ${details || "Please contact me to discuss."}`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-    setSubmitted(true);
+    const text = `[PROJECT INQUIRY - NAINAVA WORKSHOP]\n- Name: ${name}\n- Phone: ${contact}\n- Capability Needed: ${category}\n- Description: ${notes || "None provided."}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
   };
 
   return (
-    <section id="contact" className="py-20 bg-brand-dark border-b border-brand-border">
+    <section id="contact" className="py-16 bg-[#0B0C0E]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          {/* Direct Details (5 Cols) */}
-          <div className="lg:col-span-5 space-y-6">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-brand-accent text-xs font-mono mb-4">
-                <span>Direct Access</span>
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
-                Talk directly to the engineers building your project.
+          {/* Direct channels (5 cols) */}
+          <div className="lg:col-span-5 font-mono text-xs space-y-4">
+            <div className="pb-4 border-b border-[#262A33]">
+              <span className="text-[11px] font-mono tracking-widest text-[#FF5C00] uppercase font-bold block mb-2">
+                [ ACCESS 05 // WORKSHOP CONTACT CHANNELS ]
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#F4F4F0] font-sans tracking-tight">
+                Direct engineer dialogue. No customer service queues.
               </h2>
-              <p className="mt-3 text-sm text-slate-300 leading-relaxed">
-                We are based right here in Srinagar. You don't have to navigate call centers or robot chatbots. Reach out to us directly.
-              </p>
             </div>
 
-            <div className="space-y-4 pt-4">
+            <div className="p-4 bg-[#121417] border border-[#262A33] rounded-sm space-y-3">
+              <span className="text-[10px] text-[#8E95A5] block">PRIMARY MESSAGING CHANNEL</span>
               <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Nainava team, I would like to visit or discuss a project.")}`}
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Nainava Lab, I want to discuss a project.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start gap-4 p-4 rounded-xl bg-brand-surface border border-brand-border hover:border-emerald-500/50 transition-all group"
+                className="w-full flex items-center justify-between p-3 bg-[#FF5C00] hover:bg-[#ff6e1a] text-black font-bold rounded-sm transition-all btn-tactile"
               >
-                <div className="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
-                  <MessageSquare className="w-5 h-5" />
+                <div className="flex items-center gap-2">
+                  <MessageSquare className="w-4 h-4" />
+                  <span>WHATSAPP WORKSHOP</span>
                 </div>
-                <div>
-                  <span className="text-xs text-slate-400 block font-mono">Instant Chat (Fastest Response)</span>
-                  <span className="text-sm font-bold text-white group-hover:text-emerald-300">WhatsApp Our Workshop</span>
-                  <p className="text-xs text-slate-400 mt-0.5">Available 7 days a week for project discussions</p>
-                </div>
+                <span>7 DAYS // 9AM - 9PM</span>
               </a>
+            </div>
 
-              <div className="flex items-start gap-4 p-4 rounded-xl bg-brand-surface border border-brand-border">
-                <div className="w-10 h-10 rounded-lg bg-cyan-500/10 text-brand-accent flex items-center justify-center shrink-0">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-xs text-slate-400 block font-mono">Direct Phone Call</span>
-                  <span className="text-sm font-bold text-white">{COMPANY_PHONE}</span>
-                  <p className="text-xs text-slate-400 mt-0.5">Mon - Sat: 9:30 AM to 7:00 PM</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 p-4 rounded-xl bg-brand-surface border border-brand-border">
-                <div className="w-10 h-10 rounded-lg bg-amber-500/10 text-brand-amber flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-xs text-slate-400 block font-mono">Workshop Location</span>
-                  <span className="text-sm font-bold text-white">{WORKSHOP_LOCATION}</span>
-                  <p className="text-xs text-slate-400 mt-0.5">Local order pickup & parts inspection available</p>
-                </div>
+            <div className="p-4 bg-[#121417] border border-[#262A33] rounded-sm space-y-2">
+              <span className="text-[10px] text-[#8E95A5] block">DIRECT WORKSHOP VOICE LINE</span>
+              <div className="flex items-center justify-between text-white">
+                <span className="font-bold text-sm">{COMPANY_PHONE}</span>
+                <span className="text-[#8E95A5] text-[10px]">MON - SAT</span>
               </div>
             </div>
 
+            <div className="p-4 bg-[#121417] border border-[#262A33] rounded-sm space-y-2">
+              <span className="text-[10px] text-[#8E95A5] block">PHYSICAL WORKSHOP LOCATION</span>
+              <div className="text-white font-bold">
+                {WORKSHOP_LOCATION}
+              </div>
+              <span className="text-[11px] text-[#8E95A5] block">
+                Local order pickup, dimensional checking and sample review available.
+              </span>
+            </div>
           </div>
 
-          {/* Quick RFQ Form (7 Cols) */}
-          <div className="lg:col-span-7 bg-brand-surface p-6 sm:p-8 rounded-2xl border border-brand-border">
-            <h3 className="text-lg sm:text-xl font-bold text-white mb-2">
-              Send a Direct Project Inquiry
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-300 mb-6">
-              Fill in what you need below. Clicking submit will transfer your message directly into WhatsApp so you get a response in minutes.
-            </p>
+          {/* Form (7 cols) */}
+          <div className="lg:col-span-7 bg-[#121417] border border-[#262A33] p-6 rounded-sm font-mono text-xs">
+            <div className="flex items-center justify-between pb-3 border-b border-[#262A33] text-[#8E95A5] mb-6">
+              <span>COMMISSION INQUIRY DISPATCH</span>
+              <span className="text-[#FF5C00]">TERMINAL</span>
+            </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSend} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Your Name</label>
+                  <label className="block text-white font-bold mb-1">YOUR NAME</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. Tariq Ahmad"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-brand-dark border border-brand-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-accent"
+                    className="w-full p-2.5 bg-[#0B0C0E] border border-[#262A33] text-white rounded-sm focus:outline-none focus:border-[#FF5C00]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Phone / WhatsApp Number</label>
+                  <label className="block text-white font-bold mb-1">PHONE / WHATSAPP NUMBER</label>
                   <input
                     type="tel"
                     required
-                    placeholder="e.g. 9XXXXXXXXX"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-brand-dark border border-brand-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-accent"
+                    placeholder="e.g. +91 7006XXXXXX"
+                    value={contact}
+                    onChange={(e) => setContact(e.target.value)}
+                    className="w-full p-2.5 bg-[#0B0C0E] border border-[#262A33] text-white rounded-sm focus:outline-none focus:border-[#FF5C00]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">What Do You Need?</label>
+                <label className="block text-white font-bold mb-1">ENGINEERING CLASSIFICATION</label>
                 <select
-                  value={service}
-                  onChange={(e) => setService(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-brand-dark border border-brand-border text-sm text-white focus:outline-none focus:border-brand-accent"
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  className="w-full p-2.5 bg-[#0B0C0E] border border-[#262A33] text-white rounded-sm focus:outline-none focus:border-[#FF5C00]"
                 >
-                  <option value="3D Printing / Rapid Prototype">3D Printing / Rapid Prototype</option>
-                  <option value="Precision Laser Cutting / Acrylic">Precision Laser Cutting / Acrylic</option>
-                  <option value="Arduino / ESP32 / IoT Controller">Arduino / ESP32 / IoT Controller</option>
-                  <option value="Website or Shop Billing Software">Website or Shop Billing Software</option>
-                  <option value="Final-Year College Engineering Project">Final-Year College Engineering Project</option>
-                  <option value="Purchasing Hardware Components / Kits">Purchasing Hardware Components / Kits</option>
+                  <option value="3D Printing & Laser Fabrication">3D Printing & Laser Fabrication</option>
+                  <option value="Embedded Firmware (ESP32/Arduino)">Embedded Firmware (ESP32/Arduino)</option>
+                  <option value="Custom Business Website / Application">Custom Business Website / Application</option>
+                  <option value="Engineering Final-Year Project Kit">Engineering Final-Year Project Kit</option>
+                  <option value="Machine Part Reverse Engineering">Machine Part Reverse Engineering</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Brief Description of the Project or Idea</label>
+                <label className="block text-white font-bold mb-1">TECHNICAL SPECIFICATIONS / REQUIREMENTS</label>
                 <textarea
                   rows={4}
-                  placeholder="Explain what you want to achieve in plain words..."
-                  value={details}
-                  onChange={(e) => setDetails(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-brand-dark border border-brand-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-accent"
+                  placeholder="Describe dimensions, materials, or features needed..."
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  className="w-full p-2.5 bg-[#0B0C0E] border border-[#262A33] text-white rounded-sm focus:outline-none focus:border-[#FF5C00]"
                 ></textarea>
               </div>
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-brand-accent hover:bg-cyan-300 text-slate-950 font-bold text-sm transition-all"
+                className="w-full py-3 bg-[#FF5C00] hover:bg-[#ff6e1a] text-black font-bold rounded-sm transition-all btn-tactile text-xs font-mono"
               >
-                <Send className="w-4 h-4" />
-                <span>Submit & Open in WhatsApp</span>
+                SUBMIT INQUIRY STRAIGHT TO WHATSAPP
               </button>
-
-              {submitted && (
-                <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4" />
-                  <span>Connecting to WhatsApp... If it did not open, reach us directly at {COMPANY_PHONE}</span>
-                </div>
-              )}
             </form>
           </div>
 

@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 
 export default function CinemaFooter() {
   return (
@@ -36,45 +37,51 @@ export default function CinemaFooter() {
               <span className="uppercase tracking-[0.2em] text-[var(--ink)] font-semibold block">
                 Chapters
               </span>
-              <a href="#muharram" className="block hover:text-[var(--ink)] transition-colors">
+              <Link href="/muharram" className="block hover:text-[var(--ink)] transition-colors">
+                The Six Stations
+              </Link>
+              <Link href="/watch/chapter-1" className="block hover:text-[var(--ink)] transition-colors">
                 Departure from Medina
-              </a>
-              <a href="#muharram" className="block hover:text-[var(--ink)] transition-colors">
+              </Link>
+              <Link href="/watch/chapter-3" className="block hover:text-[var(--ink)] transition-colors">
                 Arrival at Nainava
-              </a>
-              <a href="#muharram" className="block hover:text-[var(--ink)] transition-colors">
+              </Link>
+              <Link href="/watch/chapter-6" className="block hover:text-[var(--ink)] transition-colors">
                 The Day of Karbala
-              </a>
+              </Link>
             </div>
 
             <div className="space-y-3">
               <span className="uppercase tracking-[0.2em] text-[var(--ink)] font-semibold block">
                 Documentaries
               </span>
-              <a href="#euphrates" className="block hover:text-[var(--ink)] transition-colors">
-                Echoes of Al-Furat
-              </a>
-              <a href="#chronicles" className="block hover:text-[var(--ink)] transition-colors">
+              <Link href="/al-furat" className="block hover:text-[var(--ink)] transition-colors">
+                The Silence of Al-Furat
+              </Link>
+              <Link href="/chronicles" className="block hover:text-[var(--ink)] transition-colors">
+                All Chronicles
+              </Link>
+              <Link href="/watch/architecture-remembrance" className="block hover:text-[var(--ink)] transition-colors">
                 Sanctuaries of Gold & Stone
-              </a>
-              <a href="#chronicles" className="block hover:text-[var(--ink)] transition-colors">
+              </Link>
+              <Link href="/watch/lanterns-tenth-night" className="block hover:text-[var(--ink)] transition-colors">
                 Lanterns of the Tenth Night
-              </a>
+              </Link>
             </div>
 
             <div className="space-y-3">
               <span className="uppercase tracking-[0.2em] text-[var(--ink)] font-semibold block">
                 Archive
               </span>
-              <a href="#archive" className="block hover:text-[var(--ink)] transition-colors">
+              <Link href="/voices" className="block hover:text-[var(--ink)] transition-colors">
                 Voices of Nainava
-              </a>
-              <a href="#chronicles" className="block hover:text-[var(--ink)] transition-colors">
+              </Link>
+              <Link href="/watch/plains-of-nainava" className="block hover:text-[var(--ink)] transition-colors">
                 Cartography of 61 AH
-              </a>
-              <a href="#archive" className="block hover:text-[var(--ink)] transition-colors">
-                Oral Elegies
-              </a>
+              </Link>
+              <Link href="/watch/stand-of-karbala" className="block hover:text-[var(--ink)] transition-colors">
+                Screening Room
+              </Link>
             </div>
 
             <div className="space-y-3">

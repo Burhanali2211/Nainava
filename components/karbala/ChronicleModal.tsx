@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { X, Play, Pause, MapPin, Clock, BookOpen } from "lucide-react";
+import Link from "next/link";
+import { X, Play, Pause, MapPin, Clock, BookOpen, ArrowUpRight } from "lucide-react";
 import { ChronicleItem } from "@/lib/karbala-data";
 
 interface ChronicleModalProps {
@@ -83,21 +84,25 @@ export default function ChronicleModal({ item, onClose }: ChronicleModalProps) {
                 {item.arabicTitle}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-4">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  href={`/watch/${item.id}`}
+                  onClick={onClose}
+                  className="inline-flex items-center gap-2.5 px-6 py-3 bg-[var(--crimson)] hover:opacity-90 text-white text-xs font-semibold uppercase tracking-[0.18em] rounded-sm transition-opacity"
+                >
+                  <Play className="w-4 h-4 fill-current" />
+                  <span>Open Screening Room</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+
                 <button
                   type="button"
                   onClick={() => setIsPlaying(!isPlaying)}
-                  className="inline-flex items-center gap-2.5 px-6 py-3 bg-[var(--crimson)] hover:opacity-90 text-white text-xs font-semibold uppercase tracking-[0.18em] rounded-sm transition-opacity"
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-white/15 hover:bg-white/25 backdrop-blur-md text-[#F5EFE6] border border-white/20 text-xs font-medium uppercase tracking-[0.16em] rounded-sm transition-colors"
                 >
-                  {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
-                  <span>{isPlaying ? "Pause Reel" : "Begin Chapter"}</span>
+                  {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                  <span>{isPlaying ? "Pause Preview" : "Preview Still"}</span>
                 </button>
-
-                {isPlaying && (
-                  <span className="text-xs uppercase tracking-[0.2em] text-[#F5EFE6]/85">
-                    Playing · 4K Archival Master
-                  </span>
-                )}
               </div>
             </div>
           </div>

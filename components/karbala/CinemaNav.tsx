@@ -1,13 +1,23 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Moon, Sun, Menu, X } from "lucide-react";
 
 interface CinemaNavProps {
-  onStartWatching: () => void;
+  onStartWatching?: () => void;
 }
 
+const NAV_LINKS = [
+  { href: "/muharram", label: "Muharram" },
+  { href: "/al-furat", label: "Al-Furat" },
+  { href: "/chronicles", label: "Chronicles" },
+  { href: "/voices", label: "Voices" },
+];
+
 export default function CinemaNav({ onStartWatching }: CinemaNavProps) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [isDark, setIsDark] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -23,6 +33,7 @@ export default function CinemaNav({ onStartWatching }: CinemaNavProps) {
     }
 
     const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -44,12 +55,12 @@ export default function CinemaNav({ onStartWatching }: CinemaNavProps) {
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
         scrolled
           ? "bg-[var(--canvas)]/92 backdrop-blur-md border-b border-[var(--hairline)] py-3.5"
-          : "bg-gradient-to-b from-black/70 via-black/30 to-transparent py-5"
+          : "bg-gradient-to-b from-black/75 via-black/35 to-transparent py-5"
       }`}
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-10 flex items-center justify-between gap-6">
         {/* Wordmark */}
-        <a href="#" className="flex items-baseline gap-3 group">
+        <Link href="/" className="flex items-baseline gap-3 group">
           <span
             className={`font-display text-xl sm:text-2xl font-bold tracking-[0.26em] transition-colors ${
               scrolled ? "text-[var(--ink)]" : "text-[#F5EFE6]"
@@ -64,7 +75,7 @@ export default function CinemaNav({ onStartWatching }: CinemaNavProps) {
           >
             نينوى
           </span>
-        </a>
+        </Link>
 
         {/* Primary Links */}
         <nav
@@ -73,18 +84,22 @@ export default function CinemaNav({ onStartWatching }: CinemaNavProps) {
             scrolled ? "text-[var(--muted)]" : "text-[#F5EFE6]/80"
           }`}
         >
-          <a href="#muharram" className="hover:text-[var(--crimson)] transition-colors">
-            Muharram
-          </a>
-          <a href="#euphrates" className="hover:text-[var(--crimson)] transition-colors">
-            Al-Furat
-          </a>
-          <a href="#chronicles" className="hover:text-[var(--crimson)] transition-colors">
-            Chronicles
-          </a>
-          <a href="#archive" className="hover:text-[var(--crimson)] transition-colors">
-            Voices
-          </a>
+          {NAV_LINKS.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`transition-colors ${
+                  isActive
+                    ? "text-[var(--crimson)] font-semibold"
+                    : "hover:text-[var(--crimson)]"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Actions */}
@@ -103,13 +118,22 @@ export default function CinemaNav({ onStartWatching }: CinemaNavProps) {
             <span className="hidden sm:inline">{isDark ? "Light" : "Dark"}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={onStartWatching}
-            className="hidden sm:inline-flex items-center px-4 py-1.5 rounded-sm bg-[var(--crimson)] hover:opacity-90 text-white text-xs font-semibold uppercase tracking-[0.16em] transition-opacity"
-          >
-            Watch
-          </button>
+          {onStartWatching ? (
+            <button
+              type="button"
+              onClick={onStartWatching}
+              className="hidden sm:inline-flex items-center px-4 py-1.5 rounded-sm bg-[var(--crimson)] hover:opacity-90 text-white text-xs font-semibold uppercase tracking-[0.16em] transition-opacity"
+            >
+              Watch
+            </button>
+          ) : (
+            <Link
+              href="/watch/stand-of-karbala"
+              className="hidden sm:inline-flex items-center px-4 py-1.5 rounded-sm bg-[var(--crimson)] hover:opacity-90 text-white text-xs font-semibold uppercase tracking-[0.16em] transition-opacity"
+            >
+              Watch
+            </Link>
+          )}
 
           <button
             type="button"
@@ -126,18 +150,26 @@ export default function CinemaNav({ onStartWatching }: CinemaNavProps) {
       {mobileOpen && (
         <div className="md:hidden bg-[var(--canvas)] border-b border-[var(--hairline)] px-6 py-6 space-y-4">
           <nav className="flex flex-col gap-4 text-xs uppercase tracking-[0.2em] text-[var(--ink)]">
-            <a href="#muharram" onClick={() => setMobileOpen(false)}>
-              Muharram
-            </a>
-            <a href="#euphrates" onClick={() => setMobileOpen(false)}>
-              Al-Furat
-            </a>
-            <a href="#chronicles" onClick={() => setMobileOpen(false)}>
-              Chronicles
-            </a>
-            <a href="#archive" onClick={() => setMobileOpen(false)}>
-              Voices
-            </a>
+            <Link href="/" onClick={() => setMobileOpen(false)}>
+              Home
+            </Link>
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className={pathname === link.href ? "text-[var(--crimson)] font-semibold" : ""}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href="/watch/stand-of-karbala"
+              onClick={() => setMobileOpen(false)}
+              className="text-[var(--crimson)] font-semibold pt-2 border-t border-[var(--hairline)]"
+            >
+              Watch Screening Room
+            </Link>
           </nav>
         </div>
       )}

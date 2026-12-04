@@ -14,18 +14,18 @@ export const metadata = {
 const PRINCIPLES = [
   {
     num: "01",
-    title: "Reverence Without Spectacle",
-    body: "Every visual frame honors Islamic artistic tradition—focusing on architecture, desert light, water, and calligraphy without depicting sacred faces.",
+    title: "Respectful Visuals",
+    body: "Every image honors Islamic tradition by focusing on architecture, desert light, water, and calligraphy without showing sacred faces.",
   },
   {
     num: "02",
-    title: "Grounded Historical Sources",
-    body: "Chronicles draw from classical historiography including al-Tabari, Abu Mikhnaf, and authenticated sermons from 61 AH.",
+    title: "Trusted History",
+    body: "Every chapter is based on well-known early history books like al-Tabari and Abu Mikhnaf, along with authentic speeches from 61 AH.",
   },
   {
     num: "03",
-    title: "Preserving Living Elegy",
-    body: "Classical Arabic, Urdu, Persian, and Kashmiri noha and marsiya verses are paired with transliteration and clear English translations for every generation.",
+    title: "Easy to Read for Everyone",
+    body: "Classic Arabic, Urdu, Persian, and Kashmiri noha lyrics are shared alongside simple Roman transliteration and clear English meaning.",
   },
 ];
 
@@ -69,10 +69,10 @@ export default function AboutPage() {
       <section className="max-w-5xl mx-auto px-5 sm:px-10 py-20 sm:py-28">
         <Reveal>
           <p className="font-editorial italic text-3xl sm:text-5xl text-[var(--ink)] leading-snug">
-            NAINAVA is a digital cinema archive dedicated to the history, sacred architecture, and poetic memory of Karbala.
+            NAINAVA is a digital home for the history, shrines, and poetry of Karbala.
           </p>
           <p className="mt-8 text-base sm:text-lg text-[var(--muted)] leading-relaxed max-w-3xl">
-            Named after the ancient Mesopotamian plain where Imam Hussain ibn Ali (AS) and his companions halted on the second of Muharram, 61 AH, this platform brings together documentary chapters, visual essays, recorded sermons, and classical noha lyrics in a calm, distraction-free reading and viewing space.
+            Named after the ancient plain where Imam Hussain ibn Ali (AS) and his companions camped on the second of Muharram, 61 AH, this site brings together clear historical chapters, visual stories, speeches, and noha lyrics in one calm, easy-to-read space.
           </p>
         </Reveal>
 

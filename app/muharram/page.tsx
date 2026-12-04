@@ -45,7 +45,7 @@ export default function MuharramPage() {
             THE ROAD TO NAINAVA
           </h1>
           <p className="mt-5 text-sm sm:text-base text-[#F5EFE6]/80 max-w-xl leading-relaxed">
-            Six historical stations tracing the caravan from the sanctuary of Medina to the burning plains of Karbala.
+            Six key stages following the caravan from the city of Medina to the open plains of Karbala.
           </p>
         </div>
       </section>

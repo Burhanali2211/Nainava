@@ -22,7 +22,7 @@ export default function EditorialArchive() {
             </h2>
           </div>
           <p className="text-sm text-[var(--muted)] max-w-md leading-relaxed">
-            Select or hover over a name to read their recorded testimony from the chronicles of Karbala.
+            Click or hover over any name to read their story and famous words from Karbala.
           </p>
         </div>
 

@@ -92,7 +92,7 @@ export default function CinemaFooter() {
                 Nainava
               </span>
               <p className="leading-relaxed">
-                A cinematic archive dedicated to the history, architecture, and moral legacy of Karbala.
+                A calm digital space sharing the history, shrines, and poetry of Karbala in plain words.
               </p>
             </div>
           </div>

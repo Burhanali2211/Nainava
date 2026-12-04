@@ -45,7 +45,7 @@ export default function AlFuratPage() {
             THE SILENCE OF AL-FURAT
           </h1>
           <p className="font-editorial italic text-2xl sm:text-3xl text-[#F5EFE6]/85 mt-4 max-w-2xl">
-            How a river sealed by four thousand horsemen became the enduring emblem of mercy and fidelity.
+            How a river blocked by four thousand soldiers became a lasting symbol of mercy and loyalty.
           </p>
 
           <div className="mt-8">

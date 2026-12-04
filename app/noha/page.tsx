@@ -80,7 +80,7 @@ export default function NohaPage() {
             NOHA & MARSIYA
           </h1>
           <p className="animate-hero-rise-delay-2 mt-4 text-sm sm:text-base text-[#F5EFE6]/80 max-w-xl leading-relaxed">
-            Classical Urdu, Arabic, and Kashmiri elegies preserved with original script, transliteration, English translation, and full-bleed lyric-image stages.
+            Read classic Urdu, Arabic, and Kashmiri nohas with original script, easy Roman reading, clear English meaning, and full-screen visuals.
           </p>
         </div>
       </section>

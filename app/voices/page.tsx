@@ -44,7 +44,7 @@ export default function VoicesPage() {
             VOICES OF NAINAVA
           </h1>
           <p className="mt-4 text-sm sm:text-base text-[#F5EFE6]/80 max-w-xl leading-relaxed">
-            The words, sermons, and enduring resolve of the household and companions who stood on the plains of Karbala.
+            The words, speeches, and steady courage of the family and friends who stood together at Karbala.
           </p>
         </div>
       </section>

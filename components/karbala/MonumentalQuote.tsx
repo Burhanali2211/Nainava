@@ -16,7 +16,7 @@ export default function MonumentalQuote() {
 
         <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-[var(--hairline)] max-w-4xl">
           <p className="font-editorial italic text-xl sm:text-2xl text-[var(--muted)]">
-            A timeless maxim of remembrance across fourteen centuries.
+            A timeless reminder remembered across fourteen hundred years.
           </p>
           <span className="text-xs uppercase tracking-[0.22em] text-[var(--muted)]">
             Nainava · 10 Muharram 61 AH

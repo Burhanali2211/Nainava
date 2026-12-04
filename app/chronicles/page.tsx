@@ -50,7 +50,7 @@ export default function ChroniclesPage() {
             CHRONICLES
           </h1>
           <p className="mt-4 text-sm sm:text-base text-[#F5EFE6]/80 max-w-xl leading-relaxed">
-            Every chapter, visual essay, and architectural study of Nainava — crafted for uninterrupted screening.
+            Watch every chapter, visual story, and history feature about Nainava in one clean place.
           </p>
         </div>
       </section>

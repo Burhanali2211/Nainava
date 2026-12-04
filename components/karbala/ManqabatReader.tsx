@@ -62,7 +62,7 @@ export default function ManqabatReader({ item }: ManqabatReaderProps) {
             {item.title}
           </h1>
 
-          <p dir="rtl" className="font-arabic text-3xl sm:text-5xl text-[#D1A954] mt-3">
+          <p dir="rtl" className="font-urdu text-3xl sm:text-4xl text-[#D1A954] mt-3 leading-[2.2]">
             {item.urduTitle}
           </p>
 
@@ -118,7 +118,7 @@ export default function ManqabatReader({ item }: ManqabatReaderProps) {
                 REFRAIN (MATLA)
               </span>
               {(scriptView === "all" || scriptView === "urdu") && (
-                <p dir="rtl" className="font-arabic text-3xl sm:text-4xl text-[var(--ink)] leading-[1.7]">
+                <p dir="rtl" className="font-urdu text-2xl sm:text-3xl text-[var(--ink)] leading-[2.4]">
                   {item.refrainUrdu}
                 </p>
               )}
@@ -145,7 +145,7 @@ export default function ManqabatReader({ item }: ManqabatReaderProps) {
                     {(scriptView === "all" || scriptView === "urdu") && (
                       <p
                         dir="rtl"
-                        className="font-arabic text-3xl sm:text-4xl text-[var(--ink)] whitespace-pre-line leading-[1.85]"
+                        className="font-urdu text-2xl sm:text-3xl text-[var(--ink)] whitespace-pre-line leading-[2.5]"
                       >
                         {stanza.urdu}
                       </p>

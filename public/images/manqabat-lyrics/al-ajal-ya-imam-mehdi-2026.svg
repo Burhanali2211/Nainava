@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#140E0C"/>
+      <stop offset="50%" stop-color="#0D0908"/>
+      <stop offset="100%" stop-color="#1A0B0B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#D1A954" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0A0807" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <rect width="900" height="1200" fill="url(#glow)"/>
+  <rect x="34" y="34" width="832" height="1132" fill="none" stroke="#D1A954" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="46" y="46" width="808" height="1108" fill="none" stroke="#D1A954" stroke-opacity="0.18" stroke-width="1"/>
+
+  <text x="450" y="102" text-anchor="middle" fill="#D1A954" font-family="Georgia, serif" font-size="16" letter-spacing="5">NAINAVA  ·  IMAM MEHDI  ·  2026</text>
+  <text x="450" y="164" text-anchor="middle" fill="#F5EFE6" font-family="Georgia, serif" font-size="38" font-weight="600">Al-Ajal Ya Imam-e-Zamana</text>
+  <text x="450" y="240" text-anchor="middle" direction="rtl" fill="#D1A954" font-family="'Noto Nastaliq Urdu', 'Amiri', serif" font-size="34">العجل یا امامِ زمانہؑ</text>
+
+  <line x1="310" y1="286" x2="590" y2="286" stroke="#D1A954" stroke-opacity="0.4" stroke-width="1"/>
+
+  <text x="450" y="362" text-anchor="middle" direction="rtl" fill="#F5EFE6" font-family="'Noto Nastaliq Urdu', 'Amiri', serif" font-size="28">پندرہ شعبان کی روشن شب، آؤ مولاؑ امامِ زماں</text>
+  <text x="450" y="418" text-anchor="middle" fill="#D1A954" font-family="Georgia, serif" font-style="italic" font-size="20">Pandrah Shaban ki roshan shab, aao Maula Imam-e-Zamaan</text>
+
+  <line x1="360" y1="458" x2="540" y2="458" stroke="#D1A954" stroke-opacity="0.25" stroke-width="1"/>
+
+  <text x="450" y="540" text-anchor="middle" direction="rtl" fill="#F5EFE6" font-family="'Noto Nastaliq Urdu', 'Amiri', serif" font-size="26">دلوں میں شمعِ امید جلے، ہر آنکھ کو ہے تیرا انتظار</text>
+  <text x="450" y="612" text-anchor="middle" direction="rtl" fill="#F5EFE6" font-family="'Noto Nastaliq Urdu', 'Amiri', serif" font-size="26">عدل اور امن کی خوشبو سے، مہک اٹھے گا یہ سارا دیار</text>
+  <text x="450" y="666" text-anchor="middle" fill="#F5EFE6" fill-opacity="0.78" font-family="Georgia, serif" font-style="italic" font-size="18">Dilon mein shama-e-ummeed jale, har aankh ko hai tera intizaar</text>
+  <text x="450" y="694" text-anchor="middle" fill="#F5EFE6" fill-opacity="0.78" font-family="Georgia, serif" font-style="italic" font-size="18">Adl aur amn ki khushboo se, mehak uthe ga yeh saara diyaar</text>
+
+  <text x="450" y="800" text-anchor="middle" direction="rtl" fill="#F5EFE6" font-family="'Noto Nastaliq Urdu', 'Amiri', serif" font-size="26">پندرہ شعبان کی پیاری رات، ہر لب پہ ہے یہی صدا</text>
+  <text x="450" y="872" text-anchor="middle" direction="rtl" fill="#F5EFE6" font-family="'Noto Nastaliq Urdu', 'Amiri', serif" font-size="26">سلام تجھ پہ امامِ زماںؑ، تجھ سے روشن ہے راہِ خدا</text>
+  <text x="450" y="926" text-anchor="middle" fill="#F5EFE6" fill-opacity="0.78" font-family="Georgia, serif" font-style="italic" font-size="18">Pandrah Shaban ki pyaari raat, har lab pe hai yahi sadaa</text>
+  <text x="450" y="954" text-anchor="middle" fill="#F5EFE6" fill-opacity="0.78" font-family="Georgia, serif" font-style="italic" font-size="18">Salaam tujh pe Imam-e-Zamaan, tujh se roshan hai raah-e-Khuda</text>
+
+  <line x1="250" y1="1065" x2="650" y2="1065" stroke="#D1A954" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="450" y="1116" text-anchor="middle" fill="#D1A954" fill-opacity="0.85" font-family="Georgia, serif" font-size="14" letter-spacing="4">NAINAVA  ·  LYRICS ARCHIVE</text>
+</svg>

@@ -12,6 +12,7 @@ module.exports = {
         display: ['"Cinzel"', "Georgia", "serif"],
         editorial: ['"Cormorant Garamond"', "Georgia", "serif"],
         arabic: ['"Amiri"', "Georgia", "serif"],
+        urdu: ['"Noto Nastaliq Urdu"', '"Amiri"', "serif"],
         sans: ['"Plus Jakarta Sans"', "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
       },
       colors: {

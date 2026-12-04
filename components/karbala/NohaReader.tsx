@@ -57,7 +57,7 @@ export default function NohaReader({ noha }: NohaReaderProps) {
             <span className="text-[10px] uppercase tracking-[0.24em] text-[#D1A954] block mb-3">
               CENTRAL REFRAIN (MATLA)
             </span>
-            <p dir="rtl" className="font-arabic text-3xl sm:text-5xl text-[#F5EFE6] leading-relaxed">
+            <p dir="rtl" className="font-urdu text-2xl sm:text-4xl text-[#F5EFE6] leading-[2.3]">
               {noha.refrainOriginal}
             </p>
             <p className="font-editorial italic text-xl sm:text-2xl text-[#D1A954] mt-3">
@@ -105,7 +105,7 @@ export default function NohaReader({ noha }: NohaReaderProps) {
                     </span>
                     <p
                       dir="rtl"
-                      className={`font-arabic text-3xl sm:text-4xl leading-[1.6] transition-colors ${
+                      className={`font-urdu text-2xl sm:text-3xl leading-[2.4] transition-colors ${
                         isFocused ? "text-[var(--crimson)]" : "text-[var(--ink)]"
                       }`}
                     >
@@ -141,7 +141,7 @@ export default function NohaReader({ noha }: NohaReaderProps) {
               </div>
 
               <div className="relative z-10 space-y-4">
-                <p dir="rtl" className="font-arabic text-3xl sm:text-4xl text-[#F5EFE6] leading-relaxed">
+                <p dir="rtl" className="font-urdu text-2xl sm:text-3xl text-[#F5EFE6] leading-[2.3]">
                   {spotlightVerse.original}
                 </p>
                 <p className="font-editorial italic text-xl text-[#D1A954]">

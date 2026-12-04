@@ -133,7 +133,7 @@ export default function NohaPage() {
             <div className="relative z-10 px-6 sm:px-14 py-8 text-center max-w-4xl mx-auto">
               <p
                 dir="rtl"
-                className="font-arabic text-3xl sm:text-5xl lg:text-6xl text-[#F5EFE6] leading-[1.45] drop-shadow"
+                className="font-urdu text-2xl sm:text-4xl lg:text-5xl text-[#F5EFE6] leading-[2.2] drop-shadow"
               >
                 {currentVerse.original}
               </p>
@@ -250,7 +250,7 @@ export default function NohaPage() {
                       </h3>
                     </button>
 
-                    <p dir="rtl" className="font-arabic text-xl sm:text-2xl text-[var(--gold)]">
+                    <p dir="rtl" className="font-urdu text-xl sm:text-2xl text-[var(--gold)] leading-[2.2]">
                       {item.refrainOriginal}
                     </p>
                     <p className="font-editorial italic text-lg text-[var(--muted)]">

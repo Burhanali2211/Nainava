@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#140E0C"/>
+      <stop offset="50%" stop-color="#0D0908"/>
+      <stop offset="100%" stop-color="#1A0B0B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#D1A954" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0A0807" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <rect width="900" height="1200" fill="url(#glow)"/>
+  <rect x="34" y="34" width="832" height="1132" fill="none" stroke="#D1A954" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="46" y="46" width="808" height="1108" fill="none" stroke="#D1A954" stroke-opacity="0.18" stroke-width="1"/>
+
+  <text x="450" y="102" text-anchor="middle" fill="#D1A954" font-family="Georgia, serif" font-size="16" letter-spacing="5">NAINAVA  ·  EID-E-GHADEER  ·  2024</text>
+  <text x="450" y="164" text-anchor="middle" fill="#F5EFE6" font-family="Georgia, serif" font-size="38" font-weight="600">Ali Maula · Khum Ka Nazara</text>
+  <text x="450" y="240" text-anchor="middle" direction="rtl" fill="#D1A954" font-family="'Noto Nastaliq Urdu', 'Amiri', serif" font-size="34">علیؑ مولا · خم کا نظارہ</text>
+
+  <line x1="310" y1="286" x2="590" y2="286" stroke="#D1A954" stroke-opacity="0.4" stroke-width="1"/>
+
+  <text x="450" y="362" text-anchor="middle" direction="rtl" fill="#F5EFE6" font-family="'Noto Nastaliq Urdu', 'Amiri', serif" font-size="28">میدانِ غدیرِ خم میں دیکھو، تاجِ ولایت سجتا ہے</text>
+  <text x="450" y="418" text-anchor="middle" fill="#D1A954" font-family="Georgia, serif" font-style="italic" font-size="20">Maidaan-e-Ghadeer-e-Khum mein dekho, taaj-e-wilaayat sajta hai</text>
+
+  <line x1="360" y1="458" x2="540" y2="458" stroke="#D1A954" stroke-opacity="0.25" stroke-width="1"/>
+
+  <text x="450" y="540" text-anchor="middle" direction="rtl" fill="#F5EFE6" font-family="'Noto Nastaliq Urdu', 'Amiri', serif" font-size="26">دھوپ تپی تھی ریت کے اوپر، حاجی سارے ٹھہر گئے</text>
+  <text x="450" y="612" text-anchor="middle" direction="rtl" fill="#F5EFE6" font-family="'Noto Nastaliq Urdu', 'Amiri', serif" font-size="26">منبرِ پالان پر آ کر، خیرالوراؐ نے ہاتھ اٹھائے</text>
+  <text x="450" y="666" text-anchor="middle" fill="#F5EFE6" fill-opacity="0.78" font-family="Georgia, serif" font-style="italic" font-size="18">Dhoop tapi thi rait ke oopar, haaji saare thehar gaye</text>
+  <text x="450" y="694" text-anchor="middle" fill="#F5EFE6" fill-opacity="0.78" font-family="Georgia, serif" font-style="italic" font-size="18">Mimbar-e-paalaan par aa kar, Khair-ul-Wara ne haath uthaye</text>
+
+  <text x="450" y="800" text-anchor="middle" direction="rtl" fill="#F5EFE6" font-family="'Noto Nastaliq Urdu', 'Amiri', serif" font-size="26">آج مکمل دین ہوا ہے، رب کی نعمت پوری ہوئی</text>
+  <text x="450" y="872" text-anchor="middle" direction="rtl" fill="#F5EFE6" font-family="'Noto Nastaliq Urdu', 'Amiri', serif" font-size="26">حکمِ خدا سے ہر مومن پر، مولا علیؑ کی رہبری ہوئی</text>
+  <text x="450" y="926" text-anchor="middle" fill="#F5EFE6" fill-opacity="0.78" font-family="Georgia, serif" font-style="italic" font-size="18">Aaj mukammal deen hua hai, Rab ki naimat poori hui</text>
+  <text x="450" y="954" text-anchor="middle" fill="#F5EFE6" fill-opacity="0.78" font-family="Georgia, serif" font-style="italic" font-size="18">Hukm-e-Khuda se har momin par, Maula Ali ki rehbari hui</text>
+
+  <line x1="250" y1="1065" x2="650" y2="1065" stroke="#D1A954" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="450" y="1116" text-anchor="middle" fill="#D1A954" fill-opacity="0.85" font-family="Georgia, serif" font-size="14" letter-spacing="4">NAINAVA  ·  LYRICS ARCHIVE</text>
+</svg>

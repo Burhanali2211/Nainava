@@ -71,10 +71,13 @@ export default function CinemaFooter() {
 
             <div className="space-y-3">
               <span className="uppercase tracking-[0.2em] text-[var(--ink)] font-semibold block">
-                Archive & Elegies
+                Archive & Poetry
               </span>
               <Link href="/noha" className="block hover:text-[var(--ink)] transition-colors">
                 Noha & Marsiya Lyrics
+              </Link>
+              <Link href="/manqabat" className="block hover:text-[var(--ink)] transition-colors">
+                Manqabat (2022–2026)
               </Link>
               <Link href="/blog" className="block hover:text-[var(--ink)] transition-colors">
                 The Nainava Journal

@@ -71,16 +71,19 @@ export default function CinemaFooter() {
 
             <div className="space-y-3">
               <span className="uppercase tracking-[0.2em] text-[var(--ink)] font-semibold block">
-                Archive
+                Archive & Elegies
               </span>
+              <Link href="/noha" className="block hover:text-[var(--ink)] transition-colors">
+                Noha & Marsiya Lyrics
+              </Link>
+              <Link href="/blog" className="block hover:text-[var(--ink)] transition-colors">
+                The Nainava Journal
+              </Link>
               <Link href="/voices" className="block hover:text-[var(--ink)] transition-colors">
                 Voices of Nainava
               </Link>
-              <Link href="/watch/plains-of-nainava" className="block hover:text-[var(--ink)] transition-colors">
-                Cartography of 61 AH
-              </Link>
-              <Link href="/watch/stand-of-karbala" className="block hover:text-[var(--ink)] transition-colors">
-                Screening Room
+              <Link href="/about" className="block hover:text-[var(--ink)] transition-colors">
+                About NAINAVA
               </Link>
             </div>
 

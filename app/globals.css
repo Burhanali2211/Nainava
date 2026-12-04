@@ -52,6 +52,62 @@ body {
   line-height: 0.78;
 }
 
+/* High-speed GPU-composited cinema motion (transform + opacity only) */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ambientDrift {
+  0% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(-0.6%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-rise {
+  animation: heroRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-rise-delay-1 {
+  animation: heroRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-hero-rise-delay-2 {
+  animation: heroRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.animate-ambient-drift {
+  animation: ambientDrift 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Fast GPU reveal states driven by Reveal.tsx */
+.reveal-hidden {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 /* Native <dialog> backdrop styling */
 dialog::backdrop {
   background: rgba(6, 4, 4, 0.82);
@@ -64,5 +120,9 @@ dialog::backdrop {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
   }
 }

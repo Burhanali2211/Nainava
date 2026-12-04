@@ -13,6 +13,8 @@ const NAV_LINKS = [
   { href: "/muharram", label: "Muharram" },
   { href: "/al-furat", label: "Al-Furat" },
   { href: "/chronicles", label: "Chronicles" },
+  { href: "/noha", label: "Noha" },
+  { href: "/blog", label: "Journal" },
   { href: "/voices", label: "Voices" },
 ];
 

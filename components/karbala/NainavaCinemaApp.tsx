@@ -11,6 +11,7 @@ import ChroniclesRail from "./ChroniclesRail";
 import EditorialArchive from "./EditorialArchive";
 import CinemaFooter from "./CinemaFooter";
 import ChronicleModal from "./ChronicleModal";
+import Reveal from "./Reveal";
 
 export default function NainavaCinemaApp() {
   const [selectedChronicle, setSelectedChronicle] = useState<ChronicleItem | null>(null);
@@ -19,11 +20,21 @@ export default function NainavaCinemaApp() {
     <main className="min-h-screen bg-[var(--canvas)] text-[var(--ink)] transition-colors duration-300">
       <CinemaNav onStartWatching={() => setSelectedChronicle(HERO_FEATURE)} />
       <CinemaHero onSelect={setSelectedChronicle} />
-      <MonumentalQuote />
-      <MuharramRail onSelect={setSelectedChronicle} />
-      <FullBleedSpotlight onSelect={setSelectedChronicle} />
-      <ChroniclesRail onSelect={setSelectedChronicle} />
-      <EditorialArchive />
+      <Reveal>
+        <MonumentalQuote />
+      </Reveal>
+      <Reveal>
+        <MuharramRail onSelect={setSelectedChronicle} />
+      </Reveal>
+      <Reveal>
+        <FullBleedSpotlight onSelect={setSelectedChronicle} />
+      </Reveal>
+      <Reveal>
+        <ChroniclesRail onSelect={setSelectedChronicle} />
+      </Reveal>
+      <Reveal>
+        <EditorialArchive />
+      </Reveal>
       <CinemaFooter />
       <ChronicleModal
         item={selectedChronicle}

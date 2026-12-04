@@ -16,7 +16,7 @@ export default function CinemaHero({ onSelect }: CinemaHeroProps) {
         <img
           src={HERO_FEATURE.image}
           alt="Golden dome and desert plains of Nainava, Karbala at dusk"
-          className="w-full h-full object-cover object-center scale-[1.01] select-none"
+          className="w-full h-full object-cover object-center animate-ambient-drift select-none"
         />
         {/* Left & Bottom Cinema Scrims for perfect legibility in dark and light mode */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0A0807]/85 via-[#0A0807]/45 to-transparent" />
@@ -48,11 +48,11 @@ export default function CinemaHero({ onSelect }: CinemaHeroProps) {
           </p>
 
           {/* Monumental Display Headline */}
-          <h1 className="font-display text-6xl sm:text-8xl lg:text-[8.5rem] font-semibold text-[#F5EFE6] tracking-[0.06em] leading-[0.92]">
+          <h1 className="animate-hero-rise font-display text-6xl sm:text-8xl lg:text-[8.5rem] font-semibold text-[#F5EFE6] tracking-[0.06em] leading-[0.92]">
             {HERO_FEATURE.title}
           </h1>
 
-          <p className="font-editorial italic text-2xl sm:text-4xl text-[#F5EFE6]/90 mt-3">
+          <p className="animate-hero-rise-delay-1 font-editorial italic text-2xl sm:text-4xl text-[#F5EFE6]/90 mt-3">
             {HERO_FEATURE.subtitle}
           </p>
 

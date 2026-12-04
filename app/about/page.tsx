@@ -1,0 +1,118 @@
+import React from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import CinemaNav from "@/components/karbala/CinemaNav";
+import CinemaFooter from "@/components/karbala/CinemaFooter";
+import Reveal from "@/components/karbala/Reveal";
+
+export const metadata = {
+  title: "About NAINAVA — Curatorial Charter",
+  description:
+    "The mission, historical methodology, and artistic principles behind the NAINAVA digital archive of Karbala.",
+};
+
+const PRINCIPLES = [
+  {
+    num: "01",
+    title: "Reverence Without Spectacle",
+    body: "Every visual frame honors Islamic artistic tradition—focusing on architecture, desert light, water, and calligraphy without depicting sacred faces.",
+  },
+  {
+    num: "02",
+    title: "Grounded Historical Sources",
+    body: "Chronicles draw from classical historiography including al-Tabari, Abu Mikhnaf, and authenticated sermons from 61 AH.",
+  },
+  {
+    num: "03",
+    title: "Preserving Living Elegy",
+    body: "Classical Arabic, Urdu, Persian, and Kashmiri noha and marsiya verses are paired with transliteration and clear English translations for every generation.",
+  },
+];
+
+export default function AboutPage() {
+  return (
+    <main className="min-h-screen bg-[var(--canvas)] text-[var(--ink)] transition-colors duration-300">
+      <CinemaNav />
+
+      {/* Full-Bleed Dawn Header */}
+      <section className="relative min-h-[72vh] w-full flex items-end overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/images/karbala/desert-dawn.jpg"
+            alt="Desert horizon of Nainava at dawn"
+            className="w-full h-full object-cover object-center animate-ambient-drift select-none"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0807]/85 via-[#0A0807]/50 to-transparent" />
+          <div
+            className="absolute inset-x-0 bottom-0 h-48 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(to top, var(--canvas) 0%, var(--scrim-mid) 50%, transparent 100%)",
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pb-14 sm:pb-20 pt-36">
+          <span className="animate-hero-rise text-[11px] font-semibold uppercase tracking-[0.28em] text-[#D1A954] block mb-3">
+            CURATORIAL CHARTER
+          </span>
+          <p className="animate-hero-rise font-arabic text-3xl text-[#D1A954] mb-2">
+            عَنْ نَيْنَوَى
+          </p>
+          <h1 className="animate-hero-rise-delay-1 font-display text-5xl sm:text-7xl lg:text-[6.5rem] font-semibold text-[#F5EFE6] tracking-[0.04em] leading-[0.95]">
+            ABOUT NAINAVA
+          </h1>
+        </div>
+      </section>
+
+      {/* Editorial Manifesto */}
+      <section className="max-w-5xl mx-auto px-5 sm:px-10 py-20 sm:py-28">
+        <Reveal>
+          <p className="font-editorial italic text-3xl sm:text-5xl text-[var(--ink)] leading-snug">
+            NAINAVA is a digital cinema archive dedicated to the history, sacred architecture, and poetic memory of Karbala.
+          </p>
+          <p className="mt-8 text-base sm:text-lg text-[var(--muted)] leading-relaxed max-w-3xl">
+            Named after the ancient Mesopotamian plain where Imam Hussain ibn Ali (AS) and his companions halted on the second of Muharram, 61 AH, this platform brings together documentary chapters, visual essays, recorded sermons, and classical noha lyrics in a calm, distraction-free reading and viewing space.
+          </p>
+        </Reveal>
+
+        <div className="mt-20 border-t border-[var(--hairline)] divide-y divide-[var(--hairline)]">
+          {PRINCIPLES.map((p) => (
+            <Reveal key={p.num}>
+              <div className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline">
+                <span className="md:col-span-2 text-xs font-mono text-[var(--gold)]">
+                  {p.num}
+                </span>
+                <h2 className="md:col-span-4 font-display text-2xl sm:text-3xl text-[var(--ink)]">
+                  {p.title}
+                </h2>
+                <p className="md:col-span-6 text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+                  {p.body}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <div className="mt-16 flex flex-wrap items-center gap-8">
+          <Link
+            href="/noha"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] font-semibold text-[var(--crimson)] hover:underline"
+          >
+            <span>Explore Noha & Lyrics</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] font-semibold text-[var(--ink)] hover:text-[var(--crimson)] transition-colors"
+          >
+            <span>Read the Journal</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+
+      <CinemaFooter />
+    </main>
+  );
+}

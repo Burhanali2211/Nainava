@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import CinemaNav from "@/components/karbala/CinemaNav";
 import CinemaFooter from "@/components/karbala/CinemaFooter";
 import Reveal from "@/components/karbala/Reveal";
@@ -93,6 +93,37 @@ export default function AboutPage() {
             </Reveal>
           ))}
         </div>
+
+        {/* Developer & Creator Section */}
+        <Reveal>
+          <div className="mt-20 pt-14 border-t border-[var(--hairline)] grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            <div className="md:col-span-5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[var(--gold)] block mb-2">
+                CREATOR & DEVELOPER
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl text-[var(--ink)]">
+                BURHAN ALI
+              </h2>
+            </div>
+
+            <div className="md:col-span-7 space-y-5">
+              <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+                NAINAVA is designed and developed by{" "}
+                <strong className="text-[var(--ink)] font-semibold">Burhan Ali</strong>{" "}
+                to share the authentic history of Karbala, the Ahlulbayt (AS), and classic Urdu, Arabic, and Kashmiri poetry in a calm, modern, and easy-to-read digital home.
+              </p>
+              <a
+                href="https://itx-ali.netlify.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 border border-[var(--hairline)] hover:border-[var(--crimson)] hover:text-[var(--crimson)] text-xs font-semibold uppercase tracking-[0.2em] transition-colors"
+              >
+                <span>Visit itx-ali.netlify.app</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </Reveal>
 
         <div className="mt-16 flex flex-wrap items-center gap-8">
           <Link

@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   description:
     "NAINAVA is your clear, authentic guide to the history of Nainava and Karbala, the Ahlulbayt (AS), 10 Muharram Ashura, verified Hadith references, Noha, and Manqabat in easy English.",
   keywords: SEO_KEYWORDS_20,
+  authors: [{ name: "Burhan Ali", url: "https://itx-ali.netlify.app" }],
+  creator: "Burhan Ali",
+  publisher: "Burhan Ali",
   alternates: {
     canonical: "/",
   },
@@ -55,6 +58,11 @@ export default function RootLayout({
     url: SITE_URL,
     description:
       "Authentic history of Nainava, Karbala, and the Ahlulbayt written in easy English with verified Islamic sources.",
+    creator: {
+      "@type": "Person",
+      name: "Burhan Ali",
+      url: "https://itx-ali.netlify.app",
+    },
     potentialAction: {
       "@type": "SearchAction",
       target: `${SITE_URL}/blog?q={search_term_string}`,

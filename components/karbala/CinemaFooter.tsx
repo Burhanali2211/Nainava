@@ -97,12 +97,30 @@ export default function CinemaFooter() {
               <p className="leading-relaxed">
                 A calm digital space sharing the history, shrines, and poetry of Karbala in plain words.
               </p>
+              <a
+                href="https://itx-ali.netlify.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block pt-1 text-[var(--gold)] hover:text-[var(--ink)] transition-colors"
+              >
+                Developer · Burhan Ali (itx-ali.netlify.app)
+              </a>
             </div>
           </div>
 
           <div className="mt-12 pt-6 border-t border-[var(--hairline)] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
             <span>NAINAVA · نينوى</span>
-            <span>Chronicles of Karbala · 61 AH</span>
+            <span>
+              Developed by{" "}
+              <a
+                href="https://itx-ali.netlify.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--ink)] hover:text-[var(--crimson)] underline underline-offset-4 transition-colors"
+              >
+                Burhan Ali
+              </a>
+            </span>
           </div>
         </div>
       </div>

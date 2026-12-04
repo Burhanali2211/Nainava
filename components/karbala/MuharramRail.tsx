@@ -1,0 +1,105 @@
+"use client";
+
+import React, { useRef } from "react";
+import { ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { MUHARRAM_SEQUENCE, ChronicleItem } from "@/lib/karbala-data";
+
+interface MuharramRailProps {
+  onSelect: (item: ChronicleItem) => void;
+}
+
+export default function MuharramRail({ onSelect }: MuharramRailProps) {
+  const railRef = useRef<HTMLDivElement>(null);
+
+  const scrollByAmount = (direction: "left" | "right") => {
+    if (!railRef.current) return;
+    const delta = direction === "left" ? -480 : 480;
+    railRef.current.scrollBy({ left: delta, behavior: "smooth" });
+  };
+
+  return (
+    <section id="muharram" className="py-20 sm:py-28">
+      {/* Header */}
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 mb-10 flex items-end justify-between gap-6">
+        <div>
+          <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[var(--crimson)] block mb-2">
+            THE SIX STATIONS · 60–61 AH
+          </span>
+          <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-[0.04em] text-[var(--ink)]">
+            THE ROAD TO NAINAVA
+          </h2>
+        </div>
+
+        <div className="hidden sm:flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => scrollByAmount("left")}
+            aria-label="Scroll left"
+            className="w-11 h-11 rounded-full border border-[var(--hairline)] flex items-center justify-center text-[var(--ink)] hover:border-[var(--ink)] transition-colors"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollByAmount("right")}
+            aria-label="Scroll right"
+            className="w-11 h-11 rounded-full border border-[var(--hairline)] flex items-center justify-center text-[var(--ink)] hover:border-[var(--ink)] transition-colors"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Horizontal Numbered Cinema Rail */}
+      <div
+        ref={railRef}
+        className="flex gap-8 sm:gap-12 overflow-x-auto no-scrollbar snap-x snap-mandatory px-5 sm:px-10 pb-6"
+      >
+        {MUHARRAM_SEQUENCE.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => onSelect(item)}
+            className="group relative flex-none snap-start flex items-end text-left focus:outline-none"
+          >
+            {/* Giant Netflix-style Outline Numeral */}
+            <span
+              aria-hidden="true"
+              className="cinema-numeral font-display font-bold text-[8.5rem] sm:text-[11rem] select-none -mr-6 sm:-mr-8 z-0 transition-transform duration-300 group-hover:-translate-x-2"
+            >
+              {item.number}
+            </span>
+
+            {/* Borderless Vertical Cinema Poster */}
+            <div className="relative z-10 w-[210px] sm:w-[250px] aspect-[2/3] overflow-hidden bg-[var(--surface)]">
+              <img
+                src={item.image}
+                alt={item.title}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
+
+              {/* Hover Play Indicator */}
+              <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/55 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+              </div>
+
+              {/* Minimal Poster Caption */}
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                <span className="text-[10px] uppercase tracking-[0.22em] text-[#D1A954] block mb-1">
+                  {item.era}
+                </span>
+                <h3 className="font-display text-lg sm:text-xl font-medium text-[#F5EFE6] leading-tight">
+                  {item.title}
+                </h3>
+                <p className="font-arabic text-sm text-[#F5EFE6]/70 mt-1">
+                  {item.arabicTitle}
+                </p>
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}

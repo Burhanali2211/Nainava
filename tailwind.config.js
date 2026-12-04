@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: "class",
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -8,33 +9,20 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Geist', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'monospace'],
+        display: ['"Cinzel"', "Georgia", "serif"],
+        editorial: ['"Cormorant Garamond"', "Georgia", "serif"],
+        arabic: ['"Amiri"', "Georgia", "serif"],
+        sans: ['"Plus Jakarta Sans"', "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
       },
       colors: {
-        duna: {
-          bg: '#FAFAF9',
-          surface: '#FFFFFF',
-          card: '#F5F5F4',
-          border: '#E7E5E4',
-          borderSubtle: '#F5F5F4',
-          dark: '#1C1917',
-          charcoal: '#292524',
-          muted: '#78716C',
-          subtle: '#A8A29E',
-          accent: '#2563EB',
-        }
+        canvas: "var(--canvas)",
+        surface: "var(--surface)",
+        ink: "var(--ink)",
+        muted: "var(--muted)",
+        crimson: "var(--crimson)",
+        gold: "var(--gold)",
+        hairline: "var(--hairline)",
       },
-      borderRadius: {
-        'xl': '12px',
-        '2xl': '16px',
-        '3xl': '24px',
-        '4xl': '32px',
-      },
-      boxShadow: {
-        'duna-card': '0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.02)',
-        'duna-hero': '0 20px 50px -10px rgba(0, 0, 0, 0.08), 0 10px 20px -5px rgba(0, 0, 0, 0.04)',
-      }
     },
   },
   plugins: [],

@@ -3,22 +3,66 @@
 @tailwind utilities;
 
 :root {
-  --bg: #FAFAF9;
-  --fg: #1C1917;
+  color-scheme: light;
+  --canvas: #F5EFE6;
+  --surface: #ECE3D5;
+  --ink: #15110E;
+  --muted: #5C5248;
+  --crimson: #9E1B1B;
+  --gold: #8C641E;
+  --hairline: rgba(21, 17, 14, 0.14);
+  --scrim-start: rgba(245, 239, 230, 0.96);
+  --scrim-mid: rgba(245, 239, 230, 0.55);
+  --numeral-stroke: rgba(21, 17, 14, 0.35);
+}
+
+html.dark {
+  color-scheme: dark;
+  --canvas: #0A0807;
+  --surface: #14100E;
+  --ink: #F5EFE6;
+  --muted: #A69B8E;
+  --crimson: #C91F1F;
+  --gold: #D1A954;
+  --hairline: rgba(245, 239, 230, 0.14);
+  --scrim-start: rgba(10, 8, 7, 0.98);
+  --scrim-mid: rgba(10, 8, 7, 0.55);
+  --numeral-stroke: rgba(245, 239, 230, 0.32);
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--fg);
-  font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  letter-spacing: -0.015em;
-  -webkit-font-smoothing: antialiased;
+  background-color: var(--canvas);
+  color: var(--ink);
+  overflow-x: hidden;
 }
 
-/* Subtle architectural grid pattern */
-.duna-grid {
-  background-size: 48px 48px;
-  background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+/* Netflix-style horizontal rail scrollbar hiding */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Monumental outline numeral for the Top-10 Muharram rail */
+.cinema-numeral {
+  -webkit-text-stroke: 1.5px var(--numeral-stroke);
+  color: transparent;
+  line-height: 0.78;
+}
+
+/* Native <dialog> backdrop styling */
+dialog::backdrop {
+  background: rgba(6, 4, 4, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

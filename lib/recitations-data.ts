@@ -77,9 +77,10 @@ export const RECITATION_TYPES: Record<
 
 export const POET = "Mir Gulshan";
 
-/** Recitations listed under a second personality too. The page itself stays under the first. */
+/** Recitations listed under a second personality too, with their own page under each. */
 const ALSO_UNDER: Record<string, string[]> = {
-  "n4-044": ["pr"], // Ya Hasan Mola, Waweela: for the Prophet
+  "n4-042": ["pr"], // Yateem Gaye Janab-e-Zahra: mourns the Prophet
+  "n4-044": ["pr"], // Ya Hasan Mola, Waweela: mourns the Prophet and Imam Hasan
 };
 
 export const RECITATIONS: Recitation[] = RECITATION_ROWS.map(

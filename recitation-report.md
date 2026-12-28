@@ -67,14 +67,14 @@ Some poems share a title (for example two "Ya Imam-e-Raza" and two "Ya Fatima Za
 | Beeb Mehrban Karan Ais Lelo | Hazrat Ali Akbar | Hazrat Qasim | The third verse sends the news to Imam Hasan, the bridegroom's father |
 | Innad-Deena Indallahil Islam | Karbala & Azadari | Imam Hussain | The refrain greets Imam Hussain throughout |
 
-"Myani Maharazo, Moj Lajyo" (Noha 2021) moved from Hazrat Ali Akbar to Hazrat Qasim, as confirmed by the owner. "Ya Hasan Mola, Waweela" is listed under both Imam Hasan and the Prophet; it is one Noha and is counted once in the totals.
+"Myani Maharazo, Moj Lajyo" (Noha 2021) moved from Hazrat Ali Akbar to Hazrat Qasim, as confirmed by the owner. "Ya Hasan Mola, Waweela" is listed under both Imam Hasan and the Prophet, and "Yateem Gaye Janab-e-Zahra" under both Bibi Fatima and the Prophet. Each is counted once in the totals.
 
 ## By personality
 
 | Personality | Manqabat | Noha |
 |---|---|---|
 | Hamd & Dua | 6 | 0 |
-| Prophet Muhammad (ص) | 17 | 1 |
+| Prophet Muhammad (ص) | 17 | 2 |
 | Hazrat Abu Talib (ع) | 5 | 0 |
 | Imam Ali (ع) | 43 | 9 |
 | Bibi Fatima (ع) | 5 | 12 |

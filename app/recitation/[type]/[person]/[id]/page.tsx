@@ -25,11 +25,13 @@ type Props = { params: Promise<{ type: string; person: string; id: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return RECITATIONS.map((r) => ({
-    type: r.type,
-    person: PERSONALITIES.find((p) => p.code === r.person)!.slug,
-    id: r.id,
-  }));
+  return RECITATIONS.flatMap((r) =>
+    [r.person, ...r.also].map((code) => ({
+      type: r.type,
+      person: PERSONALITIES.find((p) => p.code === code)!.slug,
+      id: r.id,
+    }))
+  );
 }
 
 function find(params: Awaited<Props["params"]>) {
@@ -50,11 +52,14 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const title = plain(`${item.name} — ${label}, ${found.person.name}`);
   const description = plain(`${item.urdu} — ${item.language} ${label} for ${found.person.name} by ${POET}.`);
   const url = `/recitation/${found.type}/${found.person.slug}/${item.id}`;
+  // A recitation listed twice names its first page as the main one, for search engines
+  const main = PERSONALITIES.find((p) => p.code === item.person)!.slug;
   // The top of the first page, cut to the shape that chat apps show (see public/images/share)
   const image = { url: `/images/share/${item.id}.jpg?v=3`, width: 1200, height: 630, alt: item.name };
   return {
     title,
     description,
+    alternates: { canonical: `/recitation/${found.type}/${main}/${item.id}` },
     openGraph: { type: "article", siteName: "NAINAVA", title, description, url, images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };

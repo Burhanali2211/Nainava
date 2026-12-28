@@ -61,6 +61,9 @@ export default function RecitationSearch({ type, personCode, children }: Recitat
     [type, personCode]
   );
 
+  // The personality whose list is showing, so a card opens the page under that name
+  const under = PERSONALITIES.find((p) => p.code === personCode)?.slug ?? filters.person;
+
   const active = Object.values(filters).some((v) => v.trim());
 
   const results = useMemo(
@@ -150,8 +153,9 @@ export default function RecitationSearch({ type, personCode, children }: Recitat
               <div key={item.id} className={i >= first && i < first + PAGE_SIZE ? undefined : "hidden"}>
                 <RecitationCard
                   item={item}
+                  under={under}
                   priority={i >= first && i < first + 3}
-                  context={active ? `${RECITATION_TYPES[item.type].label} · ${personalityOf(item).name}` : String(i + 1)}
+                  context={active ? `${RECITATION_TYPES[item.type].label} · ${(getPersonality(under) ?? personalityOf(item)).name}` : String(i + 1)}
                 />
               </div>
             ))}

@@ -10,11 +10,13 @@ interface RecitationCardProps {
   context: string;
   /** On the first row: fetch its picture at once instead of when scrolled to. */
   priority?: boolean;
+  /** Personality page to open it under, when that is not its first one. */
+  under?: string;
 }
 
-export default function RecitationCard({ item, context, priority }: RecitationCardProps) {
+export default function RecitationCard({ item, context, priority, under }: RecitationCardProps) {
   return (
-    <Link href={`/recitation/${item.type}/${personalityOf(item).slug}/${item.id}`} className="n-card group flex h-full flex-col overflow-hidden">
+    <Link href={`/recitation/${item.type}/${under || personalityOf(item).slug}/${item.id}`} className="n-card group flex h-full flex-col overflow-hidden">
       {/* Top of the first page: heading and opening lines */}
       <div className="relative aspect-[4/3] overflow-hidden bg-[var(--paper)] border-b border-[var(--card-border)]">
         <img

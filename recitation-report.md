@@ -71,6 +71,8 @@ Some poems share a title (for example two "Ya Imam-e-Raza" and two "Ya Fatima Za
 
 Also listed under a second name after reading both pages: "Khoon-e-Ali, Khoon-e-Hasan, Khoon-e-Hussain" (n1-100) under Imam Ali and Imam Hasan; n1-142 and n1-158 under Imam Hussain; n2-013 and n4-030 under Bibi Zainab; n2-043 under the Prophet. None was removed from its first heading.
 
+A later full reading of every remaining recitation, both pages, added these second names. Manqabat: m0-059 and m5-028 under Imam Ali. Noha: n1-052, n1-062, n1-130, n2-037 and n4-034 under Imam Hussain; n1-045, n1-066 and n1-112 under Hazrat Abbas; n1-120 and n2-035 under Bibi Zainab; n1-078 and n1-148 under Bibi Sakina; n1-076 under Hazrat Ali Asghar. Nothing moved from its first heading.
+
 ## By personality
 
 | Personality | Manqabat | Noha |
@@ -78,16 +80,16 @@ Also listed under a second name after reading both pages: "Khoon-e-Ali, Khoon-e-
 | Hamd & Dua | 6 | 0 |
 | Prophet Muhammad (ص) | 17 | 3 |
 | Hazrat Abu Talib (ع) | 5 | 0 |
-| Imam Ali (ع) | 43 | 10 |
+| Imam Ali (ع) | 45 | 10 |
 | Bibi Fatima (ع) | 5 | 12 |
 | Imam Hasan (ع) | 6 | 2 |
-| Imam Hussain (ع) | 8 | 34 |
-| Bibi Zainab (ع) | 3 | 21 |
-| Hazrat Abbas (ع) | 4 | 14 |
+| Imam Hussain (ع) | 8 | 39 |
+| Bibi Zainab (ع) | 3 | 23 |
+| Hazrat Abbas (ع) | 4 | 17 |
 | Hazrat Ali Akbar (ع) | 0 | 3 |
 | Hazrat Qasim (ع) | 0 | 4 |
-| Hazrat Ali Asghar (ع) | 0 | 5 |
-| Bibi Sakina (ع) | 0 | 8 |
+| Hazrat Ali Asghar (ع) | 0 | 6 |
+| Bibi Sakina (ع) | 0 | 10 |
 | Imam Zain-ul-Abideen (ع) | 2 | 7 |
 | Imam Baqir (ع) | 2 | 0 |
 | Imam Jafar Sadiq (ع) | 3 | 0 |

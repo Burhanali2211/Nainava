@@ -79,14 +79,29 @@ export const POET = "Mir Gulshan";
 
 /** Recitations listed under a second personality too, with their own page under each. */
 const ALSO_UNDER: Record<string, string[]> = {
+  "m0-059": ["li"], // refrain: "our wasi is Ali Maula"
+  "m5-028": ["li"], // Fatima's wedding, with Imam Ali as the bridegroom
+  "n1-045": ["ab"], // refrain: Ya Hussain, Ya Abbas
+  "n1-052": ["hu"], // refrain: Ya Hussaina
+  "n1-062": ["hu"], // refrain names Imam Hussain
+  "n1-066": ["ab"], // refrain: Ya Hussain, Ya Abbas
+  "n1-076": ["aq"], // most verses mourn Ali Asghar
+  "n1-078": ["sk"], // a daughter's lament, naming Sakina
   "n1-100": ["li", "hs"], // Khoon-e-Ali, Khoon-e-Hasan, Khoon-e-Hussain refrain
+  "n1-112": ["ab"], // refrain calls Abbas
+  "n1-120": ["zn"], // refrain: Faryad di Zainab
+  "n1-130": ["hu"], // Zainab's lament, refrain addresses Imam Hussain
   "n1-142": ["hu"], // every verse calls "Ya Hussain"
+  "n1-148": ["sk"], // a daughter's lament, naming Sakina
   "n1-158": ["hu"], // Muharram and matam promised to Imam Hussain
   "n2-013": ["zn"], // refrain names Zainab
+  "n2-035": ["zn"], // Zainab calls Abbas
+  "n2-037": ["hu"], // refrain: Hussain ya Hussain
   "n2-043": ["pr"], // opens with the Prophet's poisoning and burial
+  "n4-030": ["zn"], // refrain: what Zainab saw on Ashura
+  "n4-034": ["hu"], // refrain: Ya Abbas, Ya Hussain
   "n4-042": ["pr"], // Yateem Gaye Janab-e-Zahra: mourns the Prophet
   "n4-044": ["pr"], // Ya Hasan Mola, Waweela: mourns the Prophet and Imam Hasan
-  "n4-030": ["zn"], // refrain: what Zainab saw on Ashura
 };
 
 export const RECITATIONS: Recitation[] = RECITATION_ROWS.map(

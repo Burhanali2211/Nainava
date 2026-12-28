@@ -7,9 +7,6 @@ export const SHRINE_CREDITS: {
   licenseUrl: string;
   source: string;
 }[] = [
-  {"slug": "bibi-zainab", "title": "Sayyidah Zaynab shrine courtyard 2", "author": "Umbertod", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Sayyidah_Zaynab_shrine_courtyard_2.JPG"},
-  {"slug": "hazrat-abbas", "title": "Al Abbas Mosque tomb of Al Abbas", "author": "المكتب الاعلامي لرئيس الوزراء", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0", "source": "https://commons.wikimedia.org/wiki/File:Al_Abbas_Mosque_tomb_of_Al_Abbas.png"},
-  {"slug": "ali-asghar", "title": "DSN4300", "author": "فاضل المياحي", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:DSN4300.jpg"},
   {"slug": "imam-sadiq", "title": "Makam Al-Baqi (Umroh Ramadhan 2023)-3", "author": "Indonesiagood", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "source": "https://commons.wikimedia.org/wiki/File:Makam_Al-Baqi_(Umroh_Ramadhan_2023)-3.jpg"},
   {"slug": "imam-kazim", "title": "Al-Kadhimiya Mosque 2020 (2)", "author": "المكتب الاعلامي لرئيس الوزراء", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0", "source": "https://commons.wikimedia.org/wiki/File:Al-Kadhimiya_Mosque_2020_(2).png"},
   {"slug": "imam-raza", "title": "Imam Reza shrine 20230616", "author": "AR VLD", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Imam_Reza_shrine_20230616.jpg"},

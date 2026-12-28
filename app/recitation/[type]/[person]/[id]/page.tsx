@@ -1,3 +1,4 @@
+import { plain } from "@/lib/honorific";
 import AudioPlayer from "@/components/karbala/AudioPlayer";
 import DownloadPages from "@/components/karbala/DownloadPages";
 import ShareButton from "@/components/karbala/ShareButton";
@@ -46,8 +47,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   if (!found) return {};
   const { label } = RECITATION_TYPES[found.type];
   const item = found.items[found.index];
-  const title = `${item.name} — ${label}, ${found.person.name}`;
-  const description = `${item.urdu} — ${item.language} ${label} for ${found.person.name} by ${POET}.`;
+  const title = plain(`${item.name} — ${label}, ${found.person.name}`);
+  const description = plain(`${item.urdu} — ${item.language} ${label} for ${found.person.name} by ${POET}.`);
   const url = `/recitation/${found.type}/${found.person.slug}/${item.id}`;
   // The top of the first page, cut to the shape that chat apps show (see public/images/share)
   const image = { url: `/images/share/${item.id}.jpg?v=3`, width: 1200, height: 630, alt: item.name };

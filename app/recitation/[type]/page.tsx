@@ -1,3 +1,4 @@
+import { plain } from "@/lib/honorific";
 import { photo } from "@/lib/photo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -29,7 +30,7 @@ const HERO = {
     verse: {
       arabic: "إِنَّ لِقَتْلِ الْحُسَيْنِ حَرَارَةً فِي قُلُوبِ الْمُؤْمِنِينَ لَا تَبْرُدُ أَبَدًا",
       translation: "The killing of Husayn has lit a fire in the hearts of the believers that will never grow cold.",
-      source: "The Prophet (ص) · Mustadrak al-Wasa’il",
+      source: "The Prophet ﵌ · Mustadrak al-Wasa’il",
     },
   },
 };
@@ -46,7 +47,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const t = RECITATION_TYPES[params.type];
   return {
     title: `${t.label} of the Ahlul Bayt — Choose a Personality`,
-    description: t.blurb,
+    description: plain(t.blurb),
     alternates: { canonical: `/recitation/${params.type}` },
   };
 }
@@ -83,13 +84,9 @@ export default async function RecitationTypePage(props: Props) {
 
                 <p
                   dir="rtl"
-                  className={`absolute top-0 right-0 max-w-[88%] px-3 sm:px-6 pt-2 sm:pt-4 font-urdu ${p.urdu.includes(" صلی ") ? "text-sm" : "text-lg"} sm:text-3xl text-[#E2BC68] leading-[2.2] sm:leading-[2.2] text-right [text-shadow:0_2px_10px_rgba(0,0,0,0.9)]`}
+                  className="absolute top-0 right-0 max-w-[88%] px-3 sm:px-6 pt-1 sm:pt-3 font-urdu text-sm sm:text-lg xl:text-2xl text-[#E2BC68] !leading-[1.6] text-right [text-shadow:0_2px_10px_rgba(0,0,0,0.9)]"
                 >
-                  {p.urdu.split(" صلی ")[0]}
-                  {/* The full salawat gets its own smaller line so it never runs into the English name */}
-                  {p.urdu.includes(" صلی ") && (
-                    <span className="block text-[10px] sm:text-lg leading-[2.4]">صلی {p.urdu.split(" صلی ")[1]}</span>
-                  )}
+                  {p.urdu}
                 </p>
 
                 <div className="absolute inset-x-0 bottom-0 p-3 sm:p-6 text-[#F5EFE6] text-left">

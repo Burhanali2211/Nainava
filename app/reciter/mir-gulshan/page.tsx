@@ -63,11 +63,11 @@ export default function MirGulshanPage() {
         <div>
           <span className={`${eyebrow} text-[var(--gold)]`}>About</span>
           <p className="mt-4 font-editorial italic text-2xl sm:text-3xl leading-snug">
-            A voice from the valley of Kashmir, given wholly to the family of the Prophet (ص).
+            A voice from the valley of Kashmir, given wholly to the family of the Prophet ﵌.
           </p>
           <p className="mt-4 text-base sm:text-lg leading-relaxed">
             Ghulam Mohammad Mir, known as Mir Gulshan, is from Khanda in Budgam, Kashmir. He writes Kashmiri and Urdu
-            manqabat in praise of the Prophet (ص) and his Ahlul Bayt (ع), and noha in mourning for Karbala, and recites
+            manqabat in praise of the Prophet ﵌ and his Ahlul Bayt ﵈, and noha in mourning for Karbala, and recites
             them on his YouTube channel.
           </p>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-6">

@@ -79,7 +79,7 @@ export const MUHARRAM_SEQUENCE: ChronicleItem[] = [
     story: [
       "In Rajab of 60 AH, Muawiya died and his son Yazid took power. His first order to the governor of Medina was to get Hazrat Imam Hussain's pledge of loyalty, by force if needed.",
       "The governor called the Imam at night. Hazrat Imam Hussain would not give his word in a closed room to a man like Yazid. To pledge to him would be to call his wrongs right.",
-      "Before leaving, he said farewell at the grave of his grandfather, the Prophet (ص). Then, with his family, he set out for Mecca. In a letter left with his brother he wrote that he did not go out for pride or power, but to set right the community of his grandfather.",
+      "Before leaving, he said farewell at the grave of his grandfather, the Prophet ﵌. Then, with his family, he set out for Mecca. In a letter left with his brother he wrote that he did not go out for pride or power, but to set right the community of his grandfather.",
     ],
     narrationLines: [
       "When asked to give his loyalty in the middle of the night, Hazrat Imam Hussain gave a clear answer: 'A man like me does not pledge allegiance to a man like Yazid.'",
@@ -163,7 +163,7 @@ export const MUHARRAM_SEQUENCE: ChronicleItem[] = [
     story: [
       "The next day Umar ibn Sa'd arrived with four thousand men, and more followed. The demand was the same: pledge to Yazid. The answer was the same: no.",
       "On 7 Muharram the order came to cut the camp off from the Euphrates. Five hundred horsemen closed the way to the river.",
-      "In the desert heat the children cried of thirst. Hazrat Abbas (AS) broke through with fifty men and brought back twenty water-skins. It could not last. The river flowed within sight of the tents, and the family of the Prophet (ص) went without it.",
+      "In the desert heat the children cried of thirst. Hazrat Abbas ﵇ broke through with fifty men and brought back twenty water-skins. It could not last. The river flowed within sight of the tents, and the family of the Prophet ﵌ went without it.",
     ],
     video: {
       id: "3jD7tcu7ER8",
@@ -221,7 +221,7 @@ export const MUHARRAM_SEQUENCE: ChronicleItem[] = [
     story: [
       "After the dawn prayer on 10 Muharram, a little more than seventy men faced thousands. The Imam reminded the army who he was and that they had invited him. Hurr's heart turned, and he crossed over to die beside Hazrat Imam Hussain.",
       "One by one the companions fell, then the sons of his family: Hazrat Ali al-Akbar, young Hazrat Qasim, and Hazrat Abbas at the river. Even the infant Hazrat Ali Asghar was struck by an arrow in his father's arms.",
-      "In the afternoon Hazrat Imam Hussain was martyred, alone and thirsty. The tents were burned and the women and children taken captive. Then Hazrat Sayyida Zaynab (AS) spoke in the courts of Kufa and Damascus, and the world has not forgotten since.",
+      "In the afternoon Hazrat Imam Hussain was martyred, alone and thirsty. The tents were burned and the women and children taken captive. Then Hazrat Sayyida Zaynab ﵍ spoke in the courts of Kufa and Damascus, and the world has not forgotten since.",
     ],
     narrationLines: [
       "At sunrise, the call to prayer echoed across the plains of Nainava for the last time.",
@@ -242,7 +242,7 @@ export const FEATURED_CHRONICLES: ChronicleItem[] = [
     category: "CINEMA ESSAY",
     image: "/images/karbala/euphrates-dusk.jpg",
     synopsis:
-      "A quiet look at the Euphrates River and the deep loyalty of Hazrat Abbas ibn Ali (AS), who reached the water alone yet refused to drink a single drop while the children in the camp were thirsty.",
+      "A quiet look at the Euphrates River and the deep loyalty of Hazrat Abbas ibn Ali ﵇, who reached the water alone yet refused to drink a single drop while the children in the camp were thirsty.",
     historicalNote:
       "Inspired by the real riverbanks and old written records of southern Iraq.",
     location: "Al-Furat River",
@@ -327,13 +327,13 @@ export function getChronicleById(id: string): ChronicleItem {
 export const ARCHIVE_FIGURES: ArchiveFigure[] = [
   {
     id: "imam-hussain",
-    name: "Hazrat Imam Hussain ibn Ali (AS)",
+    name: "Hazrat Imam Hussain ibn Ali ﵇",
     arabicName: "الإِمَامُ الْحُسَيْن",
     epithet: "Sayyid al-Shuhada · Master of Martyrs",
     year: "4 AH – 61 AH",
     role: "Leader of the Caravan",
     summary:
-      "Grandson of the Prophet Hazrat Muhammad (ص). By refusing to accept injustice on the plains of Nainava, he set a lasting example of honor and courage for all humanity.",
+      "Grandson of the Prophet Hazrat Muhammad ﵌. By refusing to accept injustice on the plains of Nainava, he set a lasting example of honor and courage for all humanity.",
     quote: "Death with dignity is better than a life of humiliation.",
     sermonExcerpt:
       "Indeed, I have not risen out of arrogance, nor out of insolence, nor to spread corruption or oppression. Rather, I have risen to seek reform in the community of my grandfather.",
@@ -341,7 +341,7 @@ export const ARCHIVE_FIGURES: ArchiveFigure[] = [
   },
   {
     id: "hazrat-abbas",
-    name: "Hazrat Abbas ibn Ali (AS)",
+    name: "Hazrat Abbas ibn Ali ﵇",
     arabicName: "أَبُو الْفَضْلِ الْعَبَّاس",
     epithet: "Qamar Bani Hashim · The Standard-Bearer",
     year: "26 AH – 61 AH",
@@ -355,7 +355,7 @@ export const ARCHIVE_FIGURES: ArchiveFigure[] = [
   },
   {
     id: "sayyida-zaynab",
-    name: "Hazrat Sayyida Zaynab bint Ali (AS)",
+    name: "Hazrat Sayyida Zaynab bint Ali ﵍",
     arabicName: "السَّيِّدَةُ زَيْنَب",
     epithet: "The Voice of Karbala",
     year: "5 AH – 62 AH",
@@ -369,7 +369,7 @@ export const ARCHIVE_FIGURES: ArchiveFigure[] = [
   },
   {
     id: "ali-akbar",
-    name: "Hazrat Ali al-Akbar ibn Hussain (AS)",
+    name: "Hazrat Ali al-Akbar ibn Hussain ﵇",
     arabicName: "عَلِيٌّ الأَكْبَر",
     epithet: "The Youth of Nainava",
     year: "33 AH – 61 AH",
@@ -423,7 +423,7 @@ export const AL_FURAT_CHAPTERS = [
     number: "02",
     arabic: "سَقَّاءُ كَرْبَلَاء",
     title: "The Standard-Bearer's Ride",
-    body: "When the children's thirst became too hard to bear, Hazrat Abbas ibn Ali (AS) rode out carrying a leather water bag and the flag of the camp. He broke through the soldiers and reached the cool water of Al-Furat. He lifted water in his hands, thought of the thirsty camp behind him, and let the water fall back into the river without taking a single sip.",
+    body: "When the children's thirst became too hard to bear, Hazrat Abbas ibn Ali ﵇ rode out carrying a leather water bag and the flag of the camp. He broke through the soldiers and reached the cool water of Al-Furat. He lifted water in his hands, thought of the thirsty camp behind him, and let the water fall back into the river without taking a single sip.",
     image: "/images/karbala/desert-tents.jpg",
   },
   {

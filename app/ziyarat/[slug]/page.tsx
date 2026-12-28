@@ -1,3 +1,4 @@
+import { plain } from "@/lib/honorific";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { readFile } from "fs/promises";
@@ -16,8 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const prayer = find((await params).slug);
   if (!prayer) return {};
   return {
-    title: `${prayer.name} (${prayer.arabic}) — Arabic & English`,
-    description: prayer.about,
+    title: plain(`${prayer.name} (${prayer.arabic}) — Arabic & English`),
+    description: plain(prayer.about),
     alternates: { canonical: `/ziyarat/${prayer.slug}` },
   };
 }

@@ -10,7 +10,7 @@ import { POET, RECITATION_TYPES, RecitationType, getRecitations } from "@/lib/re
 
 export const metadata: Metadata = {
   title: "Recitations — Kashmiri Manqabat & Noha",
-  description: "Kashmiri and Urdu Manqabat and Noha of the Ahlul Bayt (AS), arranged by personality.",
+  description: "Kashmiri and Urdu Manqabat and Noha of the Ahlul Bayt (ع), arranged by personality.",
   alternates: { canonical: "/recitation" },
 };
 
@@ -23,7 +23,7 @@ export default function RecitationPage() {
         urdu="کلام"
         title="Recitations"
         description={`Where a poet’s ink turns into devotion and a mourner’s tear into a promise. Kashmiri and Urdu kalam by ${POET}.`}
-        verse={{ arabic: "مَنْ قَالَ فِينَا بَيْتَ شِعْرٍ بَنَى اللَّهُ لَهُ بَيْتًا فِي الْجَنَّةِ", translation: "Whoever writes one verse of poetry for us, God builds for him a house in Paradise.", source: "Imam al-Sadiq (ع) · ‘Uyun Akhbar al-Rida" }}
+        verse={{ arabic: "مَنْ قَالَ فِينَا بَيْتَ شِعْرٍ بَنَى اللَّهُ لَهُ بَيْتًا فِي الْجَنَّةِ", translation: "Whoever writes one verse of poetry for us, God builds for him a house in Paradise.", source: "Imam al-Sadiq ﵇ · ‘Uyun Akhbar al-Rida" }}
       />
 
       <RecitationSearch>

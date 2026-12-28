@@ -9,7 +9,7 @@ import { AL_FURAT_CHAPTERS } from "@/lib/karbala-data";
 export const metadata = {
   title: "Al-Furat — The Euphrates Essay · NAINAVA",
   description:
-    "A cinematic visual essay on the Euphrates River, the Seventh of Muharram blockade, and the loyalty of Hazrat Abbas ibn Ali (AS).",
+    "A cinematic visual essay on the Euphrates River, the Seventh of Muharram blockade, and the loyalty of Hazrat Abbas ibn Ali (ع).",
 };
 
 export default function AlFuratPage() {
@@ -62,7 +62,7 @@ export default function AlFuratPage() {
             &ldquo;O SOUL, AFTER HUSSAIN THERE IS NO SWEETNESS IN LIFE. SHALL YOU DRINK COOL WATER WHILE HUSSAIN ENDURES THIRST?&rdquo;
           </blockquote>
           <p className="mt-6 text-xs uppercase tracking-[0.24em] text-[var(--gold)]">
-            Attributed to Hazrat Abbas ibn Ali (AS) at the Banks of Al-Furat · 61 AH
+            Attributed to Hazrat Abbas ibn Ali ﵇ at the Banks of Al-Furat · 61 AH
           </p>
         </div>
       </section>

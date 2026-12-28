@@ -18,8 +18,8 @@ export default function LibraryPage() {
         image="/images/shrines/imam-ali.jpg"
         urdu="المكتبة"
         title="Library"
-        description="Books that carry the voice of the Ahlul Bayt (ع) across fourteen centuries."
-        verse={{ arabic: "أَنَا مَدِينَةُ الْعِلْمِ وَعَلِيٌّ بَابُهَا", translation: "I am the city of knowledge and Ali is its gate.", source: "The Prophet (ص) — al-Mustadrak of al-Hakim" }}
+        description="Books that carry the voice of the Ahlul Bayt ﵈ across fourteen centuries."
+        verse={{ arabic: "أَنَا مَدِينَةُ الْعِلْمِ وَعَلِيٌّ بَابُهَا", translation: "I am the city of knowledge and Ali is its gate.", source: "The Prophet ﵌ — al-Mustadrak of al-Hakim" }}
         crumbs={[{ label: "Home", href: "/" }, { label: "Library" }]}
       />
       <section className="max-w-[1440px] mx-auto px-5 sm:px-10 py-10 sm:py-16">

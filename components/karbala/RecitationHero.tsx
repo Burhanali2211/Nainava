@@ -51,10 +51,7 @@ export default function RecitationHero({ image, urdu, title, description, crumbs
           </span>
         )}
         <p dir="rtl" className="animate-hero-rise font-urdu text-3xl sm:text-4xl text-[#D1A954] mb-6 leading-[2] text-left">
-          <bdi>{urdu.split(" صلی ")[0]}</bdi>
-          {urdu.includes(" صلی ") && (
-            <bdi className="block mt-5 text-xl sm:text-2xl leading-[2.4]">صلی {urdu.split(" صلی ")[1]}</bdi>
-          )}
+          <bdi>{urdu}</bdi>
         </p>
         <h1
           className={`animate-hero-rise-delay-1 font-display font-semibold text-[#F5EFE6] tracking-[0.04em] uppercase ${

@@ -10,7 +10,7 @@ export function normalize(text: string): string {
     .normalize("NFD")
     .toLowerCase()
     // vowel marks, honorific signs, tatweel
-    .replace(/[\u0300-\u036f\u0610-\u061a\u0640\u064b-\u065f\u0670\u06d6-\u06ed\ufdfa\ufdfb]/g, "")
+    .replace(/[\u0300-\u036f\u0610-\u061a\u0640\u064b-\u065f\u0670\u06d6-\u06ed\ufdfa\ufdfb\ufd40-\ufd4f]/g, "")
     .replace(/[\u0622\u0623\u0625\u0671\u0672\u0673]/g, "\u0627") // alef forms
     .replace(/[\u064a\u0649\u0620\u06cd\u06ce\u06d0\u06d2\u06d3\u0626]/g, "\u06cc") // ye forms
     .replace(/\u0643/g, "\u06a9") // kaf

@@ -1,5 +1,6 @@
 "use client";
 
+import { plain } from "@/lib/honorific";
 import { useEffect, useRef, useState } from "react";
 import { Check, Link2, MessageCircle, MoreHorizontal, Send, Share2 } from "lucide-react";
 
@@ -30,7 +31,7 @@ export default function ShareButton({ path, name, urdu, image }: { path: string;
     };
   }, [open]);
 
-  const text = `${name}\n${urdu}`;
+  const text = plain(`${name}\n${urdu}`);
   const u = encodeURIComponent(url);
   const t = encodeURIComponent(text);
   const apps = [

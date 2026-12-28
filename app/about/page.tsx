@@ -68,7 +68,7 @@ export default function AboutPage() {
             NAINAVA is a digital home for the history, shrines, and poetry of Karbala.
           </p>
           <p className="mt-8 text-base sm:text-lg text-[var(--muted)] leading-relaxed max-w-3xl">
-            Named after the ancient plain where Hazrat Imam Hussain ibn Ali (AS) and his companions camped on the second of Muharram, 61 AH, this site brings together clear historical chapters, visual stories, speeches, and noha lyrics in one calm, easy-to-read space.
+            Named after the ancient plain where Hazrat Imam Hussain ibn Ali ﵇ and his companions camped on the second of Muharram, 61 AH, this site brings together clear historical chapters, visual stories, speeches, and noha lyrics in one calm, easy-to-read space.
           </p>
         </Reveal>
 
@@ -116,9 +116,9 @@ export default function AboutPage() {
                 I design and build websites, apps and connected hardware.
               </p>
               <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-                NAINAVA is closest to my heart. I made it out of love for the Ahlul Bayt (AS), so that their story,
+                NAINAVA is closest to my heart. I made it out of love for the Ahlul Bayt ﵈, so that their story,
                 and the noha and manqabat written in their love, can be read and heard by anyone, anywhere. If one
-                person remembers Hazrat Imam Hussain (AS) a little more because of this website, the work is worth it.
+                person remembers Hazrat Imam Hussain ﵇ a little more because of this website, the work is worth it.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link

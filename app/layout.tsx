@@ -10,7 +10,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://nainava.org";
 // What people see when a link to the site is shared
 const SHARE_TITLE = "NAINAVA — Where Hussain Stood, Hearts Still Gather";
 const SHARE_TEXT =
-  "Thirsty, outnumbered, yet he never bowed. Walk the road of Karbala with Hazrat Imam Hussain (AS), and read the noha and manqabat that keep his love alive.";
+  "Thirsty, outnumbered, yet he never bowed. Walk the road of Karbala with Hazrat Imam Hussain (ع), and read the noha and manqabat that keep his love alive.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -87,6 +87,8 @@ export default function RootLayout({
           }}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        {/* Only the four honorific signs, which the Arabic font does not have */}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic&text=%EF%B5%87%EF%B5%88%EF%B5%8C%EF%B5%8D&display=swap" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"

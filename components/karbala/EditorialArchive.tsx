@@ -43,7 +43,7 @@ export default function EditorialArchive() {
                     : "border-[var(--hairline)] text-[var(--muted)]"
                 }`}
               >
-                {person.name.replace(/ \(AS\)$/, "").replace(/ (ibn|bint) .*/, "")}
+                {person.name.replace(/\u00a0[\uFD47\uFD4D]$/, "").replace(/ (ibn|bint) .*/, "")}
               </button>
             ))}
           </div>

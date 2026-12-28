@@ -28,7 +28,7 @@ export default function MonumentalQuote() {
             &ldquo;Hussain is from me, and I am from Hussain. Allah loves whoever loves Hussain.&rdquo;
           </blockquote>
           <figcaption className="mt-4 text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[var(--gold)]">
-            Prophet Hazrat Muhammad (ص) · Sunan al-Tirmidhi
+            Prophet Hazrat Muhammad ﵌ · Sunan al-Tirmidhi
           </figcaption>
         </figure>
       </div>

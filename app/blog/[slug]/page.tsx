@@ -1,3 +1,4 @@
+import { plain } from "@/lib/honorific";
 import React from "react";
 import type { Metadata } from "next";
 import { BLOG_ARTICLES, getBlogBySlug } from "@/lib/editorial-data";
@@ -18,15 +19,15 @@ export async function generateMetadata({
   const url = `${SITE_URL}/blog/${article.slug}`;
 
   return {
-    title: article.title,
-    description: article.excerpt,
+    title: plain(article.title),
+    description: plain(article.excerpt),
     keywords: article.keywords,
     alternates: { canonical: url },
     openGraph: {
       type: "article",
       url,
-      title: article.title,
-      description: article.excerpt,
+      title: plain(article.title),
+      description: plain(article.excerpt),
       publishedTime: article.isoDate,
       authors: [article.author],
       images: [
@@ -34,14 +35,14 @@ export async function generateMetadata({
           url: article.image,
           width: 1600,
           height: 900,
-          alt: article.title,
+          alt: plain(article.title),
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: article.title,
-      description: article.excerpt,
+      title: plain(article.title),
+      description: plain(article.excerpt),
       images: [article.image],
     },
   };

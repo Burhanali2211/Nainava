@@ -1,3 +1,4 @@
+import { plain } from "@/lib/honorific";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CinemaNav from "@/components/karbala/CinemaNav";
@@ -28,8 +29,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   if (!person || !isRecitationType(params.type)) return {};
   const { label } = RECITATION_TYPES[params.type];
   return {
-    title: `${label} — ${person.name}`,
-    description: `Read Kashmiri and Urdu ${label} for ${person.name}.`,
+    title: plain(`${label} — ${person.name}`),
+    description: plain(`Read Kashmiri and Urdu ${label} for ${person.name}.`),
     alternates: { canonical: `/recitation/${params.type}/${person.slug}` },
   };
 }

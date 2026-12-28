@@ -1,8 +1,9 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, HeadphoneOff, Headphones } from "lucide-react";
 import { Recitation, pageLabel } from "@/lib/recitations-data";
 import { personalityOf } from "@/lib/recitation-search";
+import { RECITATION_AUDIO } from "@/lib/recitations-audio";
 
 interface RecitationCardProps {
   item: Recitation;
@@ -15,6 +16,9 @@ interface RecitationCardProps {
 }
 
 export default function RecitationCard({ item, context, priority, under }: RecitationCardProps) {
+  const audio = Boolean(RECITATION_AUDIO[item.id]);
+  const Sound = audio ? Headphones : HeadphoneOff;
+  const sound = audio ? "Audio available" : "No audio yet";
   return (
     <Link href={`/recitation/${item.type}/${under || personalityOf(item).slug}/${item.id}`} className="n-card group flex h-full flex-col overflow-hidden">
       {/* Top of the first page: heading and opening lines */}
@@ -41,7 +45,13 @@ export default function RecitationCard({ item, context, priority, under }: Recit
             {context} · {item.language} · {item.year} · {pageLabel(item)}
           </span>
         </div>
-        <ArrowUpRight className="w-4 h-4 mt-3 shrink-0 text-[var(--crimson)]" />
+        <div className="mt-3 flex shrink-0 flex-col items-center justify-between gap-3 self-stretch">
+          <ArrowUpRight className="w-4 h-4 text-[var(--crimson)]" />
+          <span title={sound} className={audio ? "text-[var(--crimson)]" : "text-[var(--muted)] opacity-45"}>
+            <Sound className="w-4 h-4" aria-hidden />
+            <span className="sr-only">{sound}</span>
+          </span>
+        </div>
       </div>
     </Link>
   );

@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
+import Pagination from "./Pagination";
 import RecitationCard from "./RecitationCard";
 import {
   PERSONALITIES,
@@ -20,15 +21,16 @@ interface RecitationSearchProps {
   type?: RecitationType;
   /** Limit the search to one personality (its code). */
   personCode?: string;
-  /** Shown while nothing is being searched or filtered. */
-  children: React.ReactNode;
+  /** Shown while nothing is being searched or filtered. Without it, the whole scope is listed. */
+  children?: React.ReactNode;
 }
 
 const unique = (values: string[]) => Array.from(new Set(values)).sort();
 
 export default function RecitationSearch({ type, personCode, children }: RecitationSearchProps) {
   const [filters, setFilters] = useState<Filters>(EMPTY);
-  const [shown, setShown] = useState(PAGE_SIZE);
+  const [page, setPage] = useState(1);
+  const listRef = useRef<HTMLElement>(null);
   const [ready, setReady] = useState(false);
 
   // Keep the search in the address bar so Back and shared links restore it.
@@ -37,19 +39,26 @@ export default function RecitationSearch({ type, personCode, children }: Recitat
     const restored = { ...EMPTY };
     (Object.keys(EMPTY) as (keyof Filters)[]).forEach((k) => (restored[k] = params.get(k) ?? ""));
     setFilters(restored);
+    setPage(Math.max(1, Math.floor(Number(params.get("page")) || 1)));
     setReady(true);
   }, []);
 
   useEffect(() => {
     if (!ready) return;
     const params = new URLSearchParams(Object.entries(filters).filter(([, v]) => v));
+    if (page > 1) params.set("page", String(page));
     const query = params.toString();
     window.history.replaceState(window.history.state, "", query ? `?${query}` : window.location.pathname);
-  }, [filters, ready]);
+  }, [filters, page, ready]);
 
   const update = (key: keyof Filters, value: string) => {
     setFilters((f) => ({ ...f, [key]: value }));
-    setShown(PAGE_SIZE);
+    setPage(1);
+  };
+
+  const goTo = (next: number) => {
+    setPage(next);
+    listRef.current?.scrollIntoView();
   };
 
   const scope = useMemo(
@@ -71,6 +80,10 @@ export default function RecitationSearch({ type, personCode, children }: Recitat
       ),
     [scope, filters]
   );
+
+  const totalPages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
+  const current = Math.min(page, totalPages);
+  const first = (current - 1) * PAGE_SIZE;
 
   const people = PERSONALITIES.filter((p) => scope.some((r) => r.person === p.code));
   const languages = unique(scope.map((r) => r.language));
@@ -118,7 +131,7 @@ export default function RecitationSearch({ type, personCode, children }: Recitat
           {languages.length > 1 && select("language", "All languages", languages.map((l) => [l, l]))}
           {years.length > 1 && select("year", "All years", years.map((y) => [y, y]))}
           {active && (
-            <button type="button" onClick={() => { setFilters(EMPTY); setShown(PAGE_SIZE); }} className="px-3 py-2.5 text-[11px] uppercase tracking-[0.16em] text-[var(--crimson)] hover:underline">
+            <button type="button" onClick={() => { setFilters(EMPTY); setPage(1); }} className="px-3 py-2.5 text-[11px] uppercase tracking-[0.16em] text-[var(--crimson)] hover:underline">
               Clear all
             </button>
           )}
@@ -128,30 +141,26 @@ export default function RecitationSearch({ type, personCode, children }: Recitat
         </div>
       </section>
 
-      {!active ? (
+      {!active && children ? (
         children
       ) : results.length === 0 ? (
         <p className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 text-center text-[var(--muted)]">
           No recitation matches. Try a shorter word or clear a filter. Search looks at names, not at the lines inside a poem.
         </p>
       ) : (
-        <section className="max-w-[1440px] mx-auto px-5 sm:px-10 py-10 sm:py-16">
+        <section ref={listRef} className="scroll-mt-20 max-w-[1440px] mx-auto px-5 sm:px-10 py-10 sm:py-16">
+          {/* Every card is in the HTML so search engines find each link; off-page ones are hidden and load no image */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
-            {results.slice(0, shown).map((item) => (
-              <RecitationCard
-                key={item.id}
-                item={item}
-                context={`${RECITATION_TYPES[item.type].label} · ${personalityOf(item).name}`}
-              />
+            {results.map((item, i) => (
+              <div key={item.id} className={i >= first && i < first + PAGE_SIZE ? undefined : "hidden"}>
+                <RecitationCard
+                  item={item}
+                  context={active ? `${RECITATION_TYPES[item.type].label} · ${personalityOf(item).name}` : String(i + 1)}
+                />
+              </div>
             ))}
           </div>
-          {results.length > shown && (
-            <div className="mt-12 text-center">
-              <button type="button" onClick={() => setShown((n) => n + PAGE_SIZE)} className="px-6 py-3 border border-[var(--hairline)] hover:border-[var(--ink)] text-xs uppercase tracking-[0.2em] transition-colors">
-                Show more ({results.length - shown} left)
-              </button>
-            </div>
-          )}
+          <Pagination page={current} total={totalPages} onChange={goTo} />
         </section>
       )}
     </>

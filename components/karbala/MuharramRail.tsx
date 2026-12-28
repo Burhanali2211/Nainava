@@ -18,7 +18,7 @@ export default function MuharramRail({ onSelect }: MuharramRailProps) {
   };
 
   return (
-    <section id="muharram" className="py-20 sm:py-28">
+    <section id="muharram" className="pt-20 sm:pt-28 pb-12 sm:pb-20">
       {/* Header */}
       <div className="max-w-[1440px] mx-auto px-5 sm:px-10 mb-10 flex items-end justify-between gap-6">
         <div>
@@ -53,7 +53,7 @@ export default function MuharramRail({ onSelect }: MuharramRailProps) {
       {/* Horizontal Numbered Cinema Rail */}
       <div
         ref={railRef}
-        className="flex gap-8 sm:gap-12 overflow-x-auto no-scrollbar snap-x snap-mandatory px-5 sm:px-10 pb-6"
+        className="flex gap-8 sm:gap-12 overflow-x-auto overflow-y-hidden no-scrollbar snap-x snap-mandatory px-5 sm:px-10 pb-14"
       >
         {MUHARRAM_SEQUENCE.map((item) => (
           <button

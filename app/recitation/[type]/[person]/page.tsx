@@ -4,7 +4,6 @@ import CinemaNav from "@/components/karbala/CinemaNav";
 import CinemaFooter from "@/components/karbala/CinemaFooter";
 import RecitationHero from "@/components/karbala/RecitationHero";
 import RecitationSearch from "@/components/karbala/RecitationSearch";
-import RecitationCard from "@/components/karbala/RecitationCard";
 import {
   PERSONALITIES,
   RECITATION_TYPES,
@@ -57,13 +56,7 @@ export default function RecitationPersonPage({ params }: Props) {
         ]}
       />
 
-      <RecitationSearch type={type} personCode={person.code}>
-        <section className="max-w-[1440px] mx-auto px-5 sm:px-10 py-10 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
-          {items.map((item, i) => (
-            <RecitationCard key={item.id} item={item} context={String(i + 1)} />
-          ))}
-        </section>
-      </RecitationSearch>
+      <RecitationSearch type={type} personCode={person.code} />
 
       <CinemaFooter />
     </main>

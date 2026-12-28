@@ -16,9 +16,10 @@ export default function RecitationCard({ item, context }: RecitationCardProps) {
       {/* Top of the first page: heading and opening lines */}
       <div className="relative aspect-[4/3] overflow-hidden bg-[#F5EFE6] border border-[var(--hairline)] group-hover:border-[var(--gold)] transition-colors">
         <img
-          src={item.pages[0]}
+          src={`/images/thumbs/${item.id}.webp`}
           alt={`${item.name}, opening lines`}
           loading="lazy"
+          decoding="async"
           className="absolute left-0 top-[-14%] w-full max-w-none h-auto mix-blend-multiply transition-transform duration-700 group-hover:scale-[1.03]"
         />
       </div>

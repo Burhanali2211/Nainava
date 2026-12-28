@@ -92,6 +92,8 @@ export default function RecitationReaderPage({ params }: Props) {
                   alt={`${item.name}, page ${i + 1} of ${item.pages.length}`}
                   width={2000}
                   height={2829}
+                  loading={i ? "lazy" : "eager"}
+                  decoding="async"
                   className="w-full h-auto mix-blend-multiply"
                 />
               </div>

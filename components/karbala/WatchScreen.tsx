@@ -225,7 +225,7 @@ export default function WatchScreen({ item }: WatchScreenProps) {
           UP NEXT IN NAINAVA
         </h2>
 
-        <div className="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4">
+        <div className="flex gap-6 overflow-x-auto overflow-y-hidden no-scrollbar snap-x snap-mandatory pb-4">
           {upNext.map((nextItem) => (
             <Link
               key={nextItem.id}

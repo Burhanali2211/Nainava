@@ -51,7 +51,7 @@ export default function ChroniclesRail({ onSelect }: ChroniclesRailProps) {
       {/* Widescreen 16:9 Cinema Frames — No Boxy Cards */}
       <div
         ref={railRef}
-        className="flex gap-6 sm:gap-8 overflow-x-auto no-scrollbar snap-x snap-mandatory px-5 sm:px-10"
+        className="flex gap-6 sm:gap-8 overflow-x-auto overflow-y-hidden no-scrollbar snap-x snap-mandatory px-5 sm:px-10"
       >
         {FEATURED_CHRONICLES.map((item) => (
           <button

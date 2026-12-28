@@ -11,7 +11,7 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props) {
   const item = getChronicleById((await params).id);
   return {
-    title: `${item.title} — NAINAVA`,
+    title: item.title,
     description: item.synopsis,
   };
 }

@@ -8,5 +8,5 @@ export const DEVELOPER = {
   linkedin: "https://linkedin.com/in/burhanali",
   github: "https://github.com/Burhanali2211",
   instagram: "https://instagram.com/burhan_ali313",
-  photo: "/images/developer-portrait.webp",
+  photo: "/images/developer-portrait-soft.webp",
 };

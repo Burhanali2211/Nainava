@@ -105,56 +105,78 @@ export default function AboutPage() {
       </section>
 
       {/* Developer & Creator Section */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-10 py-20 sm:py-28">
+      <section className="relative mt-20 sm:mt-28 overflow-hidden bg-[#0C0908] border-y border-[#D1A954]/25">
+        <div className="about-stars absolute inset-0" aria-hidden="true" />
         <Reveal>
-          <div className="rounded-3xl bg-[#0F0B09] border border-[#D1A954]/25 px-5 py-10 sm:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <figure className="lg:col-span-5 w-full max-w-[400px] mx-auto">
-              <div className="rounded-t-full rounded-b-2xl border border-[#D1A954]/60 p-2">
-                <div className="relative overflow-hidden rounded-t-full rounded-b-xl border border-[#D1A954]/30">
-                  <img
-                    {...photo(DEVELOPER.photo)}
-                    alt="Burhan Ali with a hand on his heart among mourners"
-                    width={1200}
-                    height={1500}
-                    loading="lazy"
-                    className="w-full aspect-[4/5] object-cover"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0A0807] via-[#0A0807]/70 to-transparent pt-20 pb-4 text-center">
-                    <p dir="rtl" lang="ar" className="font-arabic text-3xl sm:text-4xl text-[#E3C27A]">
-                      لَبَّيْكَ يَا حُسَيْن
-                    </p>
-                    <p className="mt-1 text-[10px] uppercase tracking-[0.34em] text-[#F5EFE6]/70">
-                      Labbaik Ya Hussain
-                    </p>
-                  </div>
-                </div>
+          <div className="relative max-w-6xl mx-auto px-5 sm:px-10 py-16 sm:py-24 grid grid-cols-1 md:grid-cols-12 gap-14 md:gap-10 lg:gap-16 items-center">
+            <figure className="md:col-span-5 relative w-full max-w-[400px] mx-auto pt-4">
+              <div className="absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgba(209,169,84,0.22),transparent)]" aria-hidden="true" />
+              <span className="absolute left-1/2 top-0 -translate-x-1/2 w-2.5 h-2.5 rotate-45 bg-[#D1A954]" aria-hidden="true" />
+              <div className="relative mt-3 aspect-[4/5]">
+                <svg width="0" height="0" className="absolute" aria-hidden="true">
+                  <clipPath id="mihrab" clipPathUnits="objectBoundingBox">
+                    <path d="M0,1 L0,0.36 C0,0.2 0.22,0.09 0.5,0 C0.78,0.09 1,0.2 1,0.36 L1,1 Z" />
+                  </clipPath>
+                </svg>
+                <img
+                  {...photo(DEVELOPER.photo)}
+                  alt="Burhan Ali with a hand on his heart among mourners"
+                  width={1200}
+                  height={1500}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover [clip-path:url(#mihrab)]"
+                />
+                <svg
+                  viewBox="0 0 100 125"
+                  preserveAspectRatio="none"
+                  className="absolute inset-0 w-full h-full overflow-visible text-[#D1A954]"
+                  fill="none"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M0,125 L0,45 C0,25 22,11 50,0 C78,11 100,25 100,45 L100,125 Z" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+                  <path d="M-3.5,128 L-3.5,45 C-3.5,23 20,8 50,-4 C80,8 103.5,23 103.5,45 L103.5,128 Z" strokeWidth="1" opacity="0.4" vectorEffect="non-scaling-stroke" />
+                </svg>
               </div>
+              <figcaption className="relative -mt-9 mx-auto w-[86%] border border-[#D1A954]/70 bg-[#0C0908] px-4 py-3 text-center shadow-[0_18px_40px_rgba(0,0,0,0.6)]">
+                <p dir="rtl" lang="ar" className="font-arabic text-2xl sm:text-3xl text-[#E3C27A]">
+                  لَبَّيْكَ يَا حُسَيْن
+                </p>
+                <p className="mt-1 text-[10px] uppercase tracking-[0.34em] text-[#F5EFE6]/65">Labbaik Ya Hussain</p>
+              </figcaption>
             </figure>
 
-            <div className="lg:col-span-7 text-center lg:text-left">
+            <div className="md:col-span-7 text-center md:text-left">
               <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#D1A954]">
                 Creator &amp; Developer
               </span>
-              <p dir="rtl" lang="ur" className="mt-4 font-arabic text-3xl text-[#D1A954] lg:text-right lg:[direction:ltr]">
-                برہان علی
+              <h2 className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl text-[#F5EFE6] tracking-[0.05em]">
+                BURHAN ALI
+              </h2>
+              <p className="mt-2 font-arabic text-2xl sm:text-3xl text-[#D1A954]">
+                <span dir="rtl" lang="ur">برہان علی</span>
               </p>
-              <h2 className="mt-1 font-display text-4xl sm:text-5xl text-[#F5EFE6] tracking-[0.04em]">BURHAN ALI</h2>
-              <blockquote className="mt-7 font-editorial italic text-2xl sm:text-3xl leading-snug text-[#F5EFE6]">
+              <div className="mt-6 flex items-center justify-center md:justify-start gap-3 text-[#D1A954]" aria-hidden="true">
+                <span className="h-px w-14 bg-current opacity-60" />
+                <span className="w-1.5 h-1.5 rotate-45 bg-current" />
+                <span className="h-px w-14 bg-current opacity-60" />
+              </div>
+              <blockquote className="mt-6 font-editorial italic text-3xl sm:text-4xl leading-tight text-[#F5EFE6] text-balance">
                 “NAINAVA is the work closest to my heart.”
               </blockquote>
-              <p className="mt-5 text-sm sm:text-base text-[#F5EFE6]/80 leading-loose">
+              <p className="mt-6 max-w-xl mx-auto md:mx-0 text-sm sm:text-base text-[#F5EFE6]/80 leading-loose">
                 I made it out of love for the Ahlul Bayt ﵈, so that their story, and the noha and manqabat written
                 in their love, can be read and heard by anyone, anywhere. If one person remembers Hazrat Imam
                 Hussain ﵇ a little more because of this website, the work is worth it.
               </p>
-              <p className="mt-4 text-sm text-[#F5EFE6]/60 leading-loose">
+              <p className="mt-4 max-w-xl mx-auto md:mx-0 text-sm text-[#F5EFE6]/60 leading-loose">
                 I am a software developer and IoT engineer from Kashmir, working with Easyio Technologies. I design
                 and build websites, apps and connected hardware.
               </p>
-              <div className="mt-8 flex flex-wrap justify-center lg:justify-start gap-3">
+              <div className="mt-8 flex flex-wrap justify-center md:justify-start gap-3">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-[#9E1B1B] text-white text-xs font-semibold uppercase tracking-[0.2em] hover:opacity-90"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#9E1B1B] border border-[#9E1B1B] text-white text-xs font-semibold uppercase tracking-[0.2em] hover:opacity-90"
                 >
                   <span>Contact me</span>
                   <ArrowRight className="w-4 h-4" />
@@ -163,7 +185,7 @@ export default function AboutPage() {
                   href={DEVELOPER.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-sm border border-[#D1A954]/40 text-[#F5EFE6] hover:border-[#D1A954] hover:text-[#D1A954] text-xs font-semibold uppercase tracking-[0.2em] transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 border border-[#D1A954]/40 text-[#F5EFE6] hover:border-[#D1A954] hover:text-[#D1A954] text-xs font-semibold uppercase tracking-[0.2em] transition-colors"
                 >
                   <span>My website</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -172,7 +194,9 @@ export default function AboutPage() {
             </div>
           </div>
         </Reveal>
+      </section>
 
+      <section className="max-w-6xl mx-auto px-5 sm:px-10 pb-20 sm:pb-28">
         <div className="mt-14 flex flex-wrap items-center justify-center gap-8">
           <Link
             href="/recitation/noha"

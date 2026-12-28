@@ -117,7 +117,7 @@ export default async function RecitationReaderPage(props: Props) {
                   height={2829}
                   loading={i ? "lazy" : "eager"}
                   decoding="async"
-                  className="w-full h-auto mix-blend-multiply"
+                  className="n-wait-img w-full h-auto mix-blend-multiply"
                 />
               </div>
             </figure>

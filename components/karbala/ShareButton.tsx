@@ -67,7 +67,7 @@ export default function ShareButton({ path, name, urdu, image }: { path: string;
       {open && (
         <div role="group" aria-label="Share this recitation" className="absolute right-0 top-12 z-30 w-72 max-w-[calc(100vw-2.5rem)] n-card !bg-[var(--card)] p-4 shadow-2xl">
           <div className="overflow-hidden rounded-lg border border-[var(--card-border)]">
-            <img src={image} alt="" width={1200} height={630} className="w-full h-auto" />
+            <img src={image} alt="" width={1200} height={630} className="n-wait-img w-full h-auto" />
             <div className="p-3">
               <p dir="rtl" className="font-urdu text-lg leading-[2] text-[var(--gold)] text-right truncate">{urdu}</p>
               <p className="text-sm font-semibold leading-snug">{name}</p>

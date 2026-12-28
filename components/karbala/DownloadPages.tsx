@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Download } from "lucide-react";
+import { Download, Loader2 } from "lucide-react";
 
 /** Larger canvases fail on many phones, so beyond this each page is saved on its own. */
 const MAX_PIXELS = 16_700_000;
@@ -75,7 +75,8 @@ export default function DownloadPages({ name, pages }: { name: string; pages: st
       disabled={busy}
       className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-[var(--crimson)] hover:opacity-90 disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-[0.2em] rounded-sm"
     >
-      <Download className="w-4 h-4" /> {busy ? "Preparing…" : "Download"}
+      {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+      <span aria-live="polite">{busy ? "Preparing, please wait…" : "Download"}</span>
     </button>
   );
 }

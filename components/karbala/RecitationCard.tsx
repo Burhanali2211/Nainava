@@ -26,7 +26,7 @@ export default function RecitationCard({ item, context, priority, under }: Recit
           height={480}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
-          className="w-full h-full object-cover mix-blend-multiply transition-transform duration-700 group-hover:scale-[1.03]"
+          className="n-wait-img w-full h-full object-cover mix-blend-multiply transition-transform duration-700 group-hover:scale-[1.03]"
         />
       </div>
       <div className="flex flex-1 items-start justify-between gap-3 p-4 sm:p-5">

@@ -1,6 +1,7 @@
 import ScrollClickGuard from "@/components/karbala/ScrollClickGuard";
 import BackToParent from "@/components/karbala/BackToParent";
 import ImageRetry from "@/components/karbala/ImageRetry";
+import NavigationFeedback from "@/components/karbala/NavigationFeedback";
 import type { Metadata } from "next";
 import "./globals.css";
 import { SEO_KEYWORDS_20 } from "@/lib/editorial-data";
@@ -103,6 +104,8 @@ export default function RootLayout({
         <ScrollClickGuard />
         <BackToParent />
         <ImageRetry />
+        {/* After ScrollClickGuard, so a press it refuses shows nothing */}
+        <NavigationFeedback />
         {children}
       </body>
     </html>

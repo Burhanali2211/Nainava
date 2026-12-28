@@ -21,14 +21,16 @@ export default function PrayerPage({ prayer, rows }: { prayer: Prayer; rows: str
         <p className="mt-4 text-base leading-relaxed">{prayer.about}</p>
         <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">Recite: {prayer.when}</p>
 
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${prayer.video.id}`}
-          title={`${prayer.name} recitation`}
-          loading="lazy"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-          referrerPolicy="strict-origin-when-cross-origin"
-          className="mt-8 w-full aspect-video bg-[var(--surface)]"
-        />
+        <div className="n-wait-video relative mt-8 bg-[var(--surface)]">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${prayer.video.id}`}
+            title={`${prayer.name} recitation`}
+            loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="relative w-full aspect-video"
+          />
+        </div>
         <p className="mt-2 mb-10 text-xs text-[var(--muted)]">
           Video: <a href={prayer.video.channelUrl} target="_blank" rel="noopener noreferrer" className={link}>{prayer.video.channel}</a> on YouTube.
         </p>

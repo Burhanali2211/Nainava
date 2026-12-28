@@ -83,14 +83,16 @@ export default function MirGulshanPage() {
         </div>
         <div>
           <span className={`${eyebrow} text-[var(--gold)]`}>Latest from the channel</span>
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/videoseries?list=${RECITER.uploads}`}
-            title="Latest videos from Mir Gulshan"
-            loading="lazy"
-            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-            referrerPolicy="strict-origin-when-cross-origin"
-            className="mt-4 w-full aspect-video bg-[var(--surface)]"
-          />
+          <div className="n-wait-video relative mt-4 bg-[var(--surface)]">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/videoseries?list=${RECITER.uploads}`}
+              title="Latest videos from Mir Gulshan"
+              loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="relative w-full aspect-video"
+            />
+          </div>
         </div>
       </section>
 

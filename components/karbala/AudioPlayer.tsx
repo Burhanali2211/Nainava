@@ -146,6 +146,7 @@ export default function AudioPlayer({ videoId, name, reciter }: { videoId: strin
     } else {
       if (startAt.current !== null) player.current!.seekTo(startAt.current, true);
       startAt.current = null;
+      setWaiting(true);
       player.current!.playVideo();
     }
   };
@@ -245,7 +246,11 @@ export default function AudioPlayer({ videoId, name, reciter }: { videoId: strin
             <span>{duration ? clock(duration) : "–:––"}</span>
           </div>
 
-          <div className="mt-3 flex items-center justify-center gap-4">
+          <p aria-live="polite" className="h-5 text-center text-xs text-[var(--muted)]">
+            {waiting ? "Loading the audio, please wait…" : ""}
+          </p>
+
+          <div className="mt-1 flex items-center justify-center gap-4">
             <button type="button" onClick={() => skip(-5)} disabled={!duration} aria-label="Back 5 seconds" className={skipStyle}>
               <RotateCcw className="w-4 h-4" /> 5s
             </button>

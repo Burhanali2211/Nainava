@@ -31,7 +31,7 @@ export default function WatchScreen({ item }: { item: ChronicleItem }) {
       <div className="max-w-5xl mx-auto sm:px-10">
         {item.video ? (
           <>
-            <div className="relative aspect-video bg-black sm:rounded-xl overflow-hidden sm:border sm:border-white/10">
+            <div className="n-wait-video relative aspect-video bg-black sm:rounded-xl overflow-hidden sm:border sm:border-white/10">
               <iframe
                 key={item.video.id}
                 src={`https://www.youtube-nocookie.com/embed/${item.video.id}?playsinline=1&rel=0`}

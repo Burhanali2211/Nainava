@@ -30,13 +30,24 @@ const NAV_ITEMS: NavItem[] = [
       { href: "/library", label: "Library" },
     ],
   },
-  { href: "/contact", label: "Contact" },
+  {
+    label: "About",
+    links: [
+      { href: "/about", label: "About Us" },
+      { href: "/contact", label: "Contact" },
+    ],
+  },
 ];
 
 const NAV_LINKS = NAV_ITEMS.flatMap((item) => ("links" in item ? item.links : [item]));
 
-/** In the phone menu these sit side by side as buttons. */
-const READING = NAV_LINKS.filter((l) => l.href === "/recitation" || l.href.startsWith("/recitation/"));
+/** In the phone menu these are drawn as a tree: Recitation, branching into Noha and Manqabat. */
+const BRANCHES = [
+  // Noha is mourning, in blood red; Manqabat is praise, in green
+  { href: "/recitation/noha", label: "Noha", urdu: "نوحہ", colour: "bg-[#8E1414] border-[#8E1414]" },
+  { href: "/recitation/manqabat", label: "Manqabat", urdu: "منقبت", colour: "bg-[#1C5B3C] border-[#1C5B3C]" },
+];
+const IN_TREE = ["/recitation", ...BRANCHES.map((b) => b.href)];
 
 export default function CinemaNav() {
   const pathname = usePathname();
@@ -192,7 +203,7 @@ export default function CinemaNav() {
             }`}
           >
             {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-            <span className="hidden sm:inline">{isDark ? "Light" : "Dark"}</span>
+            <span className="hidden sm:inline lg:hidden xl:inline">{isDark ? "Light" : "Dark"}</span>
           </button>
 
           <Link
@@ -227,26 +238,44 @@ export default function CinemaNav() {
             <Link href="/" onClick={() => setMobileOpen(false)}>
               Home
             </Link>
-            <div className="grid grid-cols-3 gap-2 border-t border-[var(--hairline)] pt-4">
-              {READING.map((link) => (
+            <div className="border-t border-[var(--hairline)] pt-4">
+              <div className="w-full max-w-sm mx-auto text-center">
                 <Link
-                  key={link.href}
-                  href={link.href}
+                  href="/recitation"
                   onClick={() => setMobileOpen(false)}
-                  className={`flex min-h-11 items-center justify-center rounded-lg border px-1 text-center text-[10px] font-semibold tracking-[0.08em] shadow-sm active:scale-95 ${
-                    isActive(link.href)
-                      ? "border-[var(--crimson)] bg-[var(--crimson)] text-white"
-                      : "border-[var(--card-border-hover)] bg-[var(--card)]"
-                  }`}
+                  aria-current={pathname === "/recitation" ? "page" : undefined}
+                  className="inline-flex min-h-11 min-w-[60%] items-center justify-center gap-3 rounded-lg border-2 border-[var(--gold)] bg-[var(--card)] px-5 text-[11px] font-semibold tracking-[0.18em] shadow-sm active:scale-95"
                 >
-                  {link.label}
+                  <span>Recitation</span>
+                  <span lang="ur" className="font-arabic text-base tracking-normal text-[var(--gold)]">کلام</span>
                 </Link>
-              ))}
+                {/* The branches of the tree */}
+                <div aria-hidden className="mx-auto h-4 w-px bg-[var(--gold)]" />
+                <div aria-hidden className="relative h-4">
+                  <span className="absolute top-0 left-[calc(25%-3px)] right-[calc(25%-3px)] h-full rounded-t-lg border-x border-t border-[var(--gold)]" />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  {BRANCHES.map((b) => (
+                    <Link
+                      key={b.href}
+                      href={b.href}
+                      onClick={() => setMobileOpen(false)}
+                      aria-current={within(b.href) ? "page" : undefined}
+                      className={`flex min-h-16 flex-col items-center justify-center rounded-lg border text-white shadow-sm active:scale-95 ${b.colour} ${
+                        within(b.href) ? "ring-2 ring-[var(--gold)] ring-offset-2 ring-offset-[var(--canvas)]" : ""
+                      }`}
+                    >
+                      <span lang="ur" className="font-arabic text-lg leading-relaxed tracking-normal">{b.urdu}</span>
+                      <span className="text-[10px] font-semibold tracking-[0.16em]">{b.label}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
-            {NAV_ITEMS.filter((item) => !("href" in item && READING.includes(item))).map((item) =>
+            {NAV_ITEMS.filter((item) => !("href" in item && IN_TREE.includes(item.href))).map((item) =>
               "links" in item ? (
                 <div key={item.label} className="border-t border-[var(--hairline)] pt-4">
-                  <span className="block mb-3 text-[10px] text-[var(--gold)]">{item.label}</span>
+                  <span className="block mb-3 text-[10px] text-[var(--crimson)]">{item.label}</span>
                   <div className="grid grid-cols-2 gap-4">
                     {item.links.map((link) => (
                       <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className={tone(isActive(link.href))}>

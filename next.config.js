@@ -4,6 +4,7 @@ const nextConfig = {
   // Let browsers keep images instead of asking for them again on every visit
   async headers() {
     return [
+      { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       {
         source: "/images/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],

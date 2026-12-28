@@ -11,8 +11,8 @@ module.exports = {
       fontFamily: {
         display: ['"Cinzel"', "Georgia", "serif"],
         editorial: ['"Cormorant Garamond"', "Georgia", "serif"],
-        arabic: ['"Scheherazade New"', "Georgia", "serif"],
-        urdu: ['"Noto Nastaliq Urdu"', '"Scheherazade New"', "serif"],
+        arabic: ['"Al Qalam"', "Georgia", "serif"],
+        urdu: ['"Noto Nastaliq Urdu"', '"Al Qalam"', "serif"],
         sans: ['"Plus Jakarta Sans"', "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
       },
       colors: {

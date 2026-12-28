@@ -272,3 +272,17 @@ dialog::backdrop {
     transform: none;
   }
 }
+
+/* Arabic: Al Qalam Quran Majeed, the IndoPak Quran lettering (alqlm.org) */
+@font-face {
+  font-family: "Al Qalam";
+  src: url("/fonts/al-qalam.ttf") format("truetype");
+  font-display: swap;
+  size-adjust: 125%;
+}
+/* Room for the marks above and below; comes after the utilities so it wins over text sizes */
+.font-arabic {
+  font-weight: 400;
+  line-height: 1.95;
+  letter-spacing: normal;
+}

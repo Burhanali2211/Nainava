@@ -1,15 +1,12 @@
 "use client";
 
 import { photo } from "@/lib/photo";
+import Link from "next/link";
 import React, { useRef } from "react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
-import { FEATURED_CHRONICLES, ChronicleItem } from "@/lib/karbala-data";
+import { FEATURED_CHRONICLES } from "@/lib/karbala-data";
 
-interface ChroniclesRailProps {
-  onSelect: (item: ChronicleItem) => void;
-}
-
-export default function ChroniclesRail({ onSelect }: ChroniclesRailProps) {
+export default function ChroniclesRail() {
   const railRef = useRef<HTMLDivElement>(null);
 
   const scrollRail = (dir: "left" | "right") => {
@@ -59,10 +56,9 @@ export default function ChroniclesRail({ onSelect }: ChroniclesRailProps) {
       >
         {/* On phones the first story is large and the rest are compact rows */}
         {FEATURED_CHRONICLES.map((item, i) => (
-          <button
+          <Link
             key={item.id}
-            type="button"
-            onClick={() => onSelect(item)}
+            href={`/watch/${item.id}`}
             data-m={i === 0 ? "zoom" : i % 2 ? "right" : "left"}
             className={`group flex-none w-full sm:w-[460px] lg:w-[540px] snap-start text-left focus:outline-none max-sm:active:scale-[0.98] ${
               i > 0 ? "max-sm:grid max-sm:grid-cols-[6.5rem_1fr] max-sm:items-center max-sm:gap-4" : ""
@@ -101,7 +97,7 @@ export default function ChroniclesRail({ onSelect }: ChroniclesRailProps) {
                 {item.arabicTitle}
               </span>
             </div>
-          </button>
+          </Link>
         ))}
       </div>
     </section>

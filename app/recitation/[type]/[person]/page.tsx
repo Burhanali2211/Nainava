@@ -12,7 +12,7 @@ import {
   isRecitationType,
 } from "@/lib/recitations-data";
 
-type Props = { params: { type: string; person: string } };
+type Props = { params: Promise<{ type: string; person: string }> };
 
 export const dynamicParams = false;
 
@@ -22,7 +22,8 @@ export function generateStaticParams() {
   );
 }
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const person = getPersonality(params.person);
   if (!person || !isRecitationType(params.type)) return {};
   const { label } = RECITATION_TYPES[params.type];
@@ -33,7 +34,8 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function RecitationPersonPage({ params }: Props) {
+export default async function RecitationPersonPage(props: Props) {
+  const params = await props.params;
   const { type } = params;
   const person = getPersonality(params.person);
   if (!person || !isRecitationType(type)) notFound();

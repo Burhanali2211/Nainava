@@ -6,15 +6,17 @@ export function generateStaticParams() {
   return ALL_CHRONICLES.map((item) => ({ id: item.id }));
 }
 
-export function generateMetadata({ params }: { params: { id: string } }) {
-  const item = getChronicleById(params.id);
+type Props = { params: Promise<{ id: string }> };
+
+export async function generateMetadata({ params }: Props) {
+  const item = getChronicleById((await params).id);
   return {
-    title: `${item.title} — NAINAVA Screening Room`,
+    title: `${item.title} — NAINAVA`,
     description: item.synopsis,
   };
 }
 
-export default function WatchPage({ params }: { params: { id: string } }) {
-  const item = getChronicleById(params.id);
+export default async function WatchPage({ params }: Props) {
+  const item = getChronicleById((await params).id);
   return <WatchScreen item={item} />;
 }

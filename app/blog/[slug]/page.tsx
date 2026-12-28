@@ -9,12 +9,12 @@ export function generateStaticParams() {
   return BLOG_ARTICLES.map((a) => ({ slug: a.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const article = getBlogBySlug(params.slug);
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const article = getBlogBySlug((await params).slug);
   const url = `${SITE_URL}/blog/${article.slug}`;
 
   return {
@@ -47,12 +47,12 @@ export function generateMetadata({
   };
 }
 
-export default function BlogArticlePage({
+export default async function BlogArticlePage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const article = getBlogBySlug(params.slug);
+  const article = getBlogBySlug((await params).slug);
   const url = `${SITE_URL}/blog/${article.slug}`;
 
   const articleSchema = {

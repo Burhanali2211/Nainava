@@ -4,13 +4,9 @@ import { photo } from "@/lib/photo";
 import React from "react";
 import Link from "next/link";
 import { BookOpen, Play } from "lucide-react";
-import { HERO_FEATURE, ChronicleItem } from "@/lib/karbala-data";
+import { HERO_FEATURE } from "@/lib/karbala-data";
 
-interface CinemaHeroProps {
-  onSelect: (item: ChronicleItem) => void;
-}
-
-export default function CinemaHero({ onSelect }: CinemaHeroProps) {
+export default function CinemaHero() {
   return (
     <section className="relative min-h-[100svh] sm:min-h-screen w-full flex items-end overflow-hidden">
       {/* Full-bleed Cinema Artwork */}
@@ -31,7 +27,7 @@ export default function CinemaHero({ onSelect }: CinemaHeroProps) {
         <div className="max-w-3xl">
           {/* Netflix-style Series Tag */}
           <div className="flex items-center gap-3 mb-4 sm:mb-5 max-sm:justify-center">
-            <span className="max-sm:hidden inline-flex items-center justify-center w-6 h-6 bg-[var(--crimson)] text-white font-display font-bold text-sm">
+            <span className="shrink-0 inline-flex items-center justify-center w-6 h-6 bg-[var(--crimson)] text-white font-display font-bold text-sm">
               N
             </span>
             <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-[#F5EFE6]/90">
@@ -78,14 +74,13 @@ export default function CinemaHero({ onSelect }: CinemaHeroProps) {
               <span><span className="max-sm:hidden">View </span>Recitations</span>
             </Link>
 
-            <button
-              type="button"
-              onClick={() => onSelect(HERO_FEATURE)}
+            <Link
+              href="/watch/chapter-1"
               className="inline-flex items-center justify-center gap-2 sm:gap-2.5 px-2 sm:px-7 py-3.5 whitespace-nowrap bg-white/15 hover:bg-white/25 backdrop-blur-md text-[#F5EFE6] border border-white/20 font-medium text-sm tracking-wide rounded-sm transition-colors"
             >
               <Play className="w-4 h-4 fill-current" />
               <span>Play Chapter I</span>
-            </button>
+            </Link>
           </div>
         </div>
       </div>

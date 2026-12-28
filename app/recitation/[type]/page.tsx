@@ -13,7 +13,7 @@ import {
   isRecitationType,
 } from "@/lib/recitations-data";
 
-type Props = { params: { type: string } };
+type Props = { params: Promise<{ type: string }> };
 
 const HERO = {
   manqabat: {
@@ -40,7 +40,8 @@ export function generateStaticParams() {
   return Object.keys(RECITATION_TYPES).map((type) => ({ type }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   if (!isRecitationType(params.type)) return {};
   const t = RECITATION_TYPES[params.type];
   return {
@@ -50,7 +51,8 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function RecitationTypePage({ params }: Props) {
+export default async function RecitationTypePage(props: Props) {
+  const params = await props.params;
   const { type } = params;
   if (!isRecitationType(type)) notFound();
   const t = RECITATION_TYPES[type];

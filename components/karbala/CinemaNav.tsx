@@ -5,10 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Moon, Sun, Menu, X } from "lucide-react";
 
-interface CinemaNavProps {
-  onStartWatching?: () => void;
-}
-
 type NavLink = { href: string; label: string };
 type NavItem = NavLink | { label: string; links: NavLink[] };
 
@@ -38,7 +34,7 @@ const NAV_ITEMS: NavItem[] = [
 
 const NAV_LINKS = NAV_ITEMS.flatMap((item) => ("links" in item ? item.links : [item]));
 
-export default function CinemaNav({ onStartWatching }: CinemaNavProps) {
+export default function CinemaNav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [isDark, setIsDark] = useState(true);
@@ -181,22 +177,12 @@ export default function CinemaNav({ onStartWatching }: CinemaNavProps) {
             <span className="hidden sm:inline">{isDark ? "Light" : "Dark"}</span>
           </button>
 
-          {onStartWatching ? (
-            <button
-              type="button"
-              onClick={onStartWatching}
-              className="hidden sm:inline-flex items-center px-4 py-1.5 rounded-sm bg-[var(--crimson)] hover:opacity-90 text-white text-xs font-semibold uppercase tracking-[0.16em] transition-opacity"
-            >
-              Watch
-            </button>
-          ) : (
-            <Link
+          <Link
               href="/watch/stand-of-karbala"
               className="hidden sm:inline-flex items-center px-4 py-1.5 rounded-sm bg-[var(--crimson)] hover:opacity-90 text-white text-xs font-semibold uppercase tracking-[0.16em] transition-opacity"
             >
               Watch
             </Link>
-          )}
 
           <button
             type="button"

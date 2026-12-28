@@ -1,15 +1,12 @@
 "use client";
 
 import { photo } from "@/lib/photo";
+import Link from "next/link";
 import React, { useRef } from "react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
-import { MUHARRAM_SEQUENCE, ChronicleItem } from "@/lib/karbala-data";
+import { MUHARRAM_SEQUENCE } from "@/lib/karbala-data";
 
-interface MuharramRailProps {
-  onSelect: (item: ChronicleItem) => void;
-}
-
-export default function MuharramRail({ onSelect }: MuharramRailProps) {
+export default function MuharramRail() {
   const railRef = useRef<HTMLDivElement>(null);
 
   const scrollByAmount = (direction: "left" | "right") => {
@@ -60,10 +57,9 @@ export default function MuharramRail({ onSelect }: MuharramRailProps) {
         className="flex gap-8 sm:gap-12 overflow-x-auto overflow-y-hidden no-scrollbar snap-x snap-mandatory px-5 sm:px-10 pb-14 max-sm:grid max-sm:grid-cols-2 max-sm:gap-3 max-sm:overflow-visible max-sm:pb-10"
       >
         {MUHARRAM_SEQUENCE.map((item, i) => (
-          <button
+          <Link
             key={item.id}
-            type="button"
-            onClick={() => onSelect(item)}
+            href={`/watch/${item.id}`}
             data-m={i % 2 ? "right" : "left"}
             className="group relative flex-none snap-start flex items-end text-left focus:outline-none max-sm:even:top-5 max-sm:active:scale-[0.97]"
           >
@@ -97,12 +93,15 @@ export default function MuharramRail({ onSelect }: MuharramRailProps) {
                 <h3 className="font-display text-[13px] sm:text-xl font-medium text-[#F5EFE6] leading-tight">
                   {item.title}
                 </h3>
+                <p className="max-sm:hidden mt-1.5 text-xs leading-relaxed text-[#F5EFE6]/80">
+                  {item.subtitle}
+                </p>
                 <p className="font-arabic text-xs sm:text-sm text-[#F5EFE6]/70 mt-1">
                   {item.arabicTitle}
                 </p>
               </div>
             </div>
-          </button>
+          </Link>
         ))}
       </div>
     </section>

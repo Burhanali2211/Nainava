@@ -15,7 +15,7 @@ import {
   pageLabel,
 } from "@/lib/recitations-data";
 
-type Props = { params: { type: string; person: string; id: string } };
+type Props = { params: Promise<{ type: string; person: string; id: string }> };
 
 export const dynamicParams = false;
 
@@ -27,7 +27,7 @@ export function generateStaticParams() {
   }));
 }
 
-function find(params: Props["params"]) {
+function find(params: Awaited<Props["params"]>) {
   const person = getPersonality(params.person);
   if (!person || !isRecitationType(params.type)) return null;
   const items = getRecitations(params.type, person.code);
@@ -36,7 +36,8 @@ function find(params: Props["params"]) {
   return { type: params.type, person, items, index };
 }
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const found = find(params);
   if (!found) return {};
   const { label } = RECITATION_TYPES[found.type];
@@ -47,7 +48,8 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function RecitationReaderPage({ params }: Props) {
+export default async function RecitationReaderPage(props: Props) {
+  const params = await props.params;
   const found = find(params);
   if (!found) notFound();
   const { type, person, items, index } = found;

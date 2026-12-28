@@ -1,12 +1,12 @@
 /**
- * Props for an <img> that downloads a copy sized for the screen instead of the original file.
- * The copies are made and cached by Next's image service; the file in public/ stays untouched.
+ * Props for an <img>: phones get the small copy made by scripts/make-small-images.py,
+ * wider screens the original. Both are plain files, so there is no resizing service to fail.
  */
-const WIDTHS = [384, 640, 828, 1200, 1920];
+import widths from "./photo-widths.json";
 
 export function photo(src: string, sizes = "100vw") {
-  // Vector and remote images are served as they are
-  if (!src.startsWith("/images/") || src.endsWith(".svg")) return { src };
-  const at = (w: number) => `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=78`;
-  return { sizes, srcSet: WIDTHS.map((w) => `${at(w)} ${w}w`).join(", "), src: at(1200) };
+  const full = (widths as Record<string, number>)[src];
+  if (!full) return { src };
+  const small = src.replace("/images/", "/images/small/");
+  return { sizes, srcSet: `${small} 640w, ${src} ${full}w`, src };
 }

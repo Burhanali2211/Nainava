@@ -1,5 +1,6 @@
 import ScrollClickGuard from "@/components/karbala/ScrollClickGuard";
 import BackToParent from "@/components/karbala/BackToParent";
+import ImageRetry from "@/components/karbala/ImageRetry";
 import type { Metadata } from "next";
 import "./globals.css";
 import { SEO_KEYWORDS_20 } from "@/lib/editorial-data";
@@ -94,6 +95,7 @@ export default function RootLayout({
       <body className="bg-[var(--canvas)] text-[var(--ink)] min-h-screen antialiased selection:bg-[var(--crimson)] selection:text-white font-sans transition-colors duration-300">
         <ScrollClickGuard />
         <BackToParent />
+        <ImageRetry />
         {children}
       </body>
     </html>

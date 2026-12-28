@@ -96,11 +96,11 @@ export default function AboutPage() {
             <div className="md:col-span-5">
               <img
                 {...photo(DEVELOPER.photo, "(min-width: 768px) 380px, 100vw")}
-                alt="Burhan Ali working on an electronics project"
-                width={1200}
-                height={800}
+                alt="Burhan Ali with a hand on his heart among mourners"
+                width={1000}
+                height={1000}
                 loading="lazy"
-                className="w-full aspect-[3/2] md:aspect-[4/5] object-cover object-left rounded-xl border border-[var(--card-border)]"
+                className="w-full aspect-square md:aspect-[4/5] object-cover object-[35%_center] rounded-xl border border-[var(--card-border)]"
               />
             </div>
 

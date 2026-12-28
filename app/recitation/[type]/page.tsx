@@ -27,9 +27,9 @@ const HERO = {
   noha: {
     eyebrow: "Grief · Remembrance · Azadari",
     verse: {
-      arabic: "إِنَّ يَوْمَ الْحُسَيْنِ أَقْرَحَ جُفُونَنَا وَأَسْبَلَ دُمُوعَنَا",
-      translation: "The day of Husayn has wounded our eyelids and set our tears flowing.",
-      source: "Imam al-Ridha (ع) · al-Amali of Shaykh al-Saduq",
+      arabic: "إِنَّ لِقَتْلِ الْحُسَيْنِ حَرَارَةً فِي قُلُوبِ الْمُؤْمِنِينَ لَا تَبْرُدُ أَبَدًا",
+      translation: "The killing of Husayn has lit a fire in the hearts of the believers that will never grow cold.",
+      source: "The Prophet (ص) · Mustadrak al-Wasa’il",
     },
   },
 };

@@ -79,6 +79,15 @@ export default function CinemaFooter() {
               <Link href="/reciter/mir-gulshan" className="block hover:text-[var(--ink)] transition-colors">
                 Reciter: Mir Gulshan
               </Link>
+              <Link href="/duas" className="block hover:text-[var(--ink)] transition-colors">
+                Duas
+              </Link>
+              <Link href="/ziyarat" className="block hover:text-[var(--ink)] transition-colors">
+                Ziyarat
+              </Link>
+              <Link href="/library" className="block hover:text-[var(--ink)] transition-colors">
+                Library
+              </Link>
               <Link href="/blog" className="block hover:text-[var(--ink)] transition-colors">
                 The Nainava Journal
               </Link>

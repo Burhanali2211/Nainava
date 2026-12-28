@@ -63,13 +63,13 @@ export const RECITATION_TYPES: Record<
     label: "Manqabat",
     urdu: "منقبت",
     image: art("shrine-arches"),
-    blurb: "Poems of praise and love for the Prophet (ص) and his Ahlul Bayt (ع).",
+    blurb: "When love of the Prophet (ص) and his family overflows the heart, it becomes poetry.",
   },
   noha: {
     label: "Noha",
     urdu: "نوحہ",
     image: art("ashura-lanterns"),
-    blurb: "Elegies of grief for Karbala and the martyrs.",
+    blurb: "Fourteen centuries have passed, and the tears for Karbala have not dried.",
   },
 };
 

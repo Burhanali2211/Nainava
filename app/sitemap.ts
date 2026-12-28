@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { PRAYERS } from "@/lib/prayers-data";
 import { BLOG_ARTICLES } from "@/lib/editorial-data";
 import { ALL_CHRONICLES } from "@/lib/karbala-data";
 import { PERSONALITIES, RECITATIONS } from "@/lib/recitations-data";
@@ -14,6 +15,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/chronicles`, changeFrequency: "weekly", priority: 0.85 },
     { url: `${SITE_URL}/voices`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/reciter/mir-gulshan`, changeFrequency: "weekly", priority: 0.8 },
+    ...["duas", "ziyarat", "library", ...PRAYERS.map((p) => `${p.kind}/${p.slug}`)].map((route) => ({
+      url: `${SITE_URL}/${route}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.6 },
   ];
 

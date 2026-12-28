@@ -12,6 +12,7 @@ import EditorialArchive from "./EditorialArchive";
 import CinemaFooter from "./CinemaFooter";
 import ChronicleModal from "./ChronicleModal";
 import Reveal from "./Reveal";
+import HomeLibrary from "@/components/prayers/HomeLibrary";
 
 export default function NainavaCinemaApp() {
   const [selectedChronicle, setSelectedChronicle] = useState<ChronicleItem | null>(null);
@@ -34,6 +35,9 @@ export default function NainavaCinemaApp() {
       </Reveal>
       <Reveal>
         <EditorialArchive />
+      </Reveal>
+      <Reveal>
+        <HomeLibrary />
       </Reveal>
       <CinemaFooter />
       <ChronicleModal

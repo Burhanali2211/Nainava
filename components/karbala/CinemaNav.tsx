@@ -16,6 +16,9 @@ const NAV_LINKS = [
   { href: "/recitation/noha", label: "Noha" },
   { href: "/recitation/manqabat", label: "Manqabat" },
   { href: "/recitation", label: "Recitation" },
+  { href: "/duas", label: "Duas" },
+  { href: "/ziyarat", label: "Ziyarat" },
+  { href: "/library", label: "Library" },
   { href: "/blog", label: "Journal" },
   { href: "/voices", label: "Voices" },
 ];
@@ -84,7 +87,7 @@ export default function CinemaNav({ onStartWatching }: CinemaNavProps) {
         {/* Primary Links */}
         <nav
           aria-label="Primary"
-          className={`hidden xl:flex items-center gap-6 text-xs uppercase tracking-[0.2em] font-medium ${
+          className={`hidden xl:flex items-center gap-3.5 text-[10.5px] tracking-[0.06em] 2xl:gap-5 2xl:text-xs 2xl:tracking-[0.1em] uppercase font-medium ${
             scrolled ? "text-[var(--muted)]" : "text-[#F5EFE6]/80"
           }`}
         >

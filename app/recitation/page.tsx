@@ -22,7 +22,8 @@ export default function RecitationPage() {
         image="/images/karbala/hero-nainava.jpg"
         urdu="کلام"
         title="Recitations"
-        description={`Kashmiri and Urdu kalam by ${POET}. Choose Manqabat or Noha, then the personality.`}
+        description={`Where a poet’s ink turns into devotion and a mourner’s tear into a promise. Kashmiri and Urdu kalam by ${POET}.`}
+        verse={{ arabic: "مَنْ قَالَ فِينَا بَيْتَ شِعْرٍ بَنَى اللَّهُ لَهُ بَيْتًا فِي الْجَنَّةِ", translation: "Whoever writes one verse of poetry for us, God builds for him a house in Paradise.", source: "Imam al-Sadiq (ع) · ‘Uyun Akhbar al-Rida" }}
       />
 
       <RecitationSearch>

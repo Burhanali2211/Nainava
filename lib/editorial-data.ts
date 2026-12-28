@@ -297,7 +297,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     date: "Muharram 1448 AH",
     isoDate: "2026-07-08",
     author: "Nainava Research Desk",
-    image: "/images/karbala/shrine-arches.jpg",
+    image: "/images/karbala/haram-wall.jpg",
     excerpt:
       "A clear, authentic explanation of who the Ahlulbayt are, what the Verse of Purification (Surah Al-Ahzab 33:33) says, and the famous Hadith al-Kisa.",
     pullQuote:
@@ -417,7 +417,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     date: "Rajab 1448 AH",
     isoDate: "2026-07-12",
     author: "Nainava Research Desk",
-    image: "/images/karbala/shrine-arches.jpg",
+    image: "/images/karbala/haram-wall.jpg",
     excerpt:
       "Discover the authentic life of Hazrat Imam Ali ﵇—his birth inside the Kaaba on 13 Rajab, his brotherhood with Prophet Hazrat Muhammad ﵌, and his timeless advice on justice in Nahj al-Balagha.",
     pullQuote:
@@ -691,7 +691,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     date: "Muharram 1448 AH",
     isoDate: "2026-07-24",
     author: "Nainava Research Desk",
-    image: "/images/karbala/shrine-arches.jpg",
+    image: "/images/karbala/haram-wall.jpg",
     excerpt:
       "A clear, easy-to-read guide to all Twelve Imams from the family of Prophet Hazrat Muhammad ﵌, from Hazrat Imam Ali ﵇ to Imam al-Mahdi (AJ).",
     pullQuote:

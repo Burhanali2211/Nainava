@@ -70,7 +70,7 @@ export const MUHARRAM_SEQUENCE: ChronicleItem[] = [
     era: "Rajab 60 AH",
     duration: "Short read",
     category: "Chapter I",
-    image: "/images/karbala/shrine-arches.jpg",
+    image: "/images/karbala/haram-wall.jpg",
     synopsis:
       "At dusk in Medina, Hazrat Imam Hussain leaves the city of his grandfather so he does not have to support an unjust ruler.",
     historicalNote:
@@ -260,7 +260,7 @@ export const FEATURED_CHRONICLES: ChronicleItem[] = [
     era: "Architecture",
     duration: "Short read",
     category: "VISUAL ARCHIVE",
-    image: "/images/karbala/shrine-arches.jpg",
+    image: "/images/karbala/haram-wall.jpg",
     synopsis:
       "How generations of builders, artists, and stoneworkers turned the empty desert of Nainava into one of the most loved and visited holy places in the world.",
     historicalNote:
@@ -365,7 +365,7 @@ export const ARCHIVE_FIGURES: ArchiveFigure[] = [
     quote: "I saw nothing except beauty.",
     sermonExcerpt:
       "Scheme whatever scheme you wish, strive with all your effort—by God, you shall never erase our remembrance, nor extinguish our revelation.",
-    image: "/images/karbala/shrine-arches.jpg",
+    image: "/images/karbala/haram-wall.jpg",
   },
   {
     id: "ali-akbar",
@@ -431,6 +431,6 @@ export const AL_FURAT_CHAPTERS = [
     arabic: "ذِكْرَى الْمَاء",
     title: "Water as Living Memory",
     body: "Ever since that day, clean water has carried the memory of Nainava. From Karbala and Basra to Srinagar and cities across the world, people set up free water stalls in the heat of summer, offering a cool drink to travelers in loving memory of the thirst of Karbala.",
-    image: "/images/karbala/shrine-arches.jpg",
+    image: "/images/karbala/haram-wall.jpg",
   },
 ];

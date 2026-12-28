@@ -71,7 +71,7 @@ export const PRAYER_KINDS: Record<PrayerKind, { label: string; arabic: string; i
     verse: { arabic: "ادْعُونِي أَسْتَجِبْ لَكُمْ", translation: "Call upon Me, and I will answer you.", source: "Quran 40:60" },
   },
   ziyarat: {
-    label: "Ziyarat", arabic: "الزيارات", image: "/images/shrines/imam-hussain.jpg",
+    label: "Ziyarat", arabic: "الزيارات", image: "/images/karbala/karbala-dome.jpg",
     description: "The road to Karbala may be long, but a salam from a loving heart arrives at once.",
     verse: { arabic: "حُسَيْنٌ مِنِّي وَأَنَا مِنْ حُسَيْنٍ", translation: "Hussain is from me, and I am from Hussain.", source: "The Prophet ﵌ — Jami' al-Tirmidhi 3775" },
   },

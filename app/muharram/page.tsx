@@ -21,11 +21,12 @@ export default function MuharramPage() {
       <section className="relative min-h-[78vh] w-full flex items-end overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            {...photo("/images/karbala/desert-tents.jpg")}
-            alt="Desert encampment tents of Nainava at twilight"
+            {...photo("/images/karbala/karbala-dome.jpg")}
+            alt="The golden dome of the shrine at Karbala with its black mourning flag"
             className="w-full h-full object-cover object-center select-none"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0807]/85 via-[#0A0807]/50 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0807] via-[#0A0807]/55 to-transparent lg:hidden" />
+          <div className="absolute inset-0 max-lg:hidden bg-gradient-to-r from-[#0A0807]/85 via-[#0A0807]/50 to-transparent" />
           <div className="hero-fade absolute inset-x-0 bottom-0 pointer-events-none" />
         </div>
 

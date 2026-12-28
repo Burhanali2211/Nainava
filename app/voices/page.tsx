@@ -20,11 +20,12 @@ export default function VoicesPage() {
       <section className="relative min-h-[72vh] w-full flex items-end overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            {...photo("/images/karbala/shrine-arches.jpg")}
-            alt="Historic Islamic courtyard arches bathed in golden morning light"
+            {...photo("/images/karbala/haram-wall.jpg")}
+            alt="Painted tile work on the wall of a holy shrine"
             className="w-full h-full object-cover object-center select-none"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0807]/90 via-[#0A0807]/50 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0807] via-[#0A0807]/55 to-transparent lg:hidden" />
+          <div className="absolute inset-0 max-lg:hidden bg-gradient-to-r from-[#0A0807]/90 via-[#0A0807]/50 to-transparent" />
           <div className="hero-fade absolute inset-x-0 bottom-0 pointer-events-none" />
         </div>
 

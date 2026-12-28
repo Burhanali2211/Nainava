@@ -123,15 +123,15 @@ html:not(.dark) .cine-fade {
   display: none;
 }
 
-/* The same photographs, a little brighter for daytime */
+/* The same photographs for daytime: hardly brightened, so the writing on them stays clear */
 html:not(.dark) section:has(> div > .hero-fade) > div > img,
 html:not(.dark) .cine-art {
-  filter: brightness(1.45) saturate(1.12);
+  filter: brightness(1.08) saturate(1.08);
 }
 
 html:not(.dark) section:has(> div > .hero-fade) > div > img ~ div,
 html:not(.dark) .cine-scrim {
-  opacity: 0.8;
+  opacity: 0.95;
 }
 
 /* In dark mode the dawn sky is dimmed to night and the fade is longer and eased,
@@ -407,4 +407,14 @@ a:active.n-media {
   to {
     transform: scaleX(0.92);
   }
+}
+
+/* The dome stands at the right edge of this photograph: keep it in view when cropped */
+img[src*="karbala-dome"] {
+  object-position: 100% 60%;
+}
+
+/* A soft shadow keeps writing readable where it lies across a photograph */
+section:has(> div > .hero-fade) > div :is(h1, p, nav, blockquote) {
+  text-shadow: 0 1px 3px rgba(10, 8, 7, 0.7), 0 0 18px rgba(10, 8, 7, 0.55);
 }

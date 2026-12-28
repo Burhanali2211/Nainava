@@ -15,7 +15,7 @@ export default function LibraryPage() {
     <main className="min-h-screen bg-[var(--canvas)] text-[var(--ink)] transition-colors duration-300">
       <CinemaNav />
       <RecitationHero
-        image="/images/shrines/imam-ali.jpg"
+        image="/images/karbala/imam-ali-roza.jpg"
         urdu="المكتبة"
         title="Library"
         description="Books that carry the voice of the Ahlul Bayt ﵈ across fourteen centuries."

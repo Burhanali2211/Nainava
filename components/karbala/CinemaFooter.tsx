@@ -18,14 +18,14 @@ export default function CinemaFooter() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A0807]/90 via-[#0A0807]/35 to-transparent" />
 
         <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-10 py-12 sm:py-24 max-sm:text-center">
-          <p data-m="up" className="font-arabic text-2xl sm:text-3xl text-[#D1A954] mb-3">
-            السَّلَامُ عَلَى الْحُسَيْن
-          </p>
-          <h2 data-m="zoom" className="font-display text-3xl sm:text-6xl lg:text-7xl font-medium tracking-[0.05em] text-[#F5EFE6] leading-[1.05] max-w-4xl">
-            LABBAYK, YA HUSSAIN.
+          <h2 data-m="zoom" lang="ar" className="font-arabic text-balance text-3xl sm:text-5xl text-[#E2BC68] leading-[1.7] sm:leading-[1.7] max-w-3xl [text-shadow:0_2px_14px_rgba(10,8,7,0.85)]">
+            إِنَّ الْحُسَيْنَ مِصْبَاحُ الْهُدَىٰ وَسَفِينَةُ النَّجَاةِ
           </h2>
           <p data-m="up" className="mt-4 max-w-2xl max-sm:mx-auto font-editorial italic text-lg sm:text-2xl leading-snug text-[#F5EFE6]/85">
-            You asked, &ldquo;Is there anyone to help me?&rdquo; Centuries later, our hearts still answer: we are here.
+            &ldquo;Indeed, Hussain is the lamp of guidance and the ark of salvation.&rdquo;
+          </p>
+          <p data-m="up" className="mt-3 text-[11px] uppercase tracking-[0.2em] text-[#F5EFE6]/60">
+            The Prophet Muhammad ﵌
           </p>
         </div>
       </div>

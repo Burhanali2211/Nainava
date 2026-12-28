@@ -50,7 +50,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const description = `${item.urdu} — ${item.language} ${label} for ${found.person.name} by ${POET}.`;
   const url = `/recitation/${found.type}/${found.person.slug}/${item.id}`;
   // The top of the first page, cut to the shape that chat apps show (see public/images/share)
-  const image = { url: `/images/share/${item.id}.jpg`, width: 1200, height: 630, alt: item.name };
+  const image = { url: `/images/share/${item.id}.jpg?v=2`, width: 1200, height: 630, alt: item.name };
   return {
     title,
     description,
@@ -88,7 +88,7 @@ export default async function RecitationReaderPage(props: Props) {
             <span aria-hidden>/</span>
             <Link href={base} className="hover:text-[var(--crimson)]">{person.name}</Link>
           </nav>
-          <ShareButton path={`${base}/${item.id}`} name={item.name} urdu={item.urdu} image={`/images/share/${item.id}.jpg`} />
+          <ShareButton path={`${base}/${item.id}`} name={item.name} urdu={item.urdu} image={`/images/share/${item.id}.jpg?v=2`} />
         </div>
 
         <p dir="rtl" className="font-urdu text-3xl sm:text-4xl text-[var(--gold)] leading-[2.2] text-left mb-3">

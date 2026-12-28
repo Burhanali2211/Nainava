@@ -31,9 +31,9 @@ export const metadata: Metadata = {
       "Explore the real history of Nainava, Karbala, the Twelve Imams of Ahlulbayt, and classic Urdu & Arabic elegies in clear, simple English.",
     images: [
       {
-        url: "/images/karbala/hero-nainava.jpg",
-        width: 1600,
-        height: 900,
+        url: "/images/share/home.jpg",
+        width: 1200,
+        height: 630,
         alt: "NAINAVA — Plains of Karbala at Dusk",
       },
     ],
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "NAINAVA — Authentic History of Karbala & Ahlulbayt",
     description:
       "Verified history of Nainava, Karbala, Ashura, and the Ahlulbayt written in easy English.",
-    images: ["/images/karbala/hero-nainava.jpg"],
+    images: ["/images/share/home.jpg"],
   },
 };
 

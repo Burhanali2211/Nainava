@@ -1,3 +1,4 @@
+import { RECITER } from "@/lib/reciter-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -46,6 +47,17 @@ export default function RecitationPage() {
           })}
         </section>
       </RecitationSearch>
+
+      <section className="max-w-[1440px] mx-auto px-5 sm:px-10 pb-12 sm:pb-16">
+        <Link href={RECITER.href} className="group flex items-center gap-5 sm:gap-8 border-y border-[var(--hairline)] py-8">
+          <img src={RECITER.image} alt="" className="w-20 h-20 sm:w-28 sm:h-28 rounded-full object-cover ring-1 ring-[var(--gold)]" />
+          <span>
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--gold)]">Poet · Reciter</span>
+            <span className="mt-1 block font-display text-2xl sm:text-4xl group-hover:text-[var(--gold)]">{RECITER.name}</span>
+            <span className="mt-1 block text-sm text-[var(--muted)]">About him and his YouTube channel</span>
+          </span>
+        </Link>
+      </section>
 
       <CinemaFooter />
     </main>

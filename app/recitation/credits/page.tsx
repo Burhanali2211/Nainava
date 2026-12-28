@@ -14,7 +14,7 @@ export default function CreditsPage() {
         </Link>
         <h1 className="mt-4 font-display text-3xl sm:text-4xl">Photo Credits</h1>
         <p className="mt-3 text-[var(--muted)]">
-          Photographs from Wikimedia Commons, resized and cropped to fit the page, under the licence shown.
+          These card photographs are from Wikimedia Commons, resized and cropped to fit the page, under the licence shown.
         </p>
         <ul className="mt-10 divide-y divide-[var(--hairline)]">
           {SHRINE_CREDITS.map((c) => (

@@ -79,7 +79,8 @@ export default function RecitationReaderPage({ params }: Props) {
         </p>
         <h1 className="font-display text-2xl sm:text-4xl font-semibold leading-snug">{item.name}</h1>
         <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[var(--muted)]">
-          {person.name} · {item.language} {t.label} · {POET} · {item.year} · {pageLabel(item)} · {index + 1} of {items.length}
+          {person.name} · {item.language} {t.label} ·{" "}
+          <Link href="/reciter/mir-gulshan" className="underline hover:text-[var(--gold)]">{POET}</Link> · {item.year} · {pageLabel(item)} · {index + 1} of {items.length}
         </p>
 
         <div className="mt-8 space-y-6">

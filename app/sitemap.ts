@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/al-furat`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/chronicles`, changeFrequency: "weekly", priority: 0.85 },
     { url: `${SITE_URL}/voices`, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${SITE_URL}/reciter/mir-gulshan`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.6 },
   ];
 

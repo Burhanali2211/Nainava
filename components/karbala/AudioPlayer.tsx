@@ -41,7 +41,7 @@ function loadApi() {
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 /** Plays the sound of a YouTube recording: the video itself stays out of sight. */
-export default function AudioPlayer({ videoId, name }: { videoId: string; name: string }) {
+export default function AudioPlayer({ videoId, name, reciter }: { videoId: string; name: string; reciter?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const player = useRef<YTPlayer | null>(null);
@@ -202,6 +202,7 @@ export default function AudioPlayer({ videoId, name }: { videoId: string; name: 
   return (
     <section ref={box} aria-label={`Listen to ${name}`} className="n-card p-4 sm:p-5">
       <h2 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--gold)]">Listen now</h2>
+      {reciter && <p className="-mt-1.5 mb-3 text-sm text-[var(--muted)]">Recited by {reciter}</p>}
 
       {failed ? (
         <p className="text-sm text-[var(--muted)]">

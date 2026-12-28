@@ -1,7 +1,7 @@
 import AudioPlayer from "@/components/karbala/AudioPlayer";
 import DownloadPages from "@/components/karbala/DownloadPages";
 import ShareButton from "@/components/karbala/ShareButton";
-import { RECITATION_AUDIO } from "@/lib/recitations-audio";
+import { RECITATION_AUDIO, RECITATION_RECITERS } from "@/lib/recitations-audio";
 import { photo } from "@/lib/photo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -124,7 +124,7 @@ export default async function RecitationReaderPage(props: Props) {
 
         {videoId && (
           <div className="mt-4">
-            <AudioPlayer key={videoId} videoId={videoId} name={item.name} />
+            <AudioPlayer key={videoId} videoId={videoId} name={item.name} reciter={RECITATION_RECITERS[item.id]} />
           </div>
         )}
 

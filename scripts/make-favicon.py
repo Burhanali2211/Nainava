@@ -1,7 +1,6 @@
 """Makes the site icons from the round emblem in public/images/logo.
 
 Run from the project root:  python scripts/make-favicon.py   (needs Pillow)
-Then run scripts/make-share-images.py so link previews carry the same emblem.
 """
 from PIL import Image, ImageDraw, ImageOps
 
@@ -25,7 +24,6 @@ def at(width):
     return round_logo.resize((width, width), Image.LANCZOS)
 
 
-at(512).save("public/images/logo-round.png", optimize=True)
 at(192).save("app/icon.png", optimize=True)
 at(256).save("app/favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
 # iPhones paint see-through corners black and round the square themselves

@@ -101,6 +101,9 @@ export default function CinemaFooter() {
               <Link href="/about" className="block hover:text-[var(--ink)] transition-colors">
                 About NAINAVA
               </Link>
+              <Link href="/contact" className="block hover:text-[var(--ink)] transition-colors">
+                Contact
+              </Link>
             </div>
 
             <div className="space-y-3 max-sm:col-span-2 max-sm:border-t max-sm:border-[var(--hairline)] max-sm:pt-6">

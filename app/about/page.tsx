@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import CinemaNav from "@/components/karbala/CinemaNav";
 import CinemaFooter from "@/components/karbala/CinemaFooter";
 import Reveal from "@/components/karbala/Reveal";
+import { DEVELOPER } from "@/lib/developer";
 
 export const metadata = {
   title: "About NAINAVA — Curatorial Charter",
@@ -93,29 +94,50 @@ export default function AboutPage() {
         <Reveal>
           <div className="mt-20 pt-14 border-t border-[var(--hairline)] grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
             <div className="md:col-span-5">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[var(--gold)] block mb-2">
+              <img
+                {...photo(DEVELOPER.photo, "(min-width: 768px) 380px, 100vw")}
+                alt="Burhan Ali working on an electronics project"
+                width={1200}
+                height={800}
+                loading="lazy"
+                className="w-full aspect-[3/2] md:aspect-[4/5] object-cover object-left rounded-xl border border-[var(--card-border)]"
+              />
+            </div>
+
+            <div className="md:col-span-7 space-y-5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[var(--gold)] block">
                 CREATOR & DEVELOPER
               </span>
               <h2 className="font-display text-3xl sm:text-4xl text-[var(--ink)]">
                 BURHAN ALI
               </h2>
-            </div>
-
-            <div className="md:col-span-7 space-y-5">
               <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-                NAINAVA is designed and developed by{" "}
-                <strong className="text-[var(--ink)] font-semibold">Burhan Ali</strong>{" "}
-                to share the authentic history of Karbala, the Ahlulbayt (AS), and classic Urdu, Arabic, and Kashmiri poetry in a calm, modern, and easy-to-read digital home.
+                I am a software developer and IoT engineer from Kashmir, working with Easyio Technologies.
+                I design and build websites, apps and connected hardware.
               </p>
-              <a
-                href="https://itx-ali.netlify.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 border border-[var(--hairline)] hover:border-[var(--crimson)] hover:text-[var(--crimson)] text-xs font-semibold uppercase tracking-[0.2em] transition-colors"
-              >
-                <span>Visit itx-ali.netlify.app</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
+              <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+                NAINAVA is closest to my heart. I made it out of love for the Ahlul Bayt (AS), so that their story,
+                and the noha and manqabat written in their love, can be read and heard by anyone, anywhere. If one
+                person remembers Hazrat Imam Hussain (AS) a little more because of this website, the work is worth it.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--crimson)] text-white text-xs font-semibold uppercase tracking-[0.2em] hover:opacity-90"
+                >
+                  <span>Contact me</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a
+                  href={DEVELOPER.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 border border-[var(--hairline)] hover:border-[var(--crimson)] hover:text-[var(--crimson)] text-xs font-semibold uppercase tracking-[0.2em] transition-colors"
+                >
+                  <span>My website</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           </div>
         </Reveal>

@@ -30,6 +30,7 @@ const NAV_ITEMS: NavItem[] = [
       { href: "/library", label: "Library" },
     ],
   },
+  { href: "/contact", label: "Contact" },
 ];
 
 const NAV_LINKS = NAV_ITEMS.flatMap((item) => ("links" in item ? item.links : [item]));

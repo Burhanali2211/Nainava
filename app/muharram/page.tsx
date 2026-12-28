@@ -1,7 +1,7 @@
 import { photo } from "@/lib/photo";
 import React from "react";
 import Link from "next/link";
-import { Play, MapPin, Clock, ArrowRight } from "lucide-react";
+import { BookOpen, MapPin, Clock, ArrowRight } from "lucide-react";
 import CinemaNav from "@/components/karbala/CinemaNav";
 import CinemaFooter from "@/components/karbala/CinemaFooter";
 import { MUHARRAM_SEQUENCE } from "@/lib/karbala-data";
@@ -9,7 +9,7 @@ import { MUHARRAM_SEQUENCE } from "@/lib/karbala-data";
 export const metadata = {
   title: "Muharram 61 AH — The Road to Nainava",
   description:
-    "Chronological documentary chapters tracing the journey from Medina and Mecca to the plains of Nainava and the Day of Ashura.",
+    "Chronological story chapters tracing the journey from Medina and Mecca to the plains of Nainava and the Day of Ashura.",
 };
 
 export default function MuharramPage() {
@@ -114,8 +114,8 @@ export default function MuharramPage() {
                     href={`/watch/${chapter.id}`}
                     className="inline-flex items-center gap-2.5 px-6 py-3 bg-[var(--crimson)] hover:opacity-90 text-white text-xs font-semibold uppercase tracking-[0.18em] rounded-sm transition-opacity"
                   >
-                    <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>Watch {chapter.category}</span>
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>Read {chapter.category}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>

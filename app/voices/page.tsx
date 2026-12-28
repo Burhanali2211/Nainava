@@ -3,7 +3,7 @@
 import { photo } from "@/lib/photo";
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 import CinemaNav from "@/components/karbala/CinemaNav";
 import CinemaFooter from "@/components/karbala/CinemaFooter";
 import { ARCHIVE_FIGURES } from "@/lib/karbala-data";
@@ -138,8 +138,8 @@ export default function VoicesPage() {
                   href="/watch/stand-of-karbala"
                   className="inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.2em] font-semibold text-[var(--crimson)] hover:underline"
                 >
-                  <Play className="w-3.5 h-3.5 fill-current" />
-                  <span>Watch Main Documentary</span>
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Read the Story of Karbala</span>
                 </Link>
               </div>
             </div>

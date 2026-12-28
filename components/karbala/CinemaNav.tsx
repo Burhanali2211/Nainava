@@ -179,7 +179,7 @@ export default function CinemaNav() {
               href="/watch/stand-of-karbala"
               className="hidden sm:inline-flex items-center px-4 py-1.5 rounded-sm bg-[var(--crimson)] hover:opacity-90 text-white text-xs font-semibold uppercase tracking-[0.16em] transition-opacity"
             >
-              Watch
+              Story
             </Link>
 
           <button
@@ -223,7 +223,7 @@ export default function CinemaNav() {
               onClick={() => setMobileOpen(false)}
               className="text-[var(--crimson)] font-semibold pt-2 border-t border-[var(--hairline)]"
             >
-              Watch Screening Room
+              Read the Story
             </Link>
           </nav>
         </div>

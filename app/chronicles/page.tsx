@@ -3,12 +3,12 @@
 import { photo } from "@/lib/photo";
 import React, { useState } from "react";
 import Link from "next/link";
-import { Play, ArrowUpRight } from "lucide-react";
+import { BookOpen, ArrowUpRight } from "lucide-react";
 import CinemaNav from "@/components/karbala/CinemaNav";
 import CinemaFooter from "@/components/karbala/CinemaFooter";
 import { ALL_CHRONICLES, ChronicleItem } from "@/lib/karbala-data";
 
-const FILTERS = ["All", "Muharram Chapters", "Documentaries"];
+const FILTERS = ["All", "Muharram Chapters", "Features"];
 
 export default function ChroniclesPage() {
   const [activeFilter, setActiveFilter] = useState("All");
@@ -45,7 +45,7 @@ export default function ChroniclesPage() {
             CHRONICLES
           </h1>
           <p className="mt-4 text-sm sm:text-base text-[#F5EFE6]/80 max-w-xl leading-relaxed">
-            Watch every chapter, visual story, and history feature about Nainava in one clean place.
+            Read every chapter, visual story, and history feature about Nainava in one clean place.
           </p>
         </div>
       </section>
@@ -98,7 +98,7 @@ export default function ChroniclesPage() {
                     {item.category} · {item.duration}
                   </span>
                   <span className="w-10 h-10 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center text-white group-hover:bg-[var(--crimson)] group-hover:border-[var(--crimson)] transition-colors">
-                    <Play className="w-4 h-4 fill-current ml-0.5" />
+                    <BookOpen className="w-4 h-4" />
                   </span>
                 </div>
               </div>

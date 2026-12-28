@@ -3,7 +3,7 @@
 import { photo } from "@/lib/photo";
 import Link from "next/link";
 import React, { useRef } from "react";
-import { ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, BookOpen } from "lucide-react";
 import { MUHARRAM_SEQUENCE } from "@/lib/karbala-data";
 
 export default function MuharramRail() {
@@ -82,7 +82,7 @@ export default function MuharramRail() {
 
               {/* Hover Play Indicator */}
               <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/55 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                <BookOpen className="w-3.5 h-3.5" />
               </div>
 
               {/* Minimal Poster Caption */}

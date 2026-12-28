@@ -1,7 +1,7 @@
 import { photo } from "@/lib/photo";
 import React from "react";
 import Link from "next/link";
-import { Play, ArrowRight } from "lucide-react";
+import { BookOpen, ArrowRight } from "lucide-react";
 import CinemaNav from "@/components/karbala/CinemaNav";
 import CinemaFooter from "@/components/karbala/CinemaFooter";
 import { AL_FURAT_CHAPTERS } from "@/lib/karbala-data";
@@ -48,8 +48,8 @@ export default function AlFuratPage() {
               href="/watch/echoes-euphrates"
               className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[var(--crimson)] hover:opacity-90 text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] rounded-sm transition-opacity"
             >
-              <Play className="w-4 h-4 fill-current" />
-              <span>Screen Documentary · 49 min</span>
+              <BookOpen className="w-4 h-4" />
+              <span>Read the Story</span>
             </Link>
           </div>
         </div>

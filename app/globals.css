@@ -279,9 +279,12 @@ dialog::backdrop {
   src: url("/fonts/al-qalam.ttf") format("truetype");
   font-display: swap;
   size-adjust: 125%;
+  /* Arabic-script characters only, so English text is never affected */
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
 }
 /* Room for the marks above and below; comes after the utilities so it wins over text sizes */
-.font-arabic {
+.font-arabic,
+.font-urdu {
   font-weight: 400;
   line-height: 1.95;
   letter-spacing: normal;

@@ -27,30 +27,36 @@ export default function WatchScreen({ item }: { item: ChronicleItem }) {
         </Link>
       </div>
 
-      {/* The video starts by itself; a browser may still ask for one tap before playing sound */}
+      {/* A chapter has a video only when one without music was found; otherwise its picture */}
       <div className="max-w-5xl mx-auto sm:px-10">
-        <div className="relative aspect-video bg-black sm:rounded-xl overflow-hidden sm:border sm:border-white/10">
-          <iframe
-            key={item.video.id}
-            src={`https://www.youtube-nocookie.com/embed/${item.video.id}?autoplay=1&playsinline=1&rel=0`}
-            title={item.video.title}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-            className="absolute inset-0 w-full h-full"
-          />
-        </div>
-        <p className="mt-3 px-5 sm:px-0 text-xs text-[#A69B8E] leading-relaxed">
-          Video: {item.video.title}, by{" "}
-          <a href={item.video.channelUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#D1A954]">
-            {item.video.channel}
-          </a>{" "}
-          on{" "}
-          <a href={`https://www.youtube.com/watch?v=${item.video.id}`} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#D1A954]">
-            YouTube
-          </a>
-          .
-        </p>
+        {item.video ? (
+          <>
+            <div className="relative aspect-video bg-black sm:rounded-xl overflow-hidden sm:border sm:border-white/10">
+              <iframe
+                key={item.video.id}
+                src={`https://www.youtube-nocookie.com/embed/${item.video.id}?playsinline=1&rel=0`}
+                title={item.video.title}
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="absolute inset-0 w-full h-full"
+              />
+            </div>
+            <p className="mt-3 px-5 sm:px-0 text-xs text-[#A69B8E] leading-relaxed">
+              Video: {item.video.title}, by{" "}
+              <a href={item.video.channelUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#D1A954]">
+                {item.video.channel}
+              </a>{" "}
+              on{" "}
+              <a href={`https://www.youtube.com/watch?v=${item.video.id}`} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#D1A954]">
+                YouTube
+              </a>
+              .
+            </p>
+          </>
+        ) : (
+          <img {...photo(item.image, "(min-width: 1024px) 960px, 100vw")} alt="" className="w-full aspect-video object-cover sm:rounded-xl" />
+        )}
       </div>
 
       <article className="max-w-3xl mx-auto px-5 sm:px-10 pt-10 pb-12">
@@ -107,7 +113,7 @@ export default function WatchScreen({ item }: { item: ChronicleItem }) {
       </article>
 
       <section className="max-w-[1440px] mx-auto px-5 sm:px-10 py-12 border-t border-white/10">
-        <h2 className="font-display text-2xl sm:text-4xl mb-8">Keep watching</h2>
+        <h2 className="font-display text-2xl sm:text-4xl mb-8">Keep reading</h2>
         <div className="flex gap-6 overflow-x-auto overflow-y-hidden no-scrollbar snap-x snap-mandatory pb-4">
           {upNext.map((other) => (
             <Link key={other.id} href={`/watch/${other.id}`} className="group flex-none w-[78vw] sm:w-[360px] snap-start">

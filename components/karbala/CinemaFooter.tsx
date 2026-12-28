@@ -54,7 +54,7 @@ export default function CinemaFooter() {
 
             <div className="space-y-3">
               <span className="uppercase tracking-[0.2em] text-[var(--ink)] font-semibold block">
-                Documentaries
+                Features
               </span>
               <Link href="/al-furat" className="block hover:text-[var(--ink)] transition-colors">
                 The Silence of Al-Furat

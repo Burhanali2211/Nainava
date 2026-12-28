@@ -3,7 +3,7 @@
 import { photo } from "@/lib/photo";
 import Link from "next/link";
 import React, { useRef } from "react";
-import { ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, BookOpen } from "lucide-react";
 import { FEATURED_CHRONICLES } from "@/lib/karbala-data";
 
 export default function ChroniclesRail() {
@@ -78,7 +78,7 @@ export default function ChroniclesRail() {
                   {item.category} · {item.duration}
                 </span>
                 <span className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center text-white group-hover:bg-[var(--crimson)] group-hover:border-[var(--crimson)] transition-colors">
-                  <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                  <BookOpen className="w-3.5 h-3.5" />
                 </span>
               </div>
             </div>

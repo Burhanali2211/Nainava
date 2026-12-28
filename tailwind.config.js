@@ -9,11 +9,11 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Cinzel"', "Georgia", "serif"],
-        editorial: ['"Cormorant Garamond"', "Georgia", "serif"],
+        display: ['"Cinzel"', '"Al Qalam"', "Georgia", "serif"],
+        editorial: ['"Cormorant Garamond"', '"Al Qalam"', "Georgia", "serif"],
         arabic: ['"Al Qalam"', "Georgia", "serif"],
-        urdu: ['"Noto Nastaliq Urdu"', '"Al Qalam"', "serif"],
-        sans: ['"Plus Jakarta Sans"', "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        urdu: ['"Al Qalam"', "Georgia", "serif"],
+        sans: ['"Plus Jakarta Sans"', '"Al Qalam"', "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
       },
       colors: {
         canvas: "var(--canvas)",

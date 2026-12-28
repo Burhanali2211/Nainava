@@ -3,7 +3,7 @@
 import { photo } from "@/lib/photo";
 import Link from "next/link";
 import React from "react";
-import { Play } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { FEATURED_CHRONICLES } from "@/lib/karbala-data";
 
 export default function FullBleedSpotlight() {
@@ -65,8 +65,8 @@ export default function FullBleedSpotlight() {
               href={`/watch/${euphratesFeature.id}`}
               className="inline-flex items-center justify-center max-sm:w-full gap-2.5 px-7 py-3.5 bg-[var(--crimson)] hover:opacity-90 text-white text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] rounded-sm transition-opacity"
             >
-              <Play className="w-4 h-4 fill-current" />
-              <span>Watch · {euphratesFeature.duration}</span>
+              <BookOpen className="w-4 h-4" />
+              <span>Read the Story</span>
             </Link>
           </div>
         </div>

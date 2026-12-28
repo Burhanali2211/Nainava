@@ -103,7 +103,7 @@ export default function CinemaNav() {
               scrolled ? "text-[var(--ink)]" : "text-[#F5EFE6]"
             }`}
           >
-            NAINAVA
+            NAINAVA<span className="-ml-[0.18em] text-[#E02424]">.</span>
           </span>
           <span
             className={`font-arabic text-base sm:text-lg hidden sm:inline ${

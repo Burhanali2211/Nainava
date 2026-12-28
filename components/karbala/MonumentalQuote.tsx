@@ -16,7 +16,7 @@ export default function MonumentalQuote() {
 
         <div data-m="up" className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-[var(--hairline)] max-w-4xl">
           <p className="font-editorial italic text-xl sm:text-2xl text-[var(--muted)]">
-            Fourteen hundred years have passed, and our tears for Hussain are still fresh.
+            Fourteen hundred years have passed, and our tears for Hazrat Imam Hussain are still fresh.
           </p>
           <span className="text-xs uppercase tracking-[0.22em] text-[var(--muted)]">
             Nainava · 10 Muharram 61 AH
@@ -28,7 +28,7 @@ export default function MonumentalQuote() {
             &ldquo;Hussain is from me, and I am from Hussain. Allah loves whoever loves Hussain.&rdquo;
           </blockquote>
           <figcaption className="mt-4 text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[var(--gold)]">
-            Prophet Muhammad (ص) · Sunan al-Tirmidhi
+            Prophet Hazrat Muhammad (ص) · Sunan al-Tirmidhi
           </figcaption>
         </figure>
       </div>

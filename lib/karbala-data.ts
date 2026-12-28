@@ -77,23 +77,23 @@ export const MUHARRAM_SEQUENCE: ChronicleItem[] = [
     category: "Chapter I",
     image: "/images/karbala/shrine-arches.jpg",
     synopsis:
-      "At dusk in Medina, Imam Hussain leaves the city of his grandfather so he does not have to support an unjust ruler.",
+      "At dusk in Medina, Hazrat Imam Hussain leaves the city of his grandfather so he does not have to support an unjust ruler.",
     historicalNote:
       "In his written letter to his brother Muhammad ibn al-Hanafiyyah, he explained clearly that he was not leaving for power or fighting, but only to bring goodness and reform back to the people.",
     location: "Medina al-Munawwarah",
     story: [
-      "In Rajab of 60 AH, Muawiya died and his son Yazid took power. His first order to the governor of Medina was to get Imam Hussain's pledge of loyalty, by force if needed.",
-      "The governor called the Imam at night. Hussain would not give his word in a closed room to a man like Yazid. To pledge to him would be to call his wrongs right.",
+      "In Rajab of 60 AH, Muawiya died and his son Yazid took power. His first order to the governor of Medina was to get Hazrat Imam Hussain's pledge of loyalty, by force if needed.",
+      "The governor called the Imam at night. Hazrat Imam Hussain would not give his word in a closed room to a man like Yazid. To pledge to him would be to call his wrongs right.",
       "Before leaving, he said farewell at the grave of his grandfather, the Prophet (ص). Then, with his family, he set out for Mecca. In a letter left with his brother he wrote that he did not go out for pride or power, but to set right the community of his grandfather.",
     ],
     video: {
       id: "OUls-0fLGI0",
-      title: "The Departure of Imam Hussain (AS) from Medina",
+      title: "The Departure of Hazrat Imam Hussain (AS) from Medina",
       channel: "Beyond Karbala",
       channelUrl: "https://www.youtube.com/@BeyondKarbala",
     },
     narrationLines: [
-      "When asked to give his loyalty in the middle of the night, Imam Hussain gave a clear answer: 'A man like me does not pledge allegiance to a man like Yazid.'",
+      "When asked to give his loyalty in the middle of the night, Hazrat Imam Hussain gave a clear answer: 'A man like me does not pledge allegiance to a man like Yazid.'",
       "Before leaving Medina, he visited the grave of the Prophet, choosing a hard journey over staying silent.",
       "His letter remains the clearest statement of his purpose: justice, honesty, and standing up for what is right.",
     ],
@@ -109,24 +109,24 @@ export const MUHARRAM_SEQUENCE: ChronicleItem[] = [
     category: "Chapter II",
     image: "/images/karbala/desert-dawn.jpg",
     synopsis:
-      "Just hours before Hajj begins, Imam Hussain ends his pilgrimage early and leaves Mecca so that no blood is spilled in the holy city.",
+      "Just hours before Hajj begins, Hazrat Imam Hussain ends his pilgrimage early and leaves Mecca so that no blood is spilled in the holy city.",
     historicalNote:
       "Thousands of letters had arrived from Kufa asking him to come, while armed men were secretly sent into Mecca to attack him among the pilgrims.",
     location: "Mecca to the Iraqi Border",
     story: [
-      "Imam Hussain stayed in Mecca for about four months. There, letter after letter reached him from Kufa: come to us, we have no leader.",
+      "Hazrat Imam Hussain stayed in Mecca for about four months. There, letter after letter reached him from Kufa: come to us, we have no leader.",
       "He did not rush. He sent his cousin Muslim ibn Aqil ahead to see if the people were true. Muslim wrote back that thousands stood ready. But soon a harsh new governor, Ibn Ziyad, arrived. The people fell away, and Muslim was left alone and killed.",
       "On 8 Dhu al-Hijjah, as pilgrims prepared for Hajj, the Imam left the holy city so that its sanctity would not be broken by his blood. Friends begged him to stay. He would not turn back.",
     ],
     video: {
       id: "Ck69njVwCUg",
-      title: "Why Imam Hussain Left Mecca on 8th Zilhajj",
+      title: "Why Hazrat Imam Hussain Left Mecca on 8th Zilhajj",
       channel: "Beyond Karbala",
       channelUrl: "https://www.youtube.com/@BeyondKarbala",
     },
     narrationLines: [
       "Pilgrims arrived from everywhere as word spread that killers were hiding inside the holy city dressed as pilgrims.",
-      "To protect the peace of the Kaaba, Imam Hussain turned his Hajj into a short Umrah and set out north toward Iraq.",
+      "To protect the peace of the Kaaba, Hazrat Imam Hussain turned his Hajj into a short Umrah and set out north toward Iraq.",
       "Along the desert road, he told everyone openly: whoever is ready to stand for truth, even at the cost of their life, may travel with us.",
     ],
   },
@@ -141,7 +141,7 @@ export const MUHARRAM_SEQUENCE: ChronicleItem[] = [
     category: "Chapter III",
     image: "/images/karbala/hero-nainava.jpg",
     synopsis:
-      "Stopped by soldiers led by Hurr al-Riyahi, the caravan reaches an empty desert plain. When Imam Hussain hears it is called Nainava and Karbala, he orders the tents to be set up.",
+      "Stopped by soldiers led by Hurr al-Riyahi, the caravan reaches an empty desert plain. When Hazrat Imam Hussain hears it is called Nainava and Karbala, he orders the tents to be set up.",
     historicalNote:
       "Early historians write that he asked the local people every name for this land until he heard 'Karbala' and 'Nainava'. He knew then that this was the place he had been told about.",
     location: "Nainava, Karbala",
@@ -152,7 +152,7 @@ export const MUHARRAM_SEQUENCE: ChronicleItem[] = [
     ],
     video: {
       id: "ZMzZpJXBEeg",
-      title: "Imam Hussain's Journey to the Land of Karbala, by Sayyid Baqer al-Qazwini",
+      title: "Hazrat Imam Hussain's Journey to the Land of Karbala, by Sayyid Baqer al-Qazwini",
       channel: "Ahlulbayt Legacy",
       channelUrl: "https://www.youtube.com/@AhlulbaytLegacy-x4k",
     },
@@ -180,7 +180,7 @@ export const MUHARRAM_SEQUENCE: ChronicleItem[] = [
     story: [
       "The next day Umar ibn Sa'd arrived with four thousand men, and more followed. The demand was the same: pledge to Yazid. The answer was the same: no.",
       "On 7 Muharram the order came to cut the camp off from the Euphrates. Five hundred horsemen closed the way to the river.",
-      "In the desert heat the children cried of thirst. Abbas (AS) broke through with fifty men and brought back twenty water-skins. It could not last. The river flowed within sight of the tents, and the family of the Prophet (ص) went without it.",
+      "In the desert heat the children cried of thirst. Hazrat Abbas (AS) broke through with fifty men and brought back twenty water-skins. It could not last. The river flowed within sight of the tents, and the family of the Prophet (ص) went without it.",
     ],
     video: {
       id: "3jD7tcu7ER8",
@@ -205,23 +205,23 @@ export const MUHARRAM_SEQUENCE: ChronicleItem[] = [
     category: "Chapter V",
     image: "/images/karbala/desert-tents.jpg",
     synopsis:
-      "On the night before the battle, Imam Hussain puts out the lamps and tells his companions they are free to leave safely in the dark. When the lamps are lit again, not a single person has left.",
+      "On the night before the battle, Hazrat Imam Hussain puts out the lamps and tells his companions they are free to leave safely in the dark. When the lamps are lit again, not a single person has left.",
     historicalNote:
       "Historians write that all through the ninth night, the quiet sound of prayer and Quran recitation rose from the tents into the desert air.",
     location: "The Camp at Nainava",
     story: [
-      "On the evening of the 9th, the army moved towards the tents. The Imam sent Abbas to ask for one more night, to pray and to read the Quran.",
+      "On the evening of the 9th, the army moved towards the tents. The Imam sent Hazrat Abbas to ask for one more night, to pray and to read the Quran.",
       "He gathered his companions and said they were free to go. The enemy wanted only him. The darkness would cover them.",
       "They answered that they would not leave him, not even if they were killed again and again. All night the tents hummed with prayer, like the sound of bees.",
     ],
     video: {
       id: "ryR_Q8ILpoM",
-      title: "The Night of Ashura: Why Nobody Left Imam Hussain (AS)",
+      title: "The Night of Ashura: Why Nobody Left Hazrat Imam Hussain (AS)",
       channel: "Mindful Little Muslims",
       channelUrl: "https://www.youtube.com/@MindfulLittleMuslims",
     },
     narrationLines: [
-      "On the evening of the ninth, Imam Hussain asked for one final night of prayer and quiet reflection.",
+      "On the evening of the ninth, Hazrat Imam Hussain asked for one final night of prayer and quiet reflection.",
       "He dimmed the lamps in the dark so anyone who wanted to leave could go without feeling shy or ashamed.",
       "One by one, every companion promised to stay beside him—no matter what the morning would bring.",
     ],
@@ -242,9 +242,9 @@ export const MUHARRAM_SEQUENCE: ChronicleItem[] = [
       "What looked like a loss on the battlefield on 10 Muharram became the greatest victory of conscience and truth in Islamic history.",
     location: "Karbala, Iraq",
     story: [
-      "After the dawn prayer on 10 Muharram, a little more than seventy men faced thousands. The Imam reminded the army who he was and that they had invited him. Hurr's heart turned, and he crossed over to die beside Hussain.",
-      "One by one the companions fell, then the sons of his family: Ali al-Akbar, young Qasim, and Abbas at the river. Even the infant Ali Asghar was struck by an arrow in his father's arms.",
-      "In the afternoon Imam Hussain was martyred, alone and thirsty. The tents were burned and the women and children taken captive. Then Sayyida Zaynab (AS) spoke in the courts of Kufa and Damascus, and the world has not forgotten since.",
+      "After the dawn prayer on 10 Muharram, a little more than seventy men faced thousands. The Imam reminded the army who he was and that they had invited him. Hurr's heart turned, and he crossed over to die beside Hazrat Imam Hussain.",
+      "One by one the companions fell, then the sons of his family: Hazrat Ali al-Akbar, young Hazrat Qasim, and Hazrat Abbas at the river. Even the infant Hazrat Ali Asghar was struck by an arrow in his father's arms.",
+      "In the afternoon Hazrat Imam Hussain was martyred, alone and thirsty. The tents were burned and the women and children taken captive. Then Hazrat Sayyida Zaynab (AS) spoke in the courts of Kufa and Damascus, and the world has not forgotten since.",
     ],
     video: {
       id: "lEv24xcoMYw",
@@ -284,7 +284,7 @@ export const FEATURED_CHRONICLES: ChronicleItem[] = [
     narrationLines: [
       "Along the reeds of the Euphrates, evening falls in soft blue and warm amber light.",
       "Here, true loyalty was shown not in words, but in cool river water lifted to dry lips—and poured back into the stream.",
-      "Centuries later, the banner of Abbas still stands for selfless love and courage.",
+      "Centuries later, the banner of Hazrat Abbas still stands for selfless love and courage.",
     ],
   },
   {
@@ -303,7 +303,7 @@ export const FEATURED_CHRONICLES: ChronicleItem[] = [
     location: "Old City of Karbala",
     video: {
       id: "4nGsonhh_qo",
-      title: "Heaven on Earth: Shrine of Imam Husayn (AS)",
+      title: "Heaven on Earth: Shrine of Hazrat Imam Husayn (AS)",
       channel: "WFKSIMC",
       channelUrl: "https://www.youtube.com/@WFKSIMC",
     },
@@ -380,13 +380,13 @@ export function getChronicleById(id: string): ChronicleItem {
 export const ARCHIVE_FIGURES: ArchiveFigure[] = [
   {
     id: "imam-hussain",
-    name: "Imam Hussain ibn Ali (AS)",
+    name: "Hazrat Imam Hussain ibn Ali (AS)",
     arabicName: "الإِمَامُ الْحُسَيْن",
     epithet: "Sayyid al-Shuhada · Master of Martyrs",
     year: "4 AH – 61 AH",
     role: "Leader of the Caravan",
     summary:
-      "Grandson of the Prophet Muhammad (ص). By refusing to accept injustice on the plains of Nainava, he set a lasting example of honor and courage for all humanity.",
+      "Grandson of the Prophet Hazrat Muhammad (ص). By refusing to accept injustice on the plains of Nainava, he set a lasting example of honor and courage for all humanity.",
     quote: "Death with dignity is better than a life of humiliation.",
     sermonExcerpt:
       "Indeed, I have not risen out of arrogance, nor out of insolence, nor to spread corruption or oppression. Rather, I have risen to seek reform in the community of my grandfather.",
@@ -408,7 +408,7 @@ export const ARCHIVE_FIGURES: ArchiveFigure[] = [
   },
   {
     id: "sayyida-zaynab",
-    name: "Sayyida Zaynab bint Ali (AS)",
+    name: "Hazrat Sayyida Zaynab bint Ali (AS)",
     arabicName: "السَّيِّدَةُ زَيْنَب",
     epithet: "The Voice of Karbala",
     year: "5 AH – 62 AH",
@@ -422,13 +422,13 @@ export const ARCHIVE_FIGURES: ArchiveFigure[] = [
   },
   {
     id: "ali-akbar",
-    name: "Ali al-Akbar ibn Hussain (AS)",
+    name: "Hazrat Ali al-Akbar ibn Hussain (AS)",
     arabicName: "عَلِيٌّ الأَكْبَر",
     epithet: "The Youth of Nainava",
     year: "33 AH – 61 AH",
     role: "First of the Hashimites",
     summary:
-      "The eldest son of Imam Hussain at Karbala and the first from the family to step forward on Ashura. People remembered him for how closely his face, voice, and kindness resembled the Prophet.",
+      "The eldest son of Hazrat Imam Hussain at Karbala and the first from the family to step forward on Ashura. People remembered him for how closely his face, voice, and kindness resembled the Prophet.",
     quote: "If we are upon truth, then we care not whether death falls upon us or we fall upon death.",
     sermonExcerpt:
       "When told on the road to Iraq that the caravan was riding toward its destiny, he asked only one question: 'O Father, are we not upon the truth?'",
@@ -442,7 +442,7 @@ export const ARCHIVE_FIGURES: ArchiveFigure[] = [
     year: "d. 61 AH",
     role: "The Returning Commander",
     summary:
-      "The commander who first stopped Imam Hussain's caravan at Nainava. On the morning of Ashura, he realized he was on the wrong side, left his army, and rode over to ask for forgiveness.",
+      "The commander who first stopped Hazrat Imam Hussain's caravan at Nainava. On the morning of Ashura, he realized he was on the wrong side, left his army, and rode over to ask for forgiveness.",
     quote: "I am choosing between Paradise and the Fire, and by God, I will choose nothing over Paradise.",
     sermonExcerpt:
       "You are free—just as your mother named you free in this world, and you shall be free in the Hereafter.",
@@ -456,7 +456,7 @@ export const ARCHIVE_FIGURES: ArchiveFigure[] = [
     year: "d. 61 AH",
     role: "Left Wing Commander",
     summary:
-      "A lifelong friend of Imam Hussain who traveled secretly from Kufa at seventy-five years of age to stand beside him on the plains of Nainava.",
+      "A lifelong friend of Hazrat Imam Hussain who traveled secretly from Kufa at seventy-five years of age to stand beside him on the plains of Nainava.",
     quote: "Had I seventy lives, I would offer every one of them in defense of this sanctuary.",
     sermonExcerpt:
       "On the night before Ashura, he walked from tent to tent lifting the spirits of the younger companions with warmth and steady courage.",
@@ -469,7 +469,7 @@ export const AL_FURAT_CHAPTERS = [
     number: "01",
     arabic: "السَّابِعُ مِنَ الْمُحَرَّم",
     title: "The Order of the Seventh Day",
-    body: "On the seventh day of Muharram, 61 AH, orders arrived from Kufa to cut off Imam Hussain's camp from the Euphrates River. Five hundred horsemen closed the way to the banks. From the tents of Nainava, the green line of palm trees beside the water could still be seen shimmering in the afternoon sun.",
+    body: "On the seventh day of Muharram, 61 AH, orders arrived from Kufa to cut off Hazrat Imam Hussain's camp from the Euphrates River. Five hundred horsemen closed the way to the banks. From the tents of Nainava, the green line of palm trees beside the water could still be seen shimmering in the afternoon sun.",
     image: "/images/karbala/euphrates-dusk.jpg",
   },
   {

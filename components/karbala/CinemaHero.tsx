@@ -60,7 +60,7 @@ export default function CinemaHero() {
 
           {/* Synopsis */}
           <p className="animate-hero-rise-delay-2 mt-4 sm:mt-5 text-sm sm:text-base text-[#F5EFE6]/85 leading-relaxed max-w-xl max-sm:mx-auto font-normal">
-            On the burning sand of Karbala, Imam Hussain (AS), his family and a few loyal friends faced
+            On the burning sand of Karbala, Hazrat Imam Hussain (AS), his family and a few loyal friends faced
             thirst and an army, yet would not bow to a tyrant. Come, remember them.
           </p>
 

@@ -2,9 +2,9 @@
 const read = (slug: string) => `https://al-islam.org/${slug}`;
 
 export const BOOKS = [
-  { title: "Nahj al-Balagha", arabic: "نهج البلاغة", author: "Sermons of Imam Ali (ع), gathered by al-Sharif al-Radi",
+  { title: "Nahj al-Balagha", arabic: "نهج البلاغة", author: "Sermons of Hazrat Imam Ali (ع), gathered by al-Sharif al-Radi",
     line: "Speech beneath the word of the Creator and above the speech of creation.", href: read("nahjul-balagha-part-1-sermons") },
-  { title: "Al-Sahifa al-Sajjadiyya", arabic: "الصحيفة السجادية", author: "Imam Zayn al-Abidin (ع)",
+  { title: "Al-Sahifa al-Sajjadiyya", arabic: "الصحيفة السجادية", author: "Hazrat Imam Zayn al-Abidin (ع)",
     line: "The Psalms of Islam: what a heart says to God after Karbala.", href: read("sahifa-al-kamilah-al-sajjadiyya-imam-ali-zayn-al-abidin") },
   { title: "Fatima the Gracious", arabic: "فاطمة الزهراء", author: "Abu Muhammad Ordoni",
     line: "The life of the daughter the Prophet (ص) called a part of himself.", href: read("fatima-gracious-abu-muhammad-ordoni") },

@@ -53,7 +53,7 @@ export default function FullBleedSpotlight() {
           </h2>
 
           <p className="font-editorial italic text-xl sm:text-3xl text-[#F5EFE6]/85 mt-4 sm:mt-5 leading-snug">
-            Abbas reached the water with thirst on his lips. He remembered the children, and let it fall.
+            Hazrat Abbas reached the water with thirst on his lips. He remembered the children, and let it fall.
           </p>
 
           <p className="max-sm:hidden mt-5 text-sm sm:text-base text-[#F5EFE6]/75 leading-relaxed max-w-lg">

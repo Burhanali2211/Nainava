@@ -67,7 +67,7 @@ export default function AboutPage() {
             NAINAVA is a digital home for the history, shrines, and poetry of Karbala.
           </p>
           <p className="mt-8 text-base sm:text-lg text-[var(--muted)] leading-relaxed max-w-3xl">
-            Named after the ancient plain where Imam Hussain ibn Ali (AS) and his companions camped on the second of Muharram, 61 AH, this site brings together clear historical chapters, visual stories, speeches, and noha lyrics in one calm, easy-to-read space.
+            Named after the ancient plain where Hazrat Imam Hussain ibn Ali (AS) and his companions camped on the second of Muharram, 61 AH, this site brings together clear historical chapters, visual stories, speeches, and noha lyrics in one calm, easy-to-read space.
           </p>
         </Reveal>
 

@@ -13,12 +13,12 @@ export default function HomeLibrary() {
           &ldquo;My Ahlul Bayt are like the ark of Nuh: whoever comes aboard is saved.&rdquo;
         </blockquote>
         <figcaption className="mt-4 text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[var(--gold)]">
-          Prophet Muhammad (ص) · al-Mustadrak of al-Hakim
+          Prophet Hazrat Muhammad (ص) · al-Mustadrak of al-Hakim
         </figcaption>
       </figure>
       <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[var(--crimson)] block mb-2">READ · RECITE · REMEMBER</span>
       <h2 className="font-display text-[1.6rem] sm:text-5xl font-medium tracking-[0.04em]">THE GATE OF KNOWLEDGE</h2>
-      <p className="mt-4 max-w-2xl font-editorial italic text-lg sm:text-2xl leading-snug text-[var(--muted)]">Open a book and hear Ali (ع). Raise your hands with the words of Kumayl. Send your salam to Hussain (ع) from wherever you are.</p>
+      <p className="mt-4 max-w-2xl font-editorial italic text-lg sm:text-2xl leading-snug text-[var(--muted)]">Open a book and hear Hazrat Imam Ali (ع). Raise your hands with the words of Kumayl. Send your salam to Hazrat Imam Hussain (ع) from wherever you are.</p>
       <div className="mt-7 sm:mt-10 grid grid-cols-2 gap-3 sm:gap-5">
         {(Object.keys(PRAYER_KINDS) as PrayerKind[]).map((kind, i) => (
           <Link key={kind} href={`/${kind}`} data-m={i % 2 ? "right" : "left"} className="max-sm:active:scale-[0.97] n-media group relative block overflow-hidden h-56 sm:h-72 bg-[#0A0807] text-[#F5EFE6]">

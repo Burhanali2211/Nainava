@@ -15,7 +15,7 @@ export default function PersonAbout({ slug, type }: { slug: string; type: Recita
 
   return (
     <section aria-label="Short life" className={`px-6 sm:px-10 pt-10 sm:pt-14 ${accent}`}>
-      <p className="max-w-2xl mx-auto text-center text-balance font-editorial text-lg sm:text-[1.4rem] leading-relaxed text-[var(--ink)]">
+      <p className="max-w-2xl mx-auto whitespace-pre-line text-center text-pretty font-editorial text-[1.05rem] sm:text-xl leading-relaxed text-[var(--ink)]">
         {about[type]}
       </p>
       {about.facts && (

@@ -8,9 +8,11 @@ interface RecitationCardProps {
   item: Recitation;
   /** Short line under the name, before language, year and page count. */
   context: string;
+  /** On the first row: fetch its picture at once instead of when scrolled to. */
+  priority?: boolean;
 }
 
-export default function RecitationCard({ item, context }: RecitationCardProps) {
+export default function RecitationCard({ item, context, priority }: RecitationCardProps) {
   return (
     <Link href={`/recitation/${item.type}/${personalityOf(item).slug}/${item.id}`} className="n-card group flex h-full flex-col overflow-hidden">
       {/* Top of the first page: heading and opening lines */}
@@ -18,9 +20,11 @@ export default function RecitationCard({ item, context }: RecitationCardProps) {
         <img
           src={`/images/thumbs/${item.id}.webp`}
           alt={`${item.name}, opening lines`}
-          loading="lazy"
+          width={640}
+          height={480}
+          loading={priority ? "eager" : "lazy"}
           decoding="async"
-          className="absolute left-0 top-[-14%] w-full max-w-none h-auto mix-blend-multiply transition-transform duration-700 group-hover:scale-[1.03]"
+          className="w-full h-full object-cover mix-blend-multiply transition-transform duration-700 group-hover:scale-[1.03]"
         />
       </div>
       <div className="flex flex-1 items-start justify-between gap-3 p-4 sm:p-5">

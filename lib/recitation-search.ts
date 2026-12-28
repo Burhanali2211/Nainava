@@ -29,7 +29,10 @@ export function normalize(text: string): string {
 
 export const personalityOf = (r: Recitation) => PERSONALITIES.find((p) => p.code === r.person)!;
 
-const INDEX = new Map(
+let index: Map<string, string> | undefined;
+
+/** Built on the first search, so opening a list does no work for it. */
+const buildIndex = () => new Map(
   RECITATIONS.map((r) => {
     const p = personalityOf(r);
     const text = normalize(
@@ -43,7 +46,7 @@ const INDEX = new Map(
 
 /** True when every word of the query appears in the recitation's name or details. */
 export function matches(r: Recitation, query: string): boolean {
-  const text = INDEX.get(r.id)!;
+  const text = (index ??= buildIndex()).get(r.id)!;
   return normalize(query)
     .split(" ")
     .every((word) => text.includes(word));

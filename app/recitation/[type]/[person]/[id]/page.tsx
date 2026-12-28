@@ -1,4 +1,7 @@
+import AudioPlayer from "@/components/karbala/AudioPlayer";
 import DownloadPages from "@/components/karbala/DownloadPages";
+import { RECITATION_AUDIO } from "@/lib/recitations-audio";
+import { photo } from "@/lib/photo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -56,6 +59,7 @@ export default async function RecitationReaderPage(props: Props) {
   const item = items[index];
   const t = RECITATION_TYPES[type];
   const base = `/recitation/${type}/${person.slug}`;
+  const videoId = RECITATION_AUDIO[item.id];
   const prev = items[index - 1];
   const next = items[index + 1];
   const navClass =
@@ -90,7 +94,7 @@ export default async function RecitationReaderPage(props: Props) {
             <figure key={src}>
               <div className="n-card overflow-hidden !bg-[var(--paper)]">
                 <img
-                  src={src}
+                  {...photo(src, "(min-width: 768px) 690px, 100vw")}
                   alt={`${item.name}, page ${i + 1} of ${item.pages.length}`}
                   width={2000}
                   height={2829}
@@ -106,6 +110,12 @@ export default async function RecitationReaderPage(props: Props) {
         <div className="mt-8">
           <DownloadPages name={item.name} pages={item.pages} />
         </div>
+
+        {videoId && (
+          <div className="mt-4">
+            <AudioPlayer key={videoId} videoId={videoId} name={item.name} />
+          </div>
+        )}
 
         <nav aria-label="More recitations" className="mt-12 pt-8 border-t border-[var(--hairline)] flex items-center justify-between gap-3">
           {prev ? (

@@ -155,6 +155,7 @@ export default function RecitationSearch({ type, personCode, children }: Recitat
               <div key={item.id} className={i >= first && i < first + PAGE_SIZE ? undefined : "hidden"}>
                 <RecitationCard
                   item={item}
+                  priority={i >= first && i < first + 3}
                   context={active ? `${RECITATION_TYPES[item.type].label} · ${personalityOf(item).name}` : String(i + 1)}
                 />
               </div>

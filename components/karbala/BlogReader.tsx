@@ -1,5 +1,6 @@
 "use client";
 
+import { photo } from "@/lib/photo";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, BookOpen, HelpCircle } from "lucide-react";
@@ -43,7 +44,7 @@ export default function BlogReader({ article }: BlogReaderProps) {
       <section className="relative min-h-[76vh] w-full flex items-end overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src={article.image}
+            {...photo(article.image)}
             alt={article.title}
             className="w-full h-full object-cover object-center animate-ambient-drift select-none"
           />
@@ -214,7 +215,7 @@ export default function BlogReader({ article }: BlogReaderProps) {
               <Link key={rel.slug} href={`/blog/${rel.slug}`} className="group block">
                 <div className="relative aspect-video overflow-hidden bg-[var(--surface)]">
                   <img
-                    src={rel.image}
+                    {...photo(rel.image)}
                     alt={rel.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />

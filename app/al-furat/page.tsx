@@ -1,3 +1,4 @@
+import { photo } from "@/lib/photo";
 import React from "react";
 import Link from "next/link";
 import { Play, ArrowRight } from "lucide-react";
@@ -20,7 +21,7 @@ export default function AlFuratPage() {
       <section className="relative min-h-[88vh] w-full flex items-end overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="/images/karbala/euphrates-dusk.jpg"
+            {...photo("/images/karbala/euphrates-dusk.jpg")}
             alt="The Euphrates River flowing at twilight near Karbala"
             className="w-full h-full object-cover object-center select-none"
           />
@@ -100,7 +101,7 @@ export default function AlFuratPage() {
 
             <div className="w-full aspect-[21/9] overflow-hidden bg-[var(--surface)]">
               <img
-                src={movement.image}
+                {...photo(movement.image)}
                 alt={movement.title}
                 className="w-full h-full object-cover"
               />

@@ -1,8 +1,8 @@
+import { photo } from "@/lib/photo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CinemaNav from "@/components/karbala/CinemaNav";
-import CinemaFooter from "@/components/karbala/CinemaFooter";
 import RecitationHero from "@/components/karbala/RecitationHero";
 import RecitationSearch from "@/components/karbala/RecitationSearch";
 import Reveal from "@/components/karbala/Reveal";
@@ -75,7 +75,7 @@ export default function RecitationTypePage({ params }: Props) {
           {people.map((p, i) => (
             <Reveal key={p.slug} delayMs={(i % 3) * 40}>
               <Link href={`/recitation/${type}/${p.slug}`} className="group relative block aspect-[3/4] sm:aspect-[4/3] overflow-hidden bg-[var(--surface)]">
-                <img src={p.image} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img {...photo(p.image, "(min-width: 1024px) 33vw, 100vw")} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 {/* Shade the two opposite corners that carry the names */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/75" />
 
@@ -108,7 +108,6 @@ export default function RecitationTypePage({ params }: Props) {
         </p>
       </RecitationSearch>
 
-      <CinemaFooter />
     </main>
   );
 }

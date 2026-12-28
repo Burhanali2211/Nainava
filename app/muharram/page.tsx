@@ -1,3 +1,4 @@
+import { photo } from "@/lib/photo";
 import React from "react";
 import Link from "next/link";
 import { Play, MapPin, Clock, ArrowRight } from "lucide-react";
@@ -20,7 +21,7 @@ export default function MuharramPage() {
       <section className="relative min-h-[78vh] w-full flex items-end overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="/images/karbala/desert-tents.jpg"
+            {...photo("/images/karbala/desert-tents.jpg")}
             alt="Desert encampment tents of Nainava at twilight"
             className="w-full h-full object-cover object-center select-none"
           />
@@ -66,7 +67,7 @@ export default function MuharramPage() {
                 }`}
               >
                 <img
-                  src={chapter.image}
+                  {...photo(chapter.image)}
                   alt={chapter.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />

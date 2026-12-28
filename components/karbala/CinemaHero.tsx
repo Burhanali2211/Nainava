@@ -1,7 +1,9 @@
 "use client";
 
+import { photo } from "@/lib/photo";
 import React from "react";
-import { Play, Info } from "lucide-react";
+import Link from "next/link";
+import { BookOpen, Play } from "lucide-react";
 import { HERO_FEATURE, ChronicleItem } from "@/lib/karbala-data";
 
 interface CinemaHeroProps {
@@ -14,7 +16,7 @@ export default function CinemaHero({ onSelect }: CinemaHeroProps) {
       {/* Full-bleed Cinema Artwork */}
       <div className="absolute inset-0 z-0">
         <img
-          src={HERO_FEATURE.image}
+          {...photo(HERO_FEATURE.image)}
           alt="Golden dome and desert plains of Nainava, Karbala at dusk"
           className="w-full h-full object-cover object-center animate-ambient-drift select-none"
         />
@@ -72,22 +74,21 @@ export default function CinemaHero({ onSelect }: CinemaHeroProps) {
 
           {/* Netflix-style Actions */}
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={() => onSelect(HERO_FEATURE)}
+            <Link
+              href="/recitation"
               className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#F5EFE6] hover:bg-white text-[#0A0807] font-semibold text-sm tracking-wide rounded-sm transition-colors"
             >
-              <Play className="w-4 h-4 fill-current" />
-              <span>Play Chapter I</span>
-            </button>
+              <BookOpen className="w-4 h-4" />
+              <span>View Recitations</span>
+            </Link>
 
             <button
               type="button"
               onClick={() => onSelect(HERO_FEATURE)}
               className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-white/15 hover:bg-white/25 backdrop-blur-md text-[#F5EFE6] border border-white/20 font-medium text-sm tracking-wide rounded-sm transition-colors"
             >
-              <Info className="w-4 h-4" />
-              <span>Historical Notes</span>
+              <Play className="w-4 h-4 fill-current" />
+              <span>Play Chapter I</span>
             </button>
           </div>
         </div>

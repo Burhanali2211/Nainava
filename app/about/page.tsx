@@ -1,3 +1,4 @@
+import { photo } from "@/lib/photo";
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -38,7 +39,7 @@ export default function AboutPage() {
       <section className="relative min-h-[72vh] w-full flex items-end overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="/images/karbala/desert-dawn.jpg"
+            {...photo("/images/karbala/desert-dawn.jpg")}
             alt="Desert horizon of Nainava at dawn"
             className="w-full h-full object-cover object-center animate-ambient-drift select-none"
           />

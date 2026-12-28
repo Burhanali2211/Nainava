@@ -1,3 +1,4 @@
+import { photo } from "@/lib/photo";
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -13,7 +14,7 @@ export default function HomeLibrary() {
       <div className="mt-10 grid sm:grid-cols-2 gap-5">
         {(Object.keys(PRAYER_KINDS) as PrayerKind[]).map((kind) => (
           <Link key={kind} href={`/${kind}`} className="group relative block overflow-hidden h-56 sm:h-72 bg-[#0A0807] text-[#F5EFE6]">
-            <img src={PRAYER_KINDS[kind].image} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-105" />
+            <img {...photo(PRAYER_KINDS[kind].image, "(min-width: 640px) 50vw, 100vw")} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between gap-4">
               <div>

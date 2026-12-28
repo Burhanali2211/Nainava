@@ -1,5 +1,6 @@
 "use client";
 
+import { photo } from "@/lib/photo";
 import React, { useRef } from "react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { MUHARRAM_SEQUENCE, ChronicleItem } from "@/lib/karbala-data";
@@ -73,7 +74,7 @@ export default function MuharramRail({ onSelect }: MuharramRailProps) {
             {/* Borderless Vertical Cinema Poster */}
             <div className="relative z-10 w-[210px] sm:w-[250px] aspect-[2/3] overflow-hidden bg-[var(--surface)]">
               <img
-                src={item.image}
+                {...photo(item.image, "600px")}
                 alt={item.title}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />

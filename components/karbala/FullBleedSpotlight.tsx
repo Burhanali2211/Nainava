@@ -1,5 +1,6 @@
 "use client";
 
+import { photo } from "@/lib/photo";
 import React from "react";
 import { Play } from "lucide-react";
 import { FEATURED_CHRONICLES, ChronicleItem } from "@/lib/karbala-data";
@@ -19,7 +20,7 @@ export default function FullBleedSpotlight({ onSelect }: FullBleedSpotlightProps
       {/* Edge-to-edge Euphrates Dusk Artwork */}
       <div className="absolute inset-0 z-0">
         <img
-          src={euphratesFeature.image}
+          {...photo(euphratesFeature.image)}
           alt="The Euphrates River at twilight near Nainava"
           className="w-full h-full object-cover object-center select-none"
         />

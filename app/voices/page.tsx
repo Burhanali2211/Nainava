@@ -1,5 +1,6 @@
 "use client";
 
+import { photo } from "@/lib/photo";
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Play } from "lucide-react";
@@ -19,7 +20,7 @@ export default function VoicesPage() {
       <section className="relative min-h-[72vh] w-full flex items-end overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="/images/karbala/shrine-arches.jpg"
+            {...photo("/images/karbala/shrine-arches.jpg")}
             alt="Historic Islamic courtyard arches bathed in golden morning light"
             className="w-full h-full object-cover object-center select-none"
           />
@@ -100,7 +101,7 @@ export default function VoicesPage() {
             <div className="relative w-full aspect-[16/10] overflow-hidden bg-[var(--surface)]">
               <img
                 key={current.id}
-                src={current.image}
+                {...photo(current.image)}
                 alt={current.name}
                 className="w-full h-full object-cover"
               />

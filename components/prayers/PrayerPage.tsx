@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import CinemaNav from "@/components/karbala/CinemaNav";
-import CinemaFooter from "@/components/karbala/CinemaFooter";
 import PrayerText from "./PrayerText";
 import { PRAYER_KINDS, Prayer } from "@/lib/prayers-data";
 
@@ -41,7 +40,6 @@ export default function PrayerPage({ prayer, rows }: { prayer: Prayer; rows: str
           <a href={prayer.source} target="_blank" rel="noopener noreferrer" className={link}>Duas.org</a>, with thanks.
         </p>
       </article>
-      <CinemaFooter />
     </main>
   );
 }

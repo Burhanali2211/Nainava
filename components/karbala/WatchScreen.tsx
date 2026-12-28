@@ -1,5 +1,6 @@
 "use client";
 
+import { photo } from "@/lib/photo";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -56,7 +57,7 @@ export default function WatchScreen({ item }: WatchScreenProps) {
       <section className="relative w-full h-[82vh] sm:h-[88vh] overflow-hidden bg-black flex flex-col justify-between">
         {/* Background Cinema Still with Smooth Slow Zoom */}
         <img
-          src={item.image}
+          {...photo(item.image)}
           alt={item.title}
           className={`absolute inset-0 w-full h-full object-cover transition-transform duration-[12000ms] ease-linear select-none ${
             isPlaying ? "scale-110" : "scale-100"
@@ -234,7 +235,7 @@ export default function WatchScreen({ item }: WatchScreenProps) {
             >
               <div className="relative aspect-video overflow-hidden bg-[#14100E]">
                 <img
-                  src={nextItem.image}
+                  {...photo(nextItem.image)}
                   alt={nextItem.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />

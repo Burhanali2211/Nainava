@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CinemaNav from "@/components/karbala/CinemaNav";
-import CinemaFooter from "@/components/karbala/CinemaFooter";
 import RecitationHero from "@/components/karbala/RecitationHero";
 import RecitationSearch from "@/components/karbala/RecitationSearch";
 import {
@@ -58,7 +57,6 @@ export default function RecitationPersonPage({ params }: Props) {
 
       <RecitationSearch type={type} personCode={person.code} />
 
-      <CinemaFooter />
     </main>
   );
 }

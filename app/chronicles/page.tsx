@@ -1,5 +1,6 @@
 "use client";
 
+import { photo } from "@/lib/photo";
 import React, { useState } from "react";
 import Link from "next/link";
 import { Play, ArrowUpRight } from "lucide-react";
@@ -28,7 +29,7 @@ export default function ChroniclesPage() {
       <section className="relative min-h-[75vh] w-full flex items-end overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src={featured.image}
+            {...photo(featured.image)}
             alt={featured.title}
             className="w-full h-full object-cover object-center select-none"
           />
@@ -92,7 +93,7 @@ export default function ChroniclesPage() {
             >
               <div className="relative w-full aspect-video overflow-hidden bg-[var(--surface)]">
                 <img
-                  src={item.image}
+                  {...photo(item.image)}
                   alt={item.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />

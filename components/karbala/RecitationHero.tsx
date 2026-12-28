@@ -1,3 +1,4 @@
+import { photo } from "@/lib/photo";
 import React from "react";
 import Link from "next/link";
 
@@ -24,7 +25,7 @@ export default function RecitationHero({ image, urdu, title, description, crumbs
       className={`relative w-full flex items-end overflow-hidden ${verse ? "min-h-[76vh]" : "min-h-[60vh]"}`}
     >
       <div className="absolute inset-0 z-0">
-        <img src={image} alt="" className="w-full h-full object-cover object-center animate-ambient-drift select-none" />
+        <img {...photo(image)} alt="" className="w-full h-full object-cover object-center animate-ambient-drift select-none" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0A0807]/90 via-[#0A0807]/55 to-transparent" />
         <div
           className="absolute inset-x-0 bottom-0 h-48 pointer-events-none"

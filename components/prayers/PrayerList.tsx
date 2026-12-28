@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import CinemaNav from "@/components/karbala/CinemaNav";
-import CinemaFooter from "@/components/karbala/CinemaFooter";
 import RecitationHero from "@/components/karbala/RecitationHero";
 import { PRAYER_KINDS, PrayerKind, getPrayers } from "@/lib/prayers-data";
 
@@ -31,7 +30,6 @@ export default function PrayerList({ kind }: { kind: PrayerKind }) {
           </Link>
         ))}
       </section>
-      <CinemaFooter />
     </main>
   );
 }

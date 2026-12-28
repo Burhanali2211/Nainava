@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft, ChevronRight, Download } from "lucide-react";
 import CinemaNav from "@/components/karbala/CinemaNav";
-import CinemaFooter from "@/components/karbala/CinemaFooter";
 import {
   PERSONALITIES,
   POET,
@@ -117,7 +116,6 @@ export default function RecitationReaderPage({ params }: Props) {
         </nav>
       </article>
 
-      <CinemaFooter />
     </main>
   );
 }

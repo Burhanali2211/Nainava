@@ -1,5 +1,6 @@
 "use client";
 
+import { photo } from "@/lib/photo";
 import React, { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ARCHIVE_FIGURES } from "@/lib/karbala-data";
@@ -88,7 +89,7 @@ export default function EditorialArchive() {
             <div className="relative w-full aspect-[4/5] overflow-hidden bg-[var(--surface)]">
               <img
                 key={active.id}
-                src={active.image}
+                {...photo(active.image)}
                 alt={active.name}
                 className="w-full h-full object-cover transition-opacity duration-500"
               />

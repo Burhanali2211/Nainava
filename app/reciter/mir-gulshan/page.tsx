@@ -1,3 +1,4 @@
+import { photo } from "@/lib/photo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Play, Youtube } from "lucide-react";
@@ -20,7 +21,7 @@ export default function MirGulshanPage() {
       <CinemaNav />
 
       <section className="relative overflow-hidden bg-[#0A0807] text-[#F5EFE6]">
-        <img src="/images/karbala/ashura-lanterns.jpg" alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+        <img {...photo("/images/karbala/ashura-lanterns.jpg")} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A0807] via-[#0A0807]/60 to-[#0A0807]/80" />
         <div className="relative max-w-[1440px] mx-auto px-5 sm:px-10 pt-32 pb-16 flex flex-col sm:flex-row items-start sm:items-center gap-8 sm:gap-12">
           <img

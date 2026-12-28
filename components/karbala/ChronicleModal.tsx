@@ -1,5 +1,6 @@
 "use client";
 
+import { photo } from "@/lib/photo";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { X, Play, Pause, MapPin, Clock, BookOpen, ArrowUpRight } from "lucide-react";
@@ -59,7 +60,7 @@ export default function ChronicleModal({ item, onClose }: ChronicleModalProps) {
           {/* Top Full-Bleed Cinema Frame */}
           <div className="relative w-full aspect-video bg-black overflow-hidden">
             <img
-              src={item.image}
+              {...photo(item.image)}
               alt={item.title}
               className={`w-full h-full object-cover transition-transform duration-[4000ms] ${
                 isPlaying ? "scale-110" : "scale-100"

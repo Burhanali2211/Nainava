@@ -1,5 +1,6 @@
 "use client";
 
+import { photo } from "@/lib/photo";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -69,7 +70,7 @@ export default function BlogPage() {
       <section className="relative min-h-[82vh] w-full flex items-end overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src={lead.image}
+            {...photo(lead.image)}
             alt={lead.title}
             className="w-full h-full object-cover object-center animate-ambient-drift select-none"
           />
@@ -194,7 +195,7 @@ export default function BlogPage() {
                 >
                   <div className="lg:col-span-5 relative aspect-[16/10] overflow-hidden bg-[var(--surface)]">
                     <img
-                      src={article.image}
+                      {...photo(article.image)}
                       alt={article.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />

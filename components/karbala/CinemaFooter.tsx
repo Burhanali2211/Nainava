@@ -1,3 +1,4 @@
+import { photo } from "@/lib/photo";
 import React from "react";
 import Link from "next/link";
 
@@ -7,7 +8,7 @@ export default function CinemaFooter() {
       {/* Full-Bleed Desert Dawn Finale */}
       <div className="relative w-full min-h-[60vh] flex items-end overflow-hidden">
         <img
-          src="/images/karbala/desert-dawn.jpg"
+          {...photo("/images/karbala/desert-dawn.jpg")}
           alt="Desert plains of Nainava at first light of dawn"
           className="finale-image absolute inset-0 w-full h-full object-cover object-center select-none"
         />

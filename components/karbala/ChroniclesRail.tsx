@@ -1,5 +1,6 @@
 "use client";
 
+import { photo } from "@/lib/photo";
 import React, { useRef } from "react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { FEATURED_CHRONICLES, ChronicleItem } from "@/lib/karbala-data";
@@ -62,7 +63,7 @@ export default function ChroniclesRail({ onSelect }: ChroniclesRailProps) {
           >
             <div className="relative w-full aspect-video overflow-hidden bg-[var(--surface)]">
               <img
-                src={item.image}
+                {...photo(item.image, "(min-width: 640px) 520px, 100vw")}
                 alt={item.title}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />

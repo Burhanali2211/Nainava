@@ -3,31 +3,68 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Moon, Sun, Menu, X } from "lucide-react";
+import { ChevronDown, Moon, Sun, Menu, X } from "lucide-react";
 
 interface CinemaNavProps {
   onStartWatching?: () => void;
 }
 
-const NAV_LINKS = [
-  { href: "/muharram", label: "Muharram" },
-  { href: "/al-furat", label: "Al-Furat" },
-  { href: "/chronicles", label: "Chronicles" },
+type NavLink = { href: string; label: string };
+type NavItem = NavLink | { label: string; links: NavLink[] };
+
+const NAV_ITEMS: NavItem[] = [
+  {
+    label: "Karbala",
+    links: [
+      { href: "/muharram", label: "Muharram" },
+      { href: "/al-furat", label: "Al-Furat" },
+      { href: "/chronicles", label: "Chronicles" },
+      { href: "/blog", label: "Journal" },
+      { href: "/voices", label: "Voices" },
+    ],
+  },
   { href: "/recitation/noha", label: "Noha" },
   { href: "/recitation/manqabat", label: "Manqabat" },
   { href: "/recitation", label: "Recitation" },
-  { href: "/duas", label: "Duas" },
-  { href: "/ziyarat", label: "Ziyarat" },
-  { href: "/library", label: "Library" },
-  { href: "/blog", label: "Journal" },
-  { href: "/voices", label: "Voices" },
+  {
+    label: "Devotion",
+    links: [
+      { href: "/duas", label: "Duas" },
+      { href: "/ziyarat", label: "Ziyarat" },
+      { href: "/library", label: "Library" },
+    ],
+  },
 ];
+
+const NAV_LINKS = NAV_ITEMS.flatMap((item) => ("links" in item ? item.links : [item]));
 
 export default function CinemaNav({ onStartWatching }: CinemaNavProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [isDark, setIsDark] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+
+  // A drop-down closes on Escape, on a click elsewhere and after moving to another page
+  useEffect(() => setOpenMenu(null), [pathname]);
+  useEffect(() => {
+    if (!openMenu) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenMenu(null);
+    const onClick = (e: MouseEvent) => !(e.target as Element).closest("[data-menu]") && setOpenMenu(null);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onClick);
+    };
+  }, [openMenu]);
+
+  const within = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  // "Recitation" gives way to the more specific Noha and Manqabat links
+  const isActive = (href: string) =>
+    within(href) && !NAV_LINKS.some((o) => o.href.startsWith(`${href}/`) && within(o.href));
+  const tone = (active: boolean) => (active ? "text-[var(--crimson)] font-semibold" : "hover:text-[var(--crimson)]");
 
   useEffect(() => {
     const saved = window.localStorage.getItem("nainava-theme");
@@ -87,29 +124,45 @@ export default function CinemaNav({ onStartWatching }: CinemaNavProps) {
         {/* Primary Links */}
         <nav
           aria-label="Primary"
-          className={`hidden xl:flex items-center gap-3.5 text-[10.5px] tracking-[0.06em] 2xl:gap-5 2xl:text-xs 2xl:tracking-[0.1em] uppercase font-medium ${
+          className={`hidden lg:flex items-center gap-5 xl:gap-7 text-[11px] xl:text-xs uppercase tracking-[0.14em] xl:tracking-[0.2em] font-medium ${
             scrolled ? "text-[var(--muted)]" : "text-[#F5EFE6]/80"
           }`}
         >
-          {NAV_LINKS.map((link) => {
-            const within = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-            // "Recitation" gives way to the more specific Noha and Manqabat links
-            const isActive =
-              within(link.href) && !NAV_LINKS.some((o) => o.href.startsWith(`${link.href}/`) && within(o.href));
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`whitespace-nowrap transition-colors ${
-                  isActive
-                    ? "text-[var(--crimson)] font-semibold"
-                    : "hover:text-[var(--crimson)]"
-                }`}
-              >
-                {link.label}
+          {NAV_ITEMS.map((item) =>
+            "links" in item ? (
+              <div key={item.label} data-menu className="relative">
+                <button
+                  type="button"
+                  aria-expanded={openMenu === item.label}
+                  onClick={() => setOpenMenu(openMenu === item.label ? null : item.label)}
+                  className={`inline-flex items-center gap-1.5 uppercase tracking-[inherit] transition-colors ${tone(
+                    item.links.some((l) => isActive(l.href))
+                  )}`}
+                >
+                  {item.label}
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openMenu === item.label ? "rotate-180" : ""}`} />
+                </button>
+                {openMenu === item.label && (
+                  <div className="absolute left-1/2 -translate-x-1/2 top-full mt-4 min-w-[190px] py-2 bg-[var(--canvas)] border border-[var(--hairline)] shadow-2xl text-[var(--ink)]">
+                    {item.links.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setOpenMenu(null)}
+                        className={`block px-5 py-2.5 whitespace-nowrap transition-colors ${tone(isActive(link.href))}`}
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link key={item.href} href={item.href} className={`whitespace-nowrap transition-colors ${tone(isActive(item.href))}`}>
+                {item.label}
               </Link>
-            );
-          })}
+            )
+          )}
         </nav>
 
         {/* Actions */}
@@ -149,7 +202,7 @@ export default function CinemaNav({ onStartWatching }: CinemaNavProps) {
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
-            className={`xl:hidden p-1.5 ${scrolled ? "text-[var(--ink)]" : "text-[#F5EFE6]"}`}
+            className={`lg:hidden p-1.5 ${scrolled ? "text-[var(--ink)]" : "text-[#F5EFE6]"}`}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -158,21 +211,29 @@ export default function CinemaNav({ onStartWatching }: CinemaNavProps) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="xl:hidden bg-[var(--canvas)] border-b border-[var(--hairline)] px-6 py-6 space-y-4">
+        <div className="lg:hidden max-h-[80vh] overflow-y-auto bg-[var(--canvas)] border-b border-[var(--hairline)] px-6 py-6 space-y-4">
           <nav className="flex flex-col gap-4 text-xs uppercase tracking-[0.2em] text-[var(--ink)]">
             <Link href="/" onClick={() => setMobileOpen(false)}>
               Home
             </Link>
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className={pathname === link.href ? "text-[var(--crimson)] font-semibold" : ""}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {NAV_ITEMS.map((item) =>
+              "links" in item ? (
+                <div key={item.label} className="border-t border-[var(--hairline)] pt-4">
+                  <span className="block mb-3 text-[10px] text-[var(--gold)]">{item.label}</span>
+                  <div className="grid grid-cols-2 gap-4">
+                    {item.links.map((link) => (
+                      <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className={tone(isActive(link.href))}>
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className={`${tone(isActive(item.href))} ${item.href === "/recitation/noha" ? "border-t border-[var(--hairline)] pt-4" : ""}`}>
+                  {item.label}
+                </Link>
+              )
+            )}
             <Link
               href="/watch/stand-of-karbala"
               onClick={() => setMobileOpen(false)}

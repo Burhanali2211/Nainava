@@ -122,9 +122,9 @@ export default function AboutPage() {
                   {...photo(DEVELOPER.photo)}
                   alt="Burhan Ali with a hand on his heart among mourners"
                   width={1200}
-                  height={1500}
+                  height={1200}
                   loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover [clip-path:url(#mihrab)]"
+                  className="absolute inset-0 w-full h-full object-cover object-[32%_center] [clip-path:url(#mihrab)]"
                 />
                 <svg
                   viewBox="0 0 100 125"

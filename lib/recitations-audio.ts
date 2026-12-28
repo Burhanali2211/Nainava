@@ -1,4 +1,5 @@
-// YouTube recordings from Mir Gulshan's own channel, matched to recitations by title and first line.
+// YouTube recordings from Mir Gulshan's own channel and the Karwan-e-Imam-e-Zaman channel (Khanda),
+// matched to recitations by title and first line or refrain.
 // Key: recitation id (see recitations-index.ts). Value: video id. Add a row and its page gets a player.
 // The comment on each row is the video's title, so a wrong match is easy to spot.
 export const RECITATION_AUDIO: Record<string, string> = {
@@ -76,6 +77,7 @@ export const RECITATION_AUDIO: Record<string, string> = {
   "m3-026": "OQTvidM_7aI", // Man Kunto Mola, Mola Ali | Kashmiri manqabat Mouloode kaba moula Ali as by Mirgulshan Khanda Budgam 10/01/2025
   "m3-030": "EV0U71mB4_E", // Bas Aaw Ali Mola | Kashmiri Manqabat Bas Aav Qabas manz soan Moula as by Mirgulshan Khanda Budgam 14/02/2022
   "m3-034": "mbWd8PexHaw", // Paro Madh-e-Zainab | Kashmiri manqabat Samith dostdaaro parow madhe Zynab as by Mirgulshan Khanda 20/01/2026
+  "m3-036": "Pd6eQCZFkbE", // Nara-e-Haider-e-Karrar | Ali Hydere Karar by Mir Gulshan khanda
   "m3-042": "P0eYouYcuUY", // Aaw Duniyahas Imam Hussain | Kashmiri manqabat karvoo mohibo chopear zebo zean by Mirgulshan Khanda 22/01/2026
   "m3-050": "J02ixPLkIA8", // Zuhoor Gaw Imam Son | Kashmiri manqabat mohibo pandah maah e Ramzaan by Mirgulshan Khanda Budgam 15/03/2025
   "m3-052": "m0r3nDp8yag", // Mola Chhu Ali Mola | Kashmiri manqabat Moula chuh Ali Moula Ali aagih Ali as soan by Mirgulshan Khanda Budgam 25/05/2025
@@ -130,6 +132,7 @@ export const RECITATION_AUDIO: Record<string, string> = {
   "n1-122": "nnBp2QePWYI", // Tresha Lab, Ali Asghar | Kashmiri Nowha Tiran Duhan Hund Treashih Bochih Hoat Thaawan Manz Sansaar by Mirgulshan Khanda 2019
   "n1-126": "gx7dZB_HynQ", // Ya Hussain Ya Hussain | Kashmiri Nowha Yaa Hussain as Yaa Hussain as Yaa Hussain as by Mirgulshan Khanda Budgam 2019
   "n1-128": "cKAJUgV5UkE", // Wadi Fatima Zahra Manz Sehra | Kashmiri Nowha Wadih Fatima Zehra as Yelih Weach Manz Sehra by Mirgulshan Khanda Budgam 2019
+  "n1-130": "PhY6wG2Kdhw", // Shama Phirith Aayi Zainab | shame feeret aye beikes zainab heteh bemaar hussain_kashmiri nowha.
   "n1-132": "UlcTeLk-WRg", // Innad-Deena Indallahil Islam | Kashmiri Nowha Inna Deena Indallahil Islam by Mirgulshan Khanda Budgam 2019
   "n1-136": "CnbB91B0gJw", // Mola Mola Hussain Mola | Kashmiri Nowha Moula Moula Moula Moula Moula Moula Hussain Moula as by Mirgulshan Khanda Budgam 2019
   "n1-138": "KN_KOnDU-6E", // Mola Son Ameer-ul-Momineen | Kashmiri Nowha Moula Soan Ameeral Momineen as by Mirgulshan Khanda Budgam 2020
@@ -143,11 +146,17 @@ export const RECITATION_AUDIO: Record<string, string> = {
   "n2-007": "2WkjRlYcguE", // Mola Ali Sher-e-Khuda | Kashmiri Nowha Ranjnowukh beayih Wadnowukh na Moula Ali Mushkil Kusha as by Mirgulshan Khanda 2021
   "n2-025": "YqfXrn5bzAU", // Wadan Umm-e-Kulsum | Kashmiri Nowha wadaan hy Ume Kulsoom as by Mirgulshan Khanda Budgam 7 Muharram Aag par Maatam 2021
   "n2-027": "ez9WkS-I-uo", // Sakina Manz Zindanas | Kashmiri Nowha zindaan Manz Sakeena as Baba's as wanaan zaar by Mirgulshan Khanda 08/01/2022
+  "n2-029": "F5w6s3hHCv8", // Safar-e-Sham | new kashmiri nowha_bemaar ous wadaano 24th muharram 2021 by mir gulshan sahab
+  "n2-033": "kOwIIUN5UaY", // Ya Zainab, Ya Mazlooma | ya zainab ya zainab new kashmiri nowha by Mir Gulshan sahab_chehlum 20th safar at suthso to khanda
   "n2-037": "7IkIP1UFZv4", // Gaw Sham Meh Bayo | Kashmiri Nowha Kas wanih hy hy mandinan go Shaam miyeh Bayo by Mirgulshan Khanda Budgam 24/12/2021
+  "n2-041": "BixVvNc5_jw", // Hussain Imam Hussain | Hussain Hussain imam Hussain by Mir Gulshan sahab khanda chelum 2021 at Sutsoo kalan
+  "n2-043": "K8ASCDnDUJc", // Khatoon-e-Mehshar Manz Madinas | az ibtidah gov hy hy margeas by Mir Gulshan sahab khanda_kashmiri nowha
   "n2-045": "xMN3bjIzF1c", // Mara Gaye Mazloom Zahra | Kashmiri Nowha wawela wawela wawela marih gay mazloom Zehra as by Mirgulshan Khanda 03/01/2022
   "n2-047": "1zOro8yq_e4", // Mazloom Ya Zahra | Kashmiri Nowha mazloom hy mazloom hy mazloom Yaa Zehra as by Mirgulshan Khanda Budgam 19/12/2021
   "n2-049": "dN4Lrr1jbKw", // Bazaran Manz Qaidi Zainab | Kashmiri nowha hy baazran manz qeadi kamih halih pakaan aes Zynab as by Mirgulshan Khanda 09/07/2022
+  "n4-004": "L3M-T_WrDss", // Kamil Chhu Deen | New Noha 2023 Mir Gulshan || kashmiri Noha😭💔 || Zulmatas Maar Moula, Moula Ya Hussain
   "n4-006": "KNPM5186mAQ", // Mola Son Ghazi Abbas | Kashmiri Nowha Bas Moula soan Gaazi Abbas as by Mirgulshan Khanda Budgam 03/06/2024
+  "n4-008": "3nE05XRK3Hg", // Ghash Karan Os Bimar-e-Karbala | ودان ودان گش کران اُوس بیمار کربلاء ، میر گُلشن خندہ موضع چائنابال 25 محرم الحرام 2024
   "n4-010": "cWR7Gr9yxTg", // Hijab-e-Zainab, Maidan-e-Karbala | Kashmiri nowha Aaye Hijab Zynab as by Mirgulshan Khanda Budgam 03/06/2025
   "n4-018": "m1jTvaYXZew", // Ya Fatima Zahra | Kashmiri nowha Ya Fatima Zahra as Ya Fatima Zahra as by Mirgulshan Khanda Budgam dated 16/11/2024
   "n4-020": "pqecv8_pG7U", // Ya Ali Murtaza | Kashmiri Nowha Ya Ali Murtaza as Ya Ali Murtaza as by Mirgulshan Khanda Budgam 22/03/2025
@@ -157,6 +166,7 @@ export const RECITATION_AUDIO: Record<string, string> = {
 
 /** Recordings in another voice: the player names the reciter. Every other recording is Mir Gulshan's own. */
 export const RECITATION_RECITERS: Record<string, string> = {
+  "n1-130": "Karwan-e-Imam-e-Zaman, Khanda",
   "m0-021": "Zahid Hussain Zahid",
   "n1-010": "Zahid Hussain Zahid",
   "n1-042": "Zahid Hussain Zahid",

@@ -53,10 +53,14 @@ export default function NavigationFeedback() {
     // Coming back with the browser's Back button must not find the message still there
     window.addEventListener("pageshow", clear);
     window.addEventListener("popstate", clear);
+    // "Back" opening the parent page (see BackToParent)
+    const opening = () => setState("opening");
+    window.addEventListener("nainava:opening", opening);
     return () => {
       window.removeEventListener("click", onClick, true);
       window.removeEventListener("pageshow", clear);
       window.removeEventListener("popstate", clear);
+      window.removeEventListener("nainava:opening", opening);
     };
   }, []);
 

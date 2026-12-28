@@ -4,12 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import Pagination from "./Pagination";
 import RecitationCard from "./RecitationCard";
-import {
-  PERSONALITIES,
-  RECITATIONS,
-  RECITATION_TYPES,
-  RecitationType,
-} from "@/lib/recitations-data";
+import { PERSONALITIES, RECITATIONS, RECITATION_TYPES, RecitationType, getPersonality, isUnder } from "@/lib/recitations-data";
 import { matches, personalityOf } from "@/lib/recitation-search";
 
 const PAGE_SIZE = 24;
@@ -62,7 +57,7 @@ export default function RecitationSearch({ type, personCode, children }: Recitat
   };
 
   const scope = useMemo(
-    () => RECITATIONS.filter((r) => (!type || r.type === type) && (!personCode || r.person === personCode)),
+    () => RECITATIONS.filter((r) => (!type || r.type === type) && (!personCode || isUnder(r, personCode))),
     [type, personCode]
   );
 
@@ -73,7 +68,7 @@ export default function RecitationSearch({ type, personCode, children }: Recitat
       scope.filter(
         (r) =>
           (!filters.type || r.type === filters.type) &&
-          (!filters.person || personalityOf(r).slug === filters.person) &&
+          (!filters.person || isUnder(r, getPersonality(filters.person)?.code ?? "")) &&
           (!filters.language || r.language === filters.language) &&
           (!filters.year || r.year === filters.year) &&
           (!filters.q.trim() || matches(r, filters.q))
@@ -85,7 +80,7 @@ export default function RecitationSearch({ type, personCode, children }: Recitat
   const current = Math.min(page, totalPages);
   const first = (current - 1) * PAGE_SIZE;
 
-  const people = PERSONALITIES.filter((p) => scope.some((r) => r.person === p.code));
+  const people = PERSONALITIES.filter((p) => scope.some((r) => isUnder(r, p.code)));
   const languages = unique(scope.map((r) => r.language));
   const years = unique(scope.map((r) => r.year)).reverse();
 

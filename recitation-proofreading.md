@@ -12,7 +12,7 @@ To correct a name, write the right one in the **Correction** column (or just tel
 | KASHMIRI MANQABAT 2020 | 56 | The index says 2020, but the poem appears to be signed 2018. The site shows 2020. |
 | KASHMIRI NOWHA MIRGULSHAN 2021 | 12 | The index says 2012, which looks like a typing slip. The site shows 2021. |
 
-## KASHMIRI MANQABAT 2020 (69)
+## KASHMIRI MANQABAT 2020 (68)
 
 | No. | Page | Urdu / Kashmiri | Roman | Listed under | Correction |
 | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,6 @@ To correct a name, write the right one in the **Correction** column (or just tel
 | 29 | 57 | دین اسلام چھہ سہ دین میر گلشن | Deen-e-Islam Chhu Su Deen | Faith & More | |
 | 30 | 59 | کربلا چھہ ہاوان حق تہ باطل | Karbala Chhu Hawan Haq ti Batil | Imam Hussain (ع) | |
 | 31 | 61 | جب حق سے کرو گے پیار تو کہنا پڑتا ہے | Jab Haq Se Karoge Pyar | Imam Ali (ع) | |
-| 32 | 63 | یہ کشمیر ہمارا ہے | Yeh Kashmir Hamara Hai | Faith & More | |
 | 33 | 65 | لا الٰہ الا اللہ | La Ilaha Illallah | Imam Mahdi (ع) | |
 | 34 | 67 | علیؑ علیؑ مولا مولا | Ali Ali Mola Mola | Imam Ali (ع) | |
 | 35 | 69 | از آے منز جہانس رحمت نور سرورؐ | Az Aay Manz Jahanas Rehmat-e-Noor-e-Sarwar | Prophet Muhammad (ص) | |
@@ -167,12 +166,12 @@ To correct a name, write the right one in the **Correction** column (or just tel
 | 2 | 3 | ولو آغہ سانہ وندوی سر پنن | Walo Agha Sani Vandvay Sar Panun | Imam Ali (ع) | |
 | 3 | 5 | وتھو نوجوانو دیو تو اذان علی اکبرؑ | Azaan-e-Ali Akbar | Hazrat Ali Akbar (ع) | |
 | 4 | 7 | وود جناب زینبن بتھہ متھتھ سور | Wod Janab-e-Zainaban | Bibi Zainab (ع) | |
-| 5 | 9 | امامس ونو ناپنن ظلم ساری | Imamas Wanav Na Panun Zulm | Karbala & Azadari | |
+| 5 | 9 | امامس ونو ناپنن ظلم ساری | Imamas Wanav Na Panun Zulm | Imam Mahdi (ع) | |
 | 6 | 11 | ولو محبو سمو ساری کرو برپا عزاداری | Walo Mohibbo Karav Barpa Azadari | Karbala & Azadari | |
 | 7 | 13 | مظلوم حسینا حسینا حسینا | Mazloom Hussaina | Imam Hussain (ع) | |
 | 8 | 15 | اللہ اکبر اللہ اکبر حسینؑ مولا | Allahu Akbar, Hussain Mola | Imam Hussain (ع) | |
 | 9 | 17 | سہ بینہ بیب زینبؑ دوان ایس نادا | Bibi Zainab Diwan Ais Nada | Hazrat Abbas (ع) | |
-| 10 | 19 | نمے بیب مہربان کران ایس لیلو | Beeb Mehrban Karan Ais Lelo | Hazrat Ali Akbar (ع) | |
+| 10 | 19 | نمے بیب مہربان کران ایس لیلو | Beeb Mehrban Karan Ais Lelo | Hazrat Qasim (ع) | |
 | 11 | 21 | وود جناب زینبن عباسؑ بایو | Abbas Bayo, Abbas Bayo | Hazrat Abbas (ع) | |
 | 12 | 23 | دوان ودنک صدا حضرت سکینہؑ | Sada-e-Hazrat Sakina | Bibi Sakina (ع) | |
 | 13 | 25 | محبو شب عاشورا محبو | Shab-e-Ashura | Karbala & Azadari | |
@@ -229,7 +228,7 @@ To correct a name, write the right one in the **Correction** column (or just tel
 | 64 | 119 | یا حسینؑ یا حسینؑ یا حسینؑ | Ya Hussain Ya Hussain | Imam Hussain (ع) | |
 | 65 | 121 | ودہ فاطمہ زہراؑ یلہ ویژ منز صحرا | Wadi Fatima Zahra Manz Sehra | Bibi Fatima (ع) | |
 | 66 | 123 | شامہ فیرتھ آیی بیکس زینبؑ ہیتھ بیمار حسینؑ | Shama Phirith Aayi Zainab | Bibi Zainab (ع) | |
-| 67 | 125 | ان الدین عند اللہ الاسلام | Innad-Deena Indallahil Islam | Karbala & Azadari | |
+| 67 | 125 | ان الدین عند اللہ الاسلام | Innad-Deena Indallahil Islam | Imam Hussain (ع) | |
 | 68 | 127 | یتھ شام پیٹھ واپس زینبؑ اسیر بیکس | Zainab Aseer Wapas | Bibi Zainab (ع) | |
 | 69 | 129 | مولا مولا مولا حسینؑ مولا | Mola Mola Hussain Mola | Imam Hussain (ع) | |
 | 70 | 131 | مولا سون امیر المومنینؑ | Mola Son Ameer-ul-Momineen | Imam Ali (ع) | |
@@ -256,7 +255,7 @@ To correct a name, write the right one in the **Correction** column (or just tel
 | 5 | 9 | محبو فرو کربلا کرو ماتم برپا | Karbala Hai Karbala | Karbala & Azadari | |
 | 6 | 11 | بیمار کربلا کوفس تہ شامس | Bimar-e-Karbala Kufas ti Shamas | Imam Zain-ul-Abideen (ع) | |
 | 7 | 13 | ہے علی اکبرؑ علی اکبرؑ | Hai Ali Akbar | Hazrat Ali Akbar (ع) | |
-| 8 | 15 | بیب مہربان ودان بیکس میانہ مہرازو موج لجیو | Myani Maharazo, Moj Lajyo | Hazrat Ali Akbar (ع) | |
+| 8 | 15 | بیب مہربان ودان بیکس میانہ مہرازو موج لجیو | Myani Maharazo, Moj Lajyo | Hazrat Qasim (ع) | |
 | 9 | 17 | بیکس سکینہؑ معصوم سکینہؑ | Bekas Sakina, Masoom Sakina | Bibi Sakina (ع) | |
 | 10 | 19 | اصغر پوترو دگ ژے ژجیو | Asghar Potro | Hazrat Ali Asghar (ع) | |
 | 11 | 21 | ودان ہے ام کلثومؑ منز کربلا | Wadan Umm-e-Kulsum | Hazrat Abbas (ع) | |
@@ -300,3 +299,9 @@ To correct a name, write the right one in the **Correction** column (or just tel
 | 21 | 41 | یا رسول اللہؐ یا حسن مولاؑ واویلا | Ya Hasan Mola, Waweela | Imam Hasan (ع) | |
 | 22 | 43 | یا زہراؑ یا زہراؑ یا زہراؑ | Ya Zahra, Ya Zahra | Bibi Fatima (ع) | |
 | 23 | 45 | اصغر ابن حسینؑ | Asghar Ibn-e-Hussain | Hazrat Ali Asghar (ع) | |
+
+## NOWHA_BY_MIR_GULSHAN (1)
+
+| No. | Page | Urdu / Kashmiri | Roman | Listed under | Correction |
+| --- | --- | --- | --- | --- | --- |
+| 24 | 45 | زینبؑ چھہ ودان بائے مالنیو | Zainab Chhi Wadan, Ba Bekas | Bibi Zainab (ع) | |

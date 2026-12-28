@@ -36,7 +36,7 @@ const buildIndex = () => new Map(
   RECITATIONS.map((r) => {
     const p = personalityOf(r);
     const text = normalize(
-      [r.name, r.urdu, p.name, p.urdu, RECITATION_TYPES[r.type].label, RECITATION_TYPES[r.type].urdu, r.language, r.year].join(" ")
+      [r.name, r.urdu, p.name, p.urdu, ...PERSONALITIES.filter((x) => r.also.includes(x.code)).flatMap((x) => [x.name, x.urdu]), RECITATION_TYPES[r.type].label, RECITATION_TYPES[r.type].urdu, r.language, r.year].join(" ")
     );
     // second copy without spaces, so "yaali" finds "Ya Ali"
     // joining words can create a new double letter ("ya ali" -> "yaali"), so fold again

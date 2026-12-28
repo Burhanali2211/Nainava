@@ -4,10 +4,10 @@ Checked on 28 December 2026 against every PDF in the `Recitations` folder.
 
 ## Result
 
-- **259 recitations are on the site: 132 Manqabat and 127 Noha, on 506 page images.**
-- Every poem page of the six books is on the site. The pages left out are covers, index pages, two devotional pages and one repeated page.
+- **259 recitations are on the site: 131 Manqabat and 128 Noha, on 506 page images.**
+- Every poem page of the six main books is on the site, except "Yeh Kashmir Hamara Hai", which was removed on purpose. The other pages left out are covers, index pages, two devotional pages and one repeated page.
 - No recitation appears twice.
-- Three Noha also exist in an older wording (see below). The site shows the newer wording only.
+- One Noha comes from the older Noha edition (the older wording of "Zainab", 2018). Two other older wordings are not shown (see below).
 
 The poems are shown as images of the poet's own pages, so the wording is exactly as printed. The lyrics have not been typed out as text.
 
@@ -15,21 +15,21 @@ The poems are shown as images of the poet's own pages, so the wording is exactly
 
 | PDF | Recitations | Pages in PDF | Pages shown | Pages left out |
 |---|---|---|---|---|
-| KASHMIRI MANQABAT 2020.pdf | 69 | 144 | 138 | 6 (1 cover, 5 index) |
+| KASHMIRI MANQABAT 2020.pdf | 68 | 144 | 136 | 8 (1 cover, 5 index, 2 removed poem) |
 | MIRGULSHAN KASHMIRI MANQABAT 2021.pdf | 27 | 57 | 54 | 3 (1 cover, 2 index) |
 | Kashmiri manqabat 2023-2025.pdf | 36 | 73 | 70 | 3 (1 cover, 2 index) |
 | KASHMIRI NOWHA 2014-2020.pdf | 81 | 161 | 153 | 8 (1 cover, 6 index, 1 devotional page) |
 | KASHMIRI NOWHA MIRGULSHAN 2021.pdf | 23 | 50 | 45 | 5 (1 cover, 1 devotional page, 2 index, 1 repeated page) |
 | Kashmiri nowha 2023 to 2025 .pdf | 23 | 49 | 46 | 3 (1 cover, 2 index) |
-| **Total** | **259** | **534** | **506** | **28** |
+| NOWHA_BY_MIR_GULSHAN.pdf | 1 | 156 | 2 | 154 (older edition of the 2014–2020 book) |
+| **Total** | **259** | **690** | **506** | **184** |
 
-## The other 10 files
+## The other 9 files
 
 | File | What it is |
 |---|---|
 | KASHMIRI_MANQABAT_2020.pdf | Exact copy of the 2020 Manqabat book |
 | MIRGULSHAN_KASHMIRI_MANQABAT_2021.pdf | Exact copy of the 2021 Manqabat book |
-| NOWHA_BY_MIR_GULSHAN.pdf | Older edition of the 2014–2020 Noha book |
 | ali chu mola.pdf | Already in the 2020 Manqabat book (PDF pages 13–14) |
 | kor khudayan bey rasoolan manz gadeer s ashkaar.pdf | Already in the 2020 Manqabat book (PDF pages 77–78) |
 | waveh nikhna saalam.pdf | Already in the 2020 Manqabat book (PDF pages 47–48) |
@@ -43,37 +43,47 @@ The poems are shown as images of the poet's own pages, so the wording is exactly
 1. **A missed Manqabat.** "Hazrat Abu Talib" (2023-2025 book, PDF page 11) was hidden as the second page of "Usool-e-Deen". The book's index does not list it. It now has its own entry.
 2. **A repeated page.** "Safar-e-Sham" (Noha 2021, PDF pages 29 and 30) is the same page printed twice in the PDF. It now shows once.
 
-## Older wording: not included
+## Older wording
 
 In the older Noha edition these three are worded differently from the newer book:
 
 | Printed page | Poem | Difference |
 |---|---|---|
 | 37 | Alvida | Different refrain lines |
-| 45–46 | Zainab (2018) | Different refrain and several different lines |
+| 45–46 | Zainab (2018) | Different refrain and several different lines. **On the site** |
 | 67 | Jannat-e-Hussain, Karbala (2018) | Fewer, differently arranged verses |
 
-Decided: keep the newer wording only, so that the same Noha does not appear twice.
+The "Zainab" wording is shown as its own entry. "Alvida" and "Jannat-e-Hussain" keep the same poem with reworked lines, so only the newer wording is shown.
 
 ## Same name, different poem
 
 Some poems share a title (for example two "Ya Imam-e-Raza" and two "Ya Fatima Zahra"). Their pages were compared and they are different poems, so all are kept.
+
+## Headings corrected after reading the poems
+
+| Noha | Was under | Now under | Why |
+|---|---|---|---|
+| Imamas Wanav Na Panun Zulm | Karbala & Azadari | Imam Mahdi | Every verse addresses the living Imam and asks for his return |
+| Beeb Mehrban Karan Ais Lelo | Hazrat Ali Akbar | Hazrat Qasim | The third verse sends the news to Imam Hasan, the bridegroom's father |
+| Innad-Deena Indallahil Islam | Karbala & Azadari | Imam Hussain | The refrain greets Imam Hussain throughout |
+
+"Myani Maharazo, Moj Lajyo" (Noha 2021) moved from Hazrat Ali Akbar to Hazrat Qasim, as confirmed by the owner. "Ya Hasan Mola, Waweela" is listed under both Imam Hasan and the Prophet; it is one Noha and is counted once in the totals.
 
 ## By personality
 
 | Personality | Manqabat | Noha |
 |---|---|---|
 | Hamd & Dua | 6 | 0 |
-| Prophet Muhammad (ص) | 17 | 0 |
+| Prophet Muhammad (ص) | 17 | 1 |
 | Hazrat Abu Talib (ع) | 5 | 0 |
 | Imam Ali (ع) | 43 | 9 |
 | Bibi Fatima (ع) | 5 | 12 |
 | Imam Hasan (ع) | 6 | 1 |
-| Imam Hussain (ع) | 8 | 31 |
-| Bibi Zainab (ع) | 3 | 18 |
+| Imam Hussain (ع) | 8 | 32 |
+| Bibi Zainab (ع) | 3 | 19 |
 | Hazrat Abbas (ع) | 4 | 14 |
-| Hazrat Ali Akbar (ع) | 0 | 5 |
-| Hazrat Qasim (ع) | 0 | 2 |
+| Hazrat Ali Akbar (ع) | 0 | 3 |
+| Hazrat Qasim (ع) | 0 | 4 |
 | Hazrat Ali Asghar (ع) | 0 | 5 |
 | Bibi Sakina (ع) | 0 | 8 |
 | Imam Zain-ul-Abideen (ع) | 2 | 7 |
@@ -84,12 +94,12 @@ Some poems share a title (for example two "Ya Imam-e-Raza" and two "Ya Fatima Za
 | Imam Taqi (ع) | 1 | 0 |
 | Imam Naqi (ع) | 2 | 0 |
 | Imam Hasan Askari (ع) | 2 | 0 |
-| Imam Mahdi (ع) | 9 | 2 |
+| Imam Mahdi (ع) | 9 | 3 |
 | Ahlul Bayt (ع) | 5 | 0 |
-| Karbala & Azadari | 0 | 13 |
-| Faith & More | 5 | 0 |
+| Karbala & Azadari | 0 | 11 |
+| Faith & More | 4 | 0 |
 
-## Every Manqabat on the site (132)
+## Every Manqabat on the site (131)
 
 | # | Name | اردو | Year | Under | PDF | PDF page(s) |
 |---|---|---|---|---|---|---|
@@ -124,7 +134,6 @@ Some poems share a title (for example two "Ya Imam-e-Raza" and two "Ya Fatima Za
 | 29 | Deen-e-Islam Chhu Su Deen | دین اسلام چھہ سہ دین میر گلشن | 2018 | Faith & More | KASHMIRI MANQABAT 2020 | 63–64 |
 | 30 | Karbala Chhu Hawan Haq ti Batil | کربلا چھہ ہاوان حق تہ باطل | 2018 | Imam Hussain (ع) | KASHMIRI MANQABAT 2020 | 65–66 |
 | 31 | Jab Haq Se Karoge Pyar | جب حق سے کرو گے پیار تو کہنا پڑتا ہے | 2018 | Imam Ali (ع) | KASHMIRI MANQABAT 2020 | 67–68 |
-| 32 | Yeh Kashmir Hamara Hai | یہ کشمیر ہمارا ہے | 2018 | Faith & More | KASHMIRI MANQABAT 2020 | 69–70 |
 | 33 | La Ilaha Illallah | لا الٰہ الا اللہ | 2018 | Imam Mahdi (ع) | KASHMIRI MANQABAT 2020 | 71–72 |
 | 34 | Ali Ali Mola Mola | علیؑ علیؑ مولا مولا | 2018 | Imam Ali (ع) | KASHMIRI MANQABAT 2020 | 73–74 |
 | 35 | Az Aay Manz Jahanas Rehmat-e-Noor-e-Sarwar | از آے منز جہانس رحمت نور سرورؐ | 2018 | Prophet Muhammad (ص) | KASHMIRI MANQABAT 2020 | 75–76 |
@@ -226,7 +235,7 @@ Some poems share a title (for example two "Ya Imam-e-Raza" and two "Ya Fatima Za
 | 131 | Truvah Rajab Aaw Kaabas Manz | تروہ رجب آو کعبس منز | 2025 | Imam Ali (ع) | Kashmiri manqabat 2023-2025 | 70–71 |
 | 132 | Bas Ali Mola Ali | بس علیؑ مولا علیؑ | 2025 | Imam Ali (ع) | Kashmiri manqabat 2023-2025 | 72–73 |
 
-## Every Noha on the site (127)
+## Every Noha on the site (128)
 
 | # | Name | اردو | Year | Under | PDF | PDF page(s) |
 |---|---|---|---|---|---|---|
@@ -234,12 +243,12 @@ Some poems share a title (for example two "Ya Imam-e-Raza" and two "Ya Fatima Za
 | 2 | Walo Agha Sani Vandvay Sar Panun | ولو آغہ سانہ وندوی سر پنن | 2014 | Imam Ali (ع) | KASHMIRI NOWHA 2014-2020 | 10–11 |
 | 3 | Azaan-e-Ali Akbar | وتھو نوجوانو دیو تو اذان علی اکبرؑ | 2014 | Hazrat Ali Akbar (ع) | KASHMIRI NOWHA 2014-2020 | 12–13 |
 | 4 | Wod Janab-e-Zainaban | وود جناب زینبن بتھہ متھتھ سور | 2014 | Bibi Zainab (ع) | KASHMIRI NOWHA 2014-2020 | 14–15 |
-| 5 | Imamas Wanav Na Panun Zulm | امامس ونو ناپنن ظلم ساری | 2014 | Karbala & Azadari | KASHMIRI NOWHA 2014-2020 | 16–17 |
+| 5 | Imamas Wanav Na Panun Zulm | امامس ونو ناپنن ظلم ساری | 2014 | Imam Mahdi (ع) | KASHMIRI NOWHA 2014-2020 | 16–17 |
 | 6 | Walo Mohibbo Karav Barpa Azadari | ولو محبو سمو ساری کرو برپا عزاداری | 2014 | Karbala & Azadari | KASHMIRI NOWHA 2014-2020 | 18–19 |
 | 7 | Mazloom Hussaina | مظلوم حسینا حسینا حسینا | 2015 | Imam Hussain (ع) | KASHMIRI NOWHA 2014-2020 | 20–21 |
 | 8 | Allahu Akbar, Hussain Mola | اللہ اکبر اللہ اکبر حسینؑ مولا | 2015 | Imam Hussain (ع) | KASHMIRI NOWHA 2014-2020 | 22–23 |
 | 9 | Bibi Zainab Diwan Ais Nada | سہ بینہ بیب زینبؑ دوان ایس نادا | 2015 | Hazrat Abbas (ع) | KASHMIRI NOWHA 2014-2020 | 24–25 |
-| 10 | Beeb Mehrban Karan Ais Lelo | نمے بیب مہربان کران ایس لیلو | 2015 | Hazrat Ali Akbar (ع) | KASHMIRI NOWHA 2014-2020 | 26–27 |
+| 10 | Beeb Mehrban Karan Ais Lelo | نمے بیب مہربان کران ایس لیلو | 2015 | Hazrat Qasim (ع) | KASHMIRI NOWHA 2014-2020 | 26–27 |
 | 11 | Abbas Bayo, Abbas Bayo | وود جناب زینبن عباسؑ بایو | 2015 | Hazrat Abbas (ع) | KASHMIRI NOWHA 2014-2020 | 28–29 |
 | 12 | Sada-e-Hazrat Sakina | دوان ودنک صدا حضرت سکینہؑ | 2015 | Bibi Sakina (ع) | KASHMIRI NOWHA 2014-2020 | 30–31 |
 | 13 | Shab-e-Ashura | محبو شب عاشورا محبو | 2016 | Karbala & Azadari | KASHMIRI NOWHA 2014-2020 | 32–33 |
@@ -296,7 +305,7 @@ Some poems share a title (for example two "Ya Imam-e-Raza" and two "Ya Fatima Za
 | 64 | Ya Hussain Ya Hussain | یا حسینؑ یا حسینؑ یا حسینؑ | 2019 | Imam Hussain (ع) | KASHMIRI NOWHA 2014-2020 | 126–127 |
 | 65 | Wadi Fatima Zahra Manz Sehra | ودہ فاطمہ زہراؑ یلہ ویژ منز صحرا | 2019 | Bibi Fatima (ع) | KASHMIRI NOWHA 2014-2020 | 128 |
 | 66 | Shama Phirith Aayi Zainab | شامہ فیرتھ آیی بیکس زینبؑ ہیتھ بیمار حسینؑ | 2019 | Bibi Zainab (ع) | KASHMIRI NOWHA 2014-2020 | 130–131 |
-| 67 | Innad-Deena Indallahil Islam | ان الدین عند اللہ الاسلام | 2019 | Karbala & Azadari | KASHMIRI NOWHA 2014-2020 | 132–133 |
+| 67 | Innad-Deena Indallahil Islam | ان الدین عند اللہ الاسلام | 2019 | Imam Hussain (ع) | KASHMIRI NOWHA 2014-2020 | 132–133 |
 | 68 | Zainab Aseer Wapas | یتھ شام پیٹھ واپس زینبؑ اسیر بیکس | 2019 | Bibi Zainab (ع) | KASHMIRI NOWHA 2014-2020 | 134–135 |
 | 69 | Mola Mola Hussain Mola | مولا مولا مولا حسینؑ مولا | 2019 | Imam Hussain (ع) | KASHMIRI NOWHA 2014-2020 | 136–137 |
 | 70 | Mola Son Ameer-ul-Momineen | مولا سون امیر المومنینؑ | 2020 | Imam Ali (ع) | KASHMIRI NOWHA 2014-2020 | 138–139 |
@@ -318,7 +327,7 @@ Some poems share a title (for example two "Ya Imam-e-Raza" and two "Ya Fatima Za
 | 86 | Karbala Hai Karbala | محبو فرو کربلا کرو ماتم برپا | 2021 | Karbala & Azadari | KASHMIRI NOWHA MIRGULSHAN 2021 | 13–14 |
 | 87 | Bimar-e-Karbala Kufas ti Shamas | بیمار کربلا کوفس تہ شامس | 2021 | Imam Zain-ul-Abideen (ع) | KASHMIRI NOWHA MIRGULSHAN 2021 | 15–16 |
 | 88 | Hai Ali Akbar | ہے علی اکبرؑ علی اکبرؑ | 2021 | Hazrat Ali Akbar (ع) | KASHMIRI NOWHA MIRGULSHAN 2021 | 17–18 |
-| 89 | Myani Maharazo, Moj Lajyo | بیب مہربان ودان بیکس میانہ مہرازو موج لجیو | 2021 | Hazrat Ali Akbar (ع) | KASHMIRI NOWHA MIRGULSHAN 2021 | 19–20 |
+| 89 | Myani Maharazo, Moj Lajyo | بیب مہربان ودان بیکس میانہ مہرازو موج لجیو | 2021 | Hazrat Qasim (ع) | KASHMIRI NOWHA MIRGULSHAN 2021 | 19–20 |
 | 90 | Bekas Sakina, Masoom Sakina | بیکس سکینہؑ معصوم سکینہؑ | 2021 | Bibi Sakina (ع) | KASHMIRI NOWHA MIRGULSHAN 2021 | 21–22 |
 | 91 | Asghar Potro | اصغر پوترو دگ ژے ژجیو | 2021 | Hazrat Ali Asghar (ع) | KASHMIRI NOWHA MIRGULSHAN 2021 | 23–24 |
 | 92 | Wadan Umm-e-Kulsum | ودان ہے ام کلثومؑ منز کربلا | 2021 | Hazrat Abbas (ع) | KASHMIRI NOWHA MIRGULSHAN 2021 | 25–26 |
@@ -357,3 +366,4 @@ Some poems share a title (for example two "Ya Imam-e-Raza" and two "Ya Fatima Za
 | 125 | Ya Hasan Mola, Waweela | یا رسول اللہؐ یا حسن مولاؑ واویلا | 2025 | Imam Hasan (ع) | Kashmiri nowha 2023 to 2025 | 44–45 |
 | 126 | Ya Zahra, Ya Zahra | یا زہراؑ یا زہراؑ یا زہراؑ | 2025 | Bibi Fatima (ع) | Kashmiri nowha 2023 to 2025 | 46–47 |
 | 127 | Asghar Ibn-e-Hussain | اصغر ابن حسینؑ | 2026 | Hazrat Ali Asghar (ع) | Kashmiri nowha 2023 to 2025 | 48–49 |
+| 128 | Zainab Chhi Wadan, Ba Bekas | زینبؑ چھہ ودان بائے مالنیو | 2018 | Bibi Zainab (ع) | NOWHA_BY_MIR_GULSHAN | 51–52 |

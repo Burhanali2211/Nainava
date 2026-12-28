@@ -14,6 +14,8 @@ export interface Recitation {
   id: string;
   type: RecitationType;
   person: string;
+  /** Other personalities the same recitation is also for. */
+  also: string[];
   language: string;
   year: string;
   /** Name from the poet's book index, in Urdu script and Roman letters. */
@@ -75,10 +77,16 @@ export const RECITATION_TYPES: Record<
 
 export const POET = "Mir Gulshan";
 
+/** Recitations listed under a second personality too. The page itself stays under the first. */
+const ALSO_UNDER: Record<string, string[]> = {
+  "n4-044": ["pr"], // Ya Hasan Mola, Waweela: for the Prophet
+};
+
 export const RECITATIONS: Recitation[] = RECITATION_ROWS.map(
   ([id, person, language, year, pageCount, urdu, name]) => ({
     id,
     person,
+    also: ALSO_UNDER[id] ?? [],
     language,
     year,
     urdu,
@@ -96,5 +104,8 @@ export const isRecitationType = (t: string): t is RecitationType =>
 
 export const getPersonality = (slug: string) => PERSONALITIES.find((p) => p.slug === slug);
 
+/** True when the recitation is listed under this personality code. */
+export const isUnder = (r: Recitation, code: string) => r.person === code || r.also.includes(code);
+
 export const getRecitations = (type: RecitationType, code?: string) =>
-  RECITATIONS.filter((r) => r.type === type && (!code || r.person === code));
+  RECITATIONS.filter((r) => r.type === type && (!code || isUnder(r, code)));

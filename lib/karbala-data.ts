@@ -279,7 +279,7 @@ export const ARCHIVE_FIGURES: ArchiveFigure[] = [
     year: "4 AH – 61 AH",
     role: "Leader of the Caravan",
     summary:
-      "Grandson of the Prophet Muhammad (PBUH). By refusing to accept injustice on the plains of Nainava, he set a lasting example of honor and courage for all humanity.",
+      "Grandson of the Prophet Muhammad (ص). By refusing to accept injustice on the plains of Nainava, he set a lasting example of honor and courage for all humanity.",
     quote: "Death with dignity is better than a life of humiliation.",
     sermonExcerpt:
       "Indeed, I have not risen out of arrogance, nor out of insolence, nor to spread corruption or oppression. Rather, I have risen to seek reform in the community of my grandfather.",

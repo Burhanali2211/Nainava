@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import CinemaNav from "@/components/karbala/CinemaNav";
+import CinemaFooter from "@/components/karbala/CinemaFooter";
+import RecitationHero from "@/components/karbala/RecitationHero";
+import RecitationSearch from "@/components/karbala/RecitationSearch";
+import { POET, RECITATION_TYPES, RecitationType, getRecitations } from "@/lib/recitations-data";
+
+export const metadata: Metadata = {
+  title: "Recitations — Kashmiri Manqabat & Noha",
+  description: "Kashmiri and Urdu Manqabat and Noha of the Ahlul Bayt (AS), arranged by personality.",
+  alternates: { canonical: "/recitation" },
+};
+
+export default function RecitationPage() {
+  return (
+    <main className="min-h-screen bg-[var(--canvas)] text-[var(--ink)] transition-colors duration-300">
+      <CinemaNav />
+      <RecitationHero
+        image="/images/karbala/hero-nainava.jpg"
+        urdu="کلام"
+        title="Recitations"
+        description={`Kashmiri and Urdu kalam by ${POET}. Choose Manqabat or Noha, then the personality.`}
+      />
+
+      <RecitationSearch>
+        <section className="max-w-[1440px] mx-auto px-5 sm:px-10 py-10 sm:py-16 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">
+          {(Object.keys(RECITATION_TYPES) as RecitationType[]).map((type) => {
+            const t = RECITATION_TYPES[type];
+            return (
+              <Link key={type} href={`/recitation/${type}`} className="group relative block aspect-[4/5] sm:aspect-[4/3] md:aspect-[4/5] lg:aspect-[5/4] overflow-hidden bg-[var(--surface)]">
+                <img src={t.image} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />
+                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10 text-[#F5EFE6]">
+                  <p className="font-urdu text-3xl sm:text-4xl text-[#D1A954] leading-[2] mb-3">{t.urdu}</p>
+                  <h2 className="font-display text-4xl sm:text-5xl font-semibold uppercase tracking-[0.06em]">{t.label}</h2>
+                  <p className="mt-3 text-sm text-[#F5EFE6]/80 max-w-md leading-relaxed">{t.blurb}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-[#D1A954]">
+                    {getRecitations(type).length} recitations
+                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
+        </section>
+      </RecitationSearch>
+
+      <CinemaFooter />
+    </main>
+  );
+}

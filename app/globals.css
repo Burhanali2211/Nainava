@@ -30,6 +30,30 @@ html.dark {
   --numeral-stroke: rgba(245, 239, 230, 0.32);
 }
 
+/* Closing desert banner: fade from the page into the photograph */
+.finale-fade {
+  height: 8rem;
+  background: linear-gradient(to bottom, var(--canvas) 0%, transparent 100%);
+}
+
+/* In dark mode the dawn sky is dimmed to night and the fade is longer and eased,
+   so no pale band appears against the near-black page */
+html.dark .finale-image {
+  filter: brightness(0.75) saturate(0.9);
+}
+
+html.dark .finale-fade {
+  height: 65%;
+  background: linear-gradient(
+    to bottom,
+    var(--canvas) 0%,
+    rgba(10, 8, 7, 0.88) 20%,
+    rgba(10, 8, 7, 0.55) 45%,
+    rgba(10, 8, 7, 0.2) 70%,
+    transparent 100%
+  );
+}
+
 body {
   background-color: var(--canvas);
   color: var(--ink);

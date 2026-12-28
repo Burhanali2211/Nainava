@@ -9,13 +9,10 @@ export default function CinemaFooter() {
         <img
           src="/images/karbala/desert-dawn.jpg"
           alt="Desert plains of Nainava at first light of dawn"
-          className="absolute inset-0 w-full h-full object-cover object-center select-none"
+          className="finale-image absolute inset-0 w-full h-full object-cover object-center select-none"
         />
         <div
-          className="absolute inset-x-0 top-0 h-32 pointer-events-none"
-          style={{
-            background: "linear-gradient(to bottom, var(--canvas) 0%, transparent 100%)",
-          }}
+          className="finale-fade absolute inset-x-0 top-0 pointer-events-none"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A0807]/90 via-[#0A0807]/35 to-transparent" />
 
@@ -73,11 +70,11 @@ export default function CinemaFooter() {
               <span className="uppercase tracking-[0.2em] text-[var(--ink)] font-semibold block">
                 Archive & Poetry
               </span>
-              <Link href="/noha" className="block hover:text-[var(--ink)] transition-colors">
-                Noha & Marsiya Lyrics
+              <Link href="/recitation/noha" className="block hover:text-[var(--ink)] transition-colors">
+                Noha
               </Link>
-              <Link href="/manqabat" className="block hover:text-[var(--ink)] transition-colors">
-                Manqabat (2022–2026)
+              <Link href="/recitation/manqabat" className="block hover:text-[var(--ink)] transition-colors">
+                Manqabat
               </Link>
               <Link href="/blog" className="block hover:text-[var(--ink)] transition-colors">
                 The Nainava Journal

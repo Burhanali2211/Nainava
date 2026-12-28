@@ -307,12 +307,12 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         id: "meaning-of-ahlulbayt",
         heading: "What Does Ahlulbayt Mean?",
-        body: "The Arabic phrase 'Ahlulbayt' literally means 'People of the House.' In Islam, it refers to the blessed family of Prophet Muhammad (PBUH). Muslims around the world send peace and blessings upon Prophet Muhammad and his family in every single daily prayer.",
+        body: "The Arabic phrase 'Ahlulbayt' literally means 'People of the House.' In Islam, it refers to the blessed family of Prophet Muhammad (ص). Muslims around the world send peace and blessings upon Prophet Muhammad and his family in every single daily prayer.",
       },
       {
         id: "panjatan-pak-and-kisa",
         heading: "The Five Under the Cloak (Hadith al-Kisa)",
-        body: "In a famous authentic narration found in both Sunni and Shia collections, Prophet Muhammad (PBUH) gathered four members of his family under a cloak: Imam Ali (AS), Lady Fatima Zahra (AS), Imam Hasan (AS), and Imam Hussain (AS). Together with the Prophet himself, these five are known as 'Ahl al-Kisa' (People of the Cloak) or 'Panjatan Pak'.",
+        body: "In a famous authentic narration found in both Sunni and Shia collections, Prophet Muhammad (ص) gathered four members of his family under a cloak: Imam Ali (AS), Lady Fatima Zahra (AS), Imam Hasan (AS), and Imam Hussain (AS). Together with the Prophet himself, these five are known as 'Ahl al-Kisa' (People of the Cloak) or 'Panjatan Pak'.",
       },
       {
         id: "verse-of-purification",
@@ -340,7 +340,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     faqs: [
       {
         question: "Who are the five members of Panjatan Pak?",
-        answer: "Prophet Muhammad (PBUH), Imam Ali (AS), Lady Fatima Zahra (AS), Imam Hasan (AS), and Imam Hussain (AS).",
+        answer: "Prophet Muhammad (ص), Imam Ali (AS), Lady Fatima Zahra (AS), Imam Hasan (AS), and Imam Hussain (AS).",
       },
       {
         question: "Which Quran verse mentions the purity of the Ahlulbayt?",
@@ -419,7 +419,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: "Nainava Research Desk",
     image: "/images/karbala/shrine-arches.jpg",
     excerpt:
-      "Discover the authentic life of Imam Ali (AS)—his birth inside the Kaaba on 13 Rajab, his brotherhood with Prophet Muhammad (PBUH), and his timeless advice on justice in Nahj al-Balagha.",
+      "Discover the authentic life of Imam Ali (AS)—his birth inside the Kaaba on 13 Rajab, his brotherhood with Prophet Muhammad (ص), and his timeless advice on justice in Nahj al-Balagha.",
     pullQuote:
       "People are of two kinds: either your brothers in faith, or your equals in humanity. — Nahj al-Balagha, Letter 53",
     keywords: ["Imam Ali life and justice", "13 Rajab birth in Kaaba", "Nahj al-Balagha", "Ahlulbayt"],
@@ -427,7 +427,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         id: "birth-in-kaaba",
         heading: "13 Rajab: Born Inside the Sacred Kaaba",
-        body: "Imam Ali ibn Abi Talib (AS) was born on 13 Rajab inside the Holy Kaaba in Mecca—a unique honor recorded by classic historians such as Al-Hakim al-Nishapuri. Raised from childhood directly inside the home of Prophet Muhammad (PBUH), he was the very first male to accept Islam.",
+        body: "Imam Ali ibn Abi Talib (AS) was born on 13 Rajab inside the Holy Kaaba in Mecca—a unique honor recorded by classic historians such as Al-Hakim al-Nishapuri. Raised from childhood directly inside the home of Prophet Muhammad (ص), he was the very first male to accept Islam.",
       },
       {
         id: "brotherhood-and-courage",
@@ -479,15 +479,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: "Nainava Research Desk",
     image: "/images/karbala/ashura-lanterns.jpg",
     excerpt:
-      "Learn about Lady Fatima Zahra (AS), the beloved daughter of Prophet Muhammad (PBUH), her deep compassion for the poor, and the daily prayer known as Tasbeeh-e-Fatima.",
+      "Learn about Lady Fatima Zahra (AS), the beloved daughter of Prophet Muhammad (ص), her deep compassion for the poor, and the daily prayer known as Tasbeeh-e-Fatima.",
     pullQuote:
-      "Fatima is a part of me; whoever makes her happy makes me happy. — Prophet Muhammad (PBUH)",
+      "Fatima is a part of me; whoever makes her happy makes me happy. — Prophet Muhammad (ص)",
     keywords: ["Bibi Fatima Zahra", "Tasbeeh e Fatima", "Ahlulbayt", "Panjatan Pak"],
     sections: [
       {
         id: "beloved-daughter",
         heading: "The Beloved Daughter of the Prophet",
-        body: "Lady Fatima al-Zahra (AS) was the daughter of Prophet Muhammad (PBUH) and Lady Khadijah (AS). Whenever she walked into a room, the Prophet would stand up out of respect, greet her warmly, and offer her his own seat. She is honored in authentic Hadith as 'Sayyidat Nisa al-Alamin'—the Leader of the Women of the Worlds.",
+        body: "Lady Fatima al-Zahra (AS) was the daughter of Prophet Muhammad (ص) and Lady Khadijah (AS). Whenever she walked into a room, the Prophet would stand up out of respect, greet her warmly, and offer her his own seat. She is honored in authentic Hadith as 'Sayyidat Nisa al-Alamin'—the Leader of the Women of the Worlds.",
       },
       {
         id: "generosity-surah-insan",
@@ -637,7 +637,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: "Nainava Research Desk",
     image: "/images/karbala/hero-nainava.jpg",
     excerpt:
-      "Read what happened on 18 Zilhajj at Ghadeer Khum during the Farewell Pilgrimage, and what Prophet Muhammad (PBUH) taught in Hadith al-Thaqalayn.",
+      "Read what happened on 18 Zilhajj at Ghadeer Khum during the Farewell Pilgrimage, and what Prophet Muhammad (ص) taught in Hadith al-Thaqalayn.",
     pullQuote:
       "I am leaving behind among you two weighty things: the Book of God and my family, the Ahlulbayt. — Sahih Muslim 2408",
     keywords: ["Event of Ghadeer Khum", "Hadith al-Thaqalayn", "Imam Ali life and justice", "Ahlulbayt"],
@@ -645,7 +645,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         id: "what-happened-at-ghadeer",
         heading: "18 Zilhajj: The Gathering at Ghadeer Khum",
-        body: "After completing his Farewell Pilgrimage (Hajjat al-Wada) in 10 AH, Prophet Muhammad (PBUH) stopped the returning pilgrims at a crossroads called Ghadeer Khum between Mecca and Medina. Thousands of Muslims gathered as a raised pulpit was built from camel saddles.",
+        body: "After completing his Farewell Pilgrimage (Hajjat al-Wada) in 10 AH, Prophet Muhammad (ص) stopped the returning pilgrims at a crossroads called Ghadeer Khum between Mecca and Medina. Thousands of Muslims gathered as a raised pulpit was built from camel saddles.",
       },
       {
         id: "man-kunto-maula",
@@ -678,7 +678,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     faqs: [
       {
         question: "What are the Two Weighty Things in Hadith al-Thaqalayn?",
-        answer: "The Holy Quran and the Ahlulbayt (the blessed family of Prophet Muhammad PBUH).",
+        answer: "The Holy Quran and the Ahlulbayt (the blessed family of Prophet Muhammad ص).",
       },
     ],
   },
@@ -693,7 +693,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: "Nainava Research Desk",
     image: "/images/karbala/shrine-arches.jpg",
     excerpt:
-      "A clear, easy-to-read guide to all Twelve Imams from the family of Prophet Muhammad (PBUH), from Imam Ali (AS) to Imam al-Mahdi (AJ).",
+      "A clear, easy-to-read guide to all Twelve Imams from the family of Prophet Muhammad (ص), from Imam Ali (AS) to Imam al-Mahdi (AJ).",
     pullQuote:
       "The religion will remain standing until the Hour comes, or until twelve successors have ruled over you. — Sahih Muslim 1821",
     keywords: ["12 Imams of Ahlulbayt", "Who are the Ahlulbayt", "Imam Hussain stand"],
@@ -757,7 +757,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         id: "first-pilgrim-jabir",
         heading: "The Very First Pilgrim: Jabir ibn Abdullah al-Ansari",
-        body: "Historical books record that on the first Arbaeen in 61 AH, an elderly companion of Prophet Muhammad (PBUH) named Jabir ibn Abdullah al-Ansari traveled all the way from Medina to Karbala to pay his respects at the grave of Imam Hussain (AS).",
+        body: "Historical books record that on the first Arbaeen in 61 AH, an elderly companion of Prophet Muhammad (ص) named Jabir ibn Abdullah al-Ansari traveled all the way from Medina to Karbala to pay his respects at the grave of Imam Hussain (AS).",
       },
       {
         id: "hospitality-on-the-road",

@@ -127,7 +127,7 @@ export default function AboutPage() {
 
         <div className="mt-16 flex flex-wrap items-center gap-8">
           <Link
-            href="/noha"
+            href="/recitation/noha"
             className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] font-semibold text-[var(--crimson)] hover:underline"
           >
             <span>Explore Noha & Lyrics</span>

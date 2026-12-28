@@ -69,18 +69,20 @@ Some poems share a title (for example two "Ya Imam-e-Raza" and two "Ya Fatima Za
 
 "Myani Maharazo, Moj Lajyo" (Noha 2021) moved from Hazrat Ali Akbar to Hazrat Qasim, as confirmed by the owner. "Ya Hasan Mola, Waweela" is listed under both Imam Hasan and the Prophet, and "Yateem Gaye Janab-e-Zahra" under both Bibi Fatima and the Prophet. Each is counted once in the totals.
 
+Also listed under a second name after reading both pages: "Khoon-e-Ali, Khoon-e-Hasan, Khoon-e-Hussain" (n1-100) under Imam Ali and Imam Hasan; n1-142 and n1-158 under Imam Hussain; n2-013 and n4-030 under Bibi Zainab; n2-043 under the Prophet. None was removed from its first heading.
+
 ## By personality
 
 | Personality | Manqabat | Noha |
 |---|---|---|
 | Hamd & Dua | 6 | 0 |
-| Prophet Muhammad (ص) | 17 | 2 |
+| Prophet Muhammad (ص) | 17 | 3 |
 | Hazrat Abu Talib (ع) | 5 | 0 |
-| Imam Ali (ع) | 43 | 9 |
+| Imam Ali (ع) | 43 | 10 |
 | Bibi Fatima (ع) | 5 | 12 |
-| Imam Hasan (ع) | 6 | 1 |
-| Imam Hussain (ع) | 8 | 32 |
-| Bibi Zainab (ع) | 3 | 19 |
+| Imam Hasan (ع) | 6 | 2 |
+| Imam Hussain (ع) | 8 | 34 |
+| Bibi Zainab (ع) | 3 | 21 |
 | Hazrat Abbas (ع) | 4 | 14 |
 | Hazrat Ali Akbar (ع) | 0 | 3 |
 | Hazrat Qasim (ع) | 0 | 4 |

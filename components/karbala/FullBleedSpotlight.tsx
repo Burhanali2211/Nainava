@@ -12,25 +12,25 @@ export default function FullBleedSpotlight() {
   return (
     <section
       id="euphrates"
-      className="relative w-full min-h-[88svh] sm:min-h-[86vh] flex items-end sm:items-center overflow-hidden my-8"
+      className="cine-frame relative w-full min-h-[88svh] sm:min-h-[86vh] flex items-end sm:items-center overflow-hidden my-8"
     >
       {/* Edge-to-edge Euphrates Dusk Artwork */}
       <div className="absolute inset-0 z-0">
         <img
           {...photo(euphratesFeature.image)}
           alt="The Euphrates River at twilight near Nainava"
-          className="w-full h-full object-cover object-center select-none"
+          className="cine-art w-full h-full object-cover object-center select-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0807] via-[#0A0807]/65 to-transparent sm:hidden" />
-        <div className="absolute inset-0 max-sm:hidden bg-gradient-to-r from-[#0A0807]/90 via-[#0A0807]/55 to-[#0A0807]/20" />
+        <div className="cine-scrim absolute inset-0 bg-gradient-to-t from-[#0A0807] via-[#0A0807]/65 to-transparent sm:hidden" />
+        <div className="cine-scrim absolute inset-0 max-sm:hidden bg-gradient-to-r from-[#0A0807]/90 via-[#0A0807]/55 to-[#0A0807]/20" />
         <div
-          className="absolute inset-x-0 top-0 h-28 pointer-events-none"
+          className="cine-fade absolute inset-x-0 top-0 h-28 pointer-events-none"
           style={{
             background: "linear-gradient(to bottom, var(--canvas) 0%, transparent 100%)",
           }}
         />
         <div
-          className="absolute inset-x-0 bottom-0 h-28 pointer-events-none"
+          className="cine-fade absolute inset-x-0 bottom-0 h-28 pointer-events-none"
           style={{
             background: "linear-gradient(to top, var(--canvas) 0%, transparent 100%)",
           }}

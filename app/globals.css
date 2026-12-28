@@ -85,14 +85,14 @@ html.dark {
   }
 }
 
-/* Fade at the foot of a hero photograph. Kept very short in light mode,
-   where a tall cream wash would cover the white text. */
+/* Fade at the foot of a hero photograph: dark mode only. A cream wash over a
+   dark photograph looks like grey fog, so light mode ends it with a clean edge. */
 .hero-fade {
-  height: 1.5rem;
-  background: linear-gradient(to top, var(--canvas) 0%, transparent 100%);
+  display: none;
 }
 
 html.dark .hero-fade {
+  display: block;
   height: 12rem;
   background: linear-gradient(to top, var(--canvas) 0%, var(--scrim-mid) 50%, transparent 100%);
 }
@@ -103,10 +103,35 @@ html.dark .hero-fade {
   }
 }
 
-/* Closing desert banner: fade from the page into the photograph */
-.finale-fade {
-  height: 8rem;
-  background: linear-gradient(to bottom, var(--canvas) 0%, transparent 100%);
+/* Light mode: photographs sit on the cream page like framed paintings */
+html:not(.dark) section:has(> div > .hero-fade) {
+  border-radius: 0 0 2rem 2rem;
+  box-shadow: 0 24px 48px -28px rgba(74, 50, 20, 0.55);
+  isolation: isolate;
+}
+
+html:not(.dark) .cine-frame {
+  width: auto;
+  margin-inline: clamp(0.75rem, 2.5vw, 2rem);
+  border-radius: 1.5rem;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow-hover);
+  isolation: isolate;
+}
+
+html:not(.dark) .cine-fade {
+  display: none;
+}
+
+/* The same photographs, a little brighter for daytime */
+html:not(.dark) section:has(> div > .hero-fade) > div > img,
+html:not(.dark) .cine-art {
+  filter: brightness(1.45) saturate(1.12);
+}
+
+html:not(.dark) section:has(> div > .hero-fade) > div > img ~ div,
+html:not(.dark) .cine-scrim {
+  opacity: 0.8;
 }
 
 /* In dark mode the dawn sky is dimmed to night and the fade is longer and eased,

@@ -6,14 +6,14 @@ export default function CinemaFooter() {
   return (
     <footer className="w-full">
       {/* Full-Bleed Desert Dawn Finale */}
-      <div className="relative w-full min-h-[60svh] sm:min-h-[60vh] flex items-end overflow-hidden">
+      <div className="cine-frame relative w-full mb-0 [html:not(.dark)_&]:mb-8 min-h-[60svh] sm:min-h-[60vh] flex items-end overflow-hidden">
         <img
           {...photo("/images/karbala/desert-dawn.jpg")}
           alt="Desert plains of Nainava at first light of dawn"
           className="finale-image absolute inset-0 w-full h-full object-cover object-center select-none"
         />
         <div
-          className="finale-fade absolute inset-x-0 top-0 pointer-events-none"
+          className="cine-fade finale-fade absolute inset-x-0 top-0 pointer-events-none"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A0807]/90 via-[#0A0807]/35 to-transparent" />
 

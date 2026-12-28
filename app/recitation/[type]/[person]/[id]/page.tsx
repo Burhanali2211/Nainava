@@ -1,5 +1,6 @@
 import AudioPlayer from "@/components/karbala/AudioPlayer";
 import DownloadPages from "@/components/karbala/DownloadPages";
+import ShareButton from "@/components/karbala/ShareButton";
 import { RECITATION_AUDIO } from "@/lib/recitations-audio";
 import { photo } from "@/lib/photo";
 import type { Metadata } from "next";
@@ -45,9 +46,16 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   if (!found) return {};
   const { label } = RECITATION_TYPES[found.type];
   const item = found.items[found.index];
+  const title = `${item.name} — ${label}, ${found.person.name}`;
+  const description = `${item.urdu} — ${item.language} ${label} for ${found.person.name} by ${POET}.`;
+  const url = `/recitation/${found.type}/${found.person.slug}/${item.id}`;
+  // The top of the first page, cut to the shape that chat apps show (see public/images/share)
+  const image = { url: `/images/share/${item.id}.jpg`, width: 1200, height: 630, alt: item.name };
   return {
-    title: `${item.name} — ${label}, ${found.person.name}`,
-    description: `${item.urdu} — ${item.language} ${label} for ${found.person.name} by ${POET}.`,
+    title,
+    description,
+    openGraph: { type: "article", siteName: "NAINAVA", title, description, url, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };
 }
 
@@ -72,13 +80,16 @@ export default async function RecitationReaderPage(props: Props) {
       <div className="h-24 bg-[#0A0807]" />
 
       <article className="max-w-3xl mx-auto px-5 sm:px-10 py-10">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 mb-5 text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
-          <Link href="/recitation" className="hover:text-[var(--crimson)]">Recitations</Link>
-          <span aria-hidden>/</span>
-          <Link href={`/recitation/${type}`} className="hover:text-[var(--crimson)]">{t.label}</Link>
-          <span aria-hidden>/</span>
-          <Link href={base} className="hover:text-[var(--crimson)]">{person.name}</Link>
-        </nav>
+        <div className="flex items-center justify-between gap-4 mb-5">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
+            <Link href="/recitation" className="hover:text-[var(--crimson)]">Recitations</Link>
+            <span aria-hidden>/</span>
+            <Link href={`/recitation/${type}`} className="hover:text-[var(--crimson)]">{t.label}</Link>
+            <span aria-hidden>/</span>
+            <Link href={base} className="hover:text-[var(--crimson)]">{person.name}</Link>
+          </nav>
+          <ShareButton path={`${base}/${item.id}`} name={item.name} urdu={item.urdu} image={`/images/share/${item.id}.jpg`} />
+        </div>
 
         <p dir="rtl" className="font-urdu text-3xl sm:text-4xl text-[var(--gold)] leading-[2.2] text-left mb-3">
           <bdi>{item.urdu}</bdi>

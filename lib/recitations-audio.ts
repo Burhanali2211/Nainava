@@ -28,6 +28,7 @@ export const RECITATION_AUDIO: Record<string, string> = {
   "m0-075": "GDzHoQtljLU", // Az Aay Manz Jahanas Rehmat-e-Noor-e-Sarwar | Kashmiri Naat az aay manz Jahanas Rehmate Noori Sarwar saww by Mirgulshan Khanda Budgam 13/10/2022
   "m0-079": "vAFozdMQR7E", // Az Wiladat-e-Janab-e-Zainab | Kashmiri Manqabat Az Wiladate Jinabe Zynab chunaa by Mirgulshan Khanda Budgam 07/04/2019
   "m0-081": "KcZz7PgrwXo", // Mola Ali Mushkil Kusha | Kashmiri Manqabat Moula Ali Mushkil Kusha as by Mirgulshan Khanda Budgam 11/04/2019
+  "m0-087": "qIKhtbGmsJ4", // Jang-e-Khaibar | Kashmiri Manqabat Moula Moula Ali Moula as Soan Moula Ali as by Mirgulshan Khanda 24 Rajab 2021
   "m0-089": "0kizmT0TXuc", // Eid-e-Mubahila | Urdu manqabat suno suno suno Mubahila suno by Mirgulshan Khanda Budgam 23/07/2022
   "m0-095": "SUvhso8cLX4", // Yeli Karhi Zuhoor Mola | Kashmiri Manqabat yelih karih zahoor Moula as by Mirgulshan Khanda Budgam 20/04/2019
   "m0-097": "dazNLMPJxCA", // Meri Jaan Rasool Allah | Mirgulshan Urdu Manqabat Mera Aaqa mera Moula hay Mery Jaan Rasoolallah saww Khanda Budgam 2021
@@ -52,6 +53,7 @@ export const RECITATION_AUDIO: Record<string, string> = {
   "m5-006": "GLLeFYZJACY", // Karav Zikr-e-Abu Talib | Kashmiri Manqabat Karow Zikre Abu Talib as by Mirgulshan Khanda Budgam 29 Shawaal 2021
   "m5-010": "WF8heU0ZzBk", // Bas Aaw Kaabas Manz Son Mola | Kashmiri Manqabat Bas Aav Kabas Manz Soan Moula as by Mirgulshan Khanda Budgam 13 Rajab 2021
   "m5-012": "X99Ga5GDfro", // Tatheer-e-Janab-e-Zahra | Kashmiri Manqabat Quraan Soory Kowsar Tatheer Jinabe Zehra as by Mirgulshan Khanda Budgam 2021
+  "m5-014": "kv83HgaB0ck", // Mola Son Imam-e-Mujtaba | Kashmiri Manqabat Chuh Moula soan Rehbar soan Imame Mujtaba Moula as by Mirgulshan Khanda 06/04/2023
   "m5-016": "s5FQehBlj0U", // Wiladat Az Chhi Shah-e-Hussainas | Kashmiri Manqabat wiladate az chih seanis paak Moula Shah Hussainas as by Mirgulshan 03 Shabaan 2021
   "m5-018": "f6wTcTXxBDo", // Boozto Momino Paigham-e-Haq | Kashmiri Manqabat Boozitav momino pygaame haq Gadeere khum by Mirgulshan Khanda Budgam 08/07/2023
   "m5-020": "O74aE6t8qM0", // Mah-e-Ramzan Aaw | Kashmiri Manqabat Azmato Rehmat Nemaat ber ber by Mirgulshan Khanda Budgam 27/03/2022
@@ -61,6 +63,8 @@ export const RECITATION_AUDIO: Record<string, string> = {
   "m5-030": "yIhfoFNCD2c", // Eid-e-Ghadeer Hai | Mirgulshan Urdu Manqabat Eid e Gadeer hai Sab Ko Batana Wajib hai Khanda Budgam 2021
   "m5-032": "gnut5IVW4h0", // Imam Ali Naqi | Kashmiri Manqabat Imam Ali Naqi as Soan Imam Ali Naqi as by Mirgulshan Khanda Budgam 15 Zilhaj 2021
   "m5-036": "9ryVgIblMQw", // Miyani Mola Zuv Che Fida | Kashmiri manqabat Miyaanih Moula as zoov chay fida pannay wilaa kartam by Mirgulshan 10/11/2023
+  "m5-040": "mSBq44tUGyU", // Panjtan-e-Paak | Kashmiri Manqabat Insaan Jahaanas chih kiyazih aakh by Mirgulshan Khanda Budgam 20/10/ 2021
+  "m5-042": "SfzsVqoY39c", // Barhaq Wallah Nabi Tajdar | Kashmiri Manqabat Moula Aaqa saww Maalik chuh Sonui by Mirgulshan Khanda Budgam 22/10/2021
   "m3-004": "rkQv8KM2Qw0", // Iltimas-e-Dua Bargah-e-Ilahi | Kashmiri Manqabat ya Khuda kar ata noore Imaan sada by Mirgulshan Khanda Budgam 28/04/2023
   "m3-006": "XZISNP7wFFI", // Sher-e-Yazdan Shah-e-Mardan | Kashmiri Manqabat Shar e Yazdaan Shah e Mardaan as by Mirgulshan Khanda Budgam 25/06 /2023
   "m3-008": "skcFzr-681U", // Ya Rasool Allah, Ya Habib Allah | Kashmiri Naat Ya Rasoolallah saww Ya Habeeballah saww by Mirgulshan Khanda Budgam 10/10/2023
@@ -68,7 +72,12 @@ export const RECITATION_AUDIO: Record<string, string> = {
   "m3-012": "VTPvxU4aAiY", // Eid-e-Mubahila | Kashmiri Manqabat Eid e mubahala Eid e mubahala bas dosdaaran by Mirgulshan Khanda 12/07/2023
   "m3-014": "KyQ8XG-EE9I", // Bas Chhu Peer Mola Son | Kashmiri Manqabat bas chuh peer Moula as soan by Mirgulshan Khanda Budgam 25/01/2024
   "m3-024": "K6Ve9VZMkRw", // Ya Ali Ya Ali Son Mola Ali | Kashmiri manqabat ya Ali ya Ali soan Moula Ali as by Mirgulshan Khanda Budgam 29/06/2024
+  "m3-026": "OQTvidM_7aI", // Man Kunto Mola, Mola Ali | Kashmiri manqabat Mouloode kaba moula Ali as by Mirgulshan Khanda Budgam 10/01/2025
+  "m3-030": "EV0U71mB4_E", // Bas Aaw Ali Mola | Kashmiri Manqabat Bas Aav Qabas manz soan Moula as by Mirgulshan Khanda Budgam 14/02/2022
   "m3-034": "mbWd8PexHaw", // Paro Madh-e-Zainab | Kashmiri manqabat Samith dostdaaro parow madhe Zynab as by Mirgulshan Khanda 20/01/2026
+  "m3-042": "P0eYouYcuUY", // Aaw Duniyahas Imam Hussain | Kashmiri manqabat karvoo mohibo chopear zebo zean by Mirgulshan Khanda 22/01/2026
+  "m3-050": "J02ixPLkIA8", // Zuhoor Gaw Imam Son | Kashmiri manqabat mohibo pandah maah e Ramzaan by Mirgulshan Khanda Budgam 15/03/2025
+  "m3-052": "m0r3nDp8yag", // Mola Chhu Ali Mola | Kashmiri manqabat Moula chuh Ali Moula Ali aagih Ali as soan by Mirgulshan Khanda Budgam 25/05/2025
   "m3-054": "0oTL2ksJ3sU", // Ain-ullah Wajh-ullah Haider | Kashmiri manqabat Hydar Hydar Hydar ya Hydar as by Mirgulshan Khanda Budgam 21/06/2025
   "m3-056": "Tpv1hH99cmo", // Mola Ya Mola Haider | Kashmiri manqabat Moula Ya Moula Hydar as by Mirgulshan Khanda Budgam 31/05/2025
   "m3-058": "EeUXnJRVrEs", // Aaw Eid-e-Ghadeer | Kashmiri manqabat Aav Eid e Gadeer Aav Eid e Gadeer by Mirgulshan Khanda Budgam 11/06/2025
@@ -84,6 +93,7 @@ export const RECITATION_AUDIO: Record<string, string> = {
   "n1-036": "ORRW7K1ENtE", // Hussain Ya Hussain | Kashmiri Nowha Hussain yaa Hussain as Hussain yaa Hussain as by Mirgulshan Khanda Budgam 2016
   "n1-038": "s8kkTpDp_NM", // Walo Abbas Alamdaro | Kashmiri Nowha Ho Walo Abbas Alamdaro as Walo Walo by Mirgulshan Khanda Budgam 2016
   "n1-040": "V6olTPw3HLg", // Che Yikhna Meh Bayo | Kashmiri Nowha chih Yikhna meh Baayo bah Khonih Lalnawath by Mirgulshan Khanda Budgam 2016
+  "n1-042": "ziqJFAXBngA", // Bimar-e-Karbala, Waweela | Kashmiri Nowha Wavela sad wavela Wawela sad Wawela by Mirgulshan Khanda Budgam Chelum 2018
   "n1-044": "eBZgSYVTqJI", // Alwida Ya Hussain Alwida | Kashmiri Nowha Alwida Alwida Alwida Alwida yaa Hussain as Alwida by Mirgulshan Khanda Budgam 2016
   "n1-045": "XuhFvX7XUZg", // Ya Hussain Ya Abbas | Kashmiri Nowha yaa Hussain as yaa Hussain as yaa Abbas as by Mirgulshan khanda Budgam 2017
   "n1-046": "l_dbIkS2Hvk", // Marhaba Mola Hussain | Kashmiri Nowha Marhaba Moula Hussain as Marhaba Moula Hussain as by Mirgulshan Khanda Budgam 2017
@@ -91,6 +101,7 @@ export const RECITATION_AUDIO: Record<string, string> = {
   "n1-050": "oxs85vLwJKo", // Mola Abbas Abbas | Kashmiri Nowha Mohibo Dimo Sadaa Moula Abbas Abbas as by Mirgulshan Khanda Budgam 2018
   "n1-052": "Wb85o4_3qOY", // Janab-e-Zainab Margas | Kashmiri Nowha Jinabe Zynab as Margas hy hy Rasih Rasih Wadaan by Mirgulshan Khanda Budgam 2018
   "n1-054": "nELdSUldN20", // Walo Akbar Jawano | Kashmiri Nowha Ho Walo Akber Jawano as Moj Lagi Fida by Mirgulshan Khanda Budgam 2018
+  "n1-056": "P_-T5eoiapQ", // Walo Ha Babiyo | Kashmiri Nowha Hazrate Zynab as Nada Laayih Walo haa Baayih Benih Lajyo by Mirgulshan Khanda 2020
   "n1-058": "Slg6rH33LuY", // Waweela Az Gaw Mara Hussain | Kashmiri Nowha Wavela Az Gow Maarih Hussain as by Mirgulshan Khanda Budgam 2018
   "n1-060": "cBFhky_MgR4", // Firaan Os Bimar-e-Karbala | Kashmiri Nowha Gou Manz Jahaan Firaan Aos Bemare karbala(as) by Mirgulshan Khanda 24 Muharram 2018
   "n1-064": "2f19Wp1RSAE", // Waweela Sad Waweela | Kashmiri Nowha Wawela sad Wawela hy hy Zulmi Karbala by Mirgulshan Khanda Budgam 2018
@@ -98,6 +109,7 @@ export const RECITATION_AUDIO: Record<string, string> = {
   "n1-082": "NVwHEAgy45c", // Jigar Chotnam, Abbas Bayo | Kashmiri Nowha Margih Waawan Jigar chotnam bah ches Naa Wadaan by Mirgulshan Khanda Budgam 2018
   "n1-086": "U5tFnuT-0WU", // Marg Waw Paawan | Kashmiri Nowha Marigh Waw Paawaan Himaayat Raawaan by Mirgulshan Khanda Budgam 2018
   "n1-088": "YRn-4FU4XG0", // Sakina Babas Wanan Zaar | Kashmiri Nowha Zindaan Manz Sakeena as Baabas Wanaan Zaar by Mirgulshan Khanda Budgam 2018
+  "n1-090": "IBZnOfirqjk", // Ho Myani Baya, Chotham Jigro | Kashmiri Nowha Wadih Zynab as Beayis Naizih Girayih Ho Miyanih Baayih by Mirgulshan Khanda 2018
   "n1-092": "DxTGrzWtXNY", // Hussain Ibn-e-Haider Deenuk Panah | Kashmiri Nowha Hussain Ibn Hyder as Chuh Deenuk Panaah by Mirgulshan Khanda Budgam 2018
   "n1-096": "lN-nXCe7slM", // Ya Hussain, Tresha Hot | Kashmiri Nowha Tireshih Hoat Morukh Manz Karbala Mazloom Hussain as by Mirgulshan Khanda Budgam 2018
   "n1-098": "E10pZ9NDjq0", // Son Mola Imam-e-Zaman | Kashmiri Nowha Kartan Zahoore Jahaan Soan Moula Imame Zaman as by Mirgulshan Khanda Budgam 2018
@@ -122,6 +134,8 @@ export const RECITATION_AUDIO: Record<string, string> = {
   "n2-005": "HWyE1FKViZM", // Momino Hai Waweela | Kashmiri Nowha Momino hy Wawela Morukh az Soan Moula by Mirgulshan Khanda Budgam 2021
   "n2-007": "2WkjRlYcguE", // Mola Ali Sher-e-Khuda | Kashmiri Nowha Ranjnowukh beayih Wadnowukh na Moula Ali Mushkil Kusha as by Mirgulshan Khanda 2021
   "n2-025": "YqfXrn5bzAU", // Wadan Umm-e-Kulsum | Kashmiri Nowha wadaan hy Ume Kulsoom as by Mirgulshan Khanda Budgam 7 Muharram Aag par Maatam 2021
+  "n2-027": "ez9WkS-I-uo", // Sakina Manz Zindanas | Kashmiri Nowha zindaan Manz Sakeena as Baba's as wanaan zaar by Mirgulshan Khanda 08/01/2022
+  "n2-037": "7IkIP1UFZv4", // Gaw Sham Meh Bayo | Kashmiri Nowha Kas wanih hy hy mandinan go Shaam miyeh Bayo by Mirgulshan Khanda Budgam 24/12/2021
   "n2-045": "xMN3bjIzF1c", // Mara Gaye Mazloom Zahra | Kashmiri Nowha wawela wawela wawela marih gay mazloom Zehra as by Mirgulshan Khanda 03/01/2022
   "n2-047": "1zOro8yq_e4", // Mazloom Ya Zahra | Kashmiri Nowha mazloom hy mazloom hy mazloom Yaa Zehra as by Mirgulshan Khanda Budgam 19/12/2021
   "n2-049": "dN4Lrr1jbKw", // Bazaran Manz Qaidi Zainab | Kashmiri nowha hy baazran manz qeadi kamih halih pakaan aes Zynab as by Mirgulshan Khanda 09/07/2022

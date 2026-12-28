@@ -418,3 +418,18 @@ img[src*="karbala-dome"] {
 section:has(> div > .hero-fade) > div :is(h1, p, nav, blockquote) {
   text-shadow: 0 1px 3px rgba(10, 8, 7, 0.7), 0 0 18px rgba(10, 8, 7, 0.55);
 }
+
+/* Tall paintings in wide frames: keep the figure in view */
+img[src*="shrines/imam-raza"],
+img[src*="shrines/imam-naqi"] {
+  object-position: center 20%;
+}
+img[src*="shrines/imam-mahdi"] {
+  object-position: center 25%;
+}
+img[src*="shrines/imam-kazim"] {
+  object-position: center 38%;
+}
+img[src*="shrines/imam-askari"] {
+  object-position: center 65%;
+}

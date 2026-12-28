@@ -20,7 +20,7 @@ export default function PrayerList({ kind }: { kind: PrayerKind }) {
       />
       <section className="max-w-[1440px] mx-auto px-5 sm:px-10 py-10 sm:py-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {getPrayers(kind).map((p) => (
-          <Link key={p.slug} href={`/${kind}/${p.slug}`} className="group flex flex-col border border-[var(--hairline)] hover:border-[var(--gold)] p-6 transition-colors">
+          <Link key={p.slug} href={`/${kind}/${p.slug}`} className="n-card group flex flex-col p-6">
             <p dir="rtl" className="font-arabic text-3xl text-[var(--gold)] leading-[2] text-left"><bdi>{p.arabic}</bdi></p>
             <h2 className="mt-2 font-display text-2xl group-hover:text-[var(--crimson)] transition-colors">{p.name}</h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{p.about}</p>

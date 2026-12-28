@@ -75,13 +75,7 @@ export default function BlogPage() {
             className="w-full h-full object-cover object-center animate-ambient-drift select-none"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0807]/92 via-[#0A0807]/58 to-transparent" />
-          <div
-            className="absolute inset-x-0 bottom-0 h-52 pointer-events-none"
-            style={{
-              background:
-                "linear-gradient(to top, var(--canvas) 0%, var(--scrim-mid) 50%, transparent 100%)",
-            }}
-          />
+          <div className="hero-fade absolute inset-x-0 bottom-0 pointer-events-none" />
         </div>
 
         <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pb-16 sm:pb-24 pt-36">
@@ -193,7 +187,7 @@ export default function BlogPage() {
                   href={`/blog/${article.slug}`}
                   className="group py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
                 >
-                  <div className="lg:col-span-5 relative aspect-[16/10] overflow-hidden bg-[var(--surface)]">
+                  <div className="n-media lg:col-span-5 relative aspect-[16/10] overflow-hidden bg-[var(--surface)]">
                     <img
                       {...photo(article.image)}
                       alt={article.title}

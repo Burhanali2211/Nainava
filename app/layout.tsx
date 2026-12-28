@@ -1,3 +1,4 @@
+import ScrollClickGuard from "@/components/karbala/ScrollClickGuard";
 import type { Metadata } from "next";
 import "./globals.css";
 import { SEO_KEYWORDS_20 } from "@/lib/editorial-data";
@@ -73,6 +74,11 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("nainava-theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}`,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -85,6 +91,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-[var(--canvas)] text-[var(--ink)] min-h-screen antialiased selection:bg-[var(--crimson)] selection:text-white font-sans transition-colors duration-300">
+        <ScrollClickGuard />
         {children}
       </body>
     </html>

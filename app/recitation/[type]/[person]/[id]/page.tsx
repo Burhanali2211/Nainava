@@ -1,7 +1,8 @@
+import DownloadPages from "@/components/karbala/DownloadPages";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronLeft, ChevronRight, Download } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import CinemaNav from "@/components/karbala/CinemaNav";
 import {
   PERSONALITIES,
@@ -56,7 +57,7 @@ export default function RecitationReaderPage({ params }: Props) {
   const prev = items[index - 1];
   const next = items[index + 1];
   const navClass =
-    "inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--hairline)] hover:border-[var(--ink)] text-xs uppercase tracking-[0.18em] transition-colors";
+    "inline-flex items-center gap-2 n-card px-4 py-2.5 text-xs uppercase tracking-[0.18em] transition-colors";
 
   return (
     <main className="min-h-screen bg-[var(--canvas)] text-[var(--ink)] transition-colors duration-300">
@@ -85,7 +86,7 @@ export default function RecitationReaderPage({ params }: Props) {
         <div className="mt-8 space-y-6">
           {item.pages.map((src, i) => (
             <figure key={src}>
-              <div className="bg-[#F5EFE6] border border-[var(--hairline)]">
+              <div className="n-card overflow-hidden !bg-[var(--paper)]">
                 <img
                   src={src}
                   alt={`${item.name}, page ${i + 1} of ${item.pages.length}`}
@@ -96,14 +97,12 @@ export default function RecitationReaderPage({ params }: Props) {
                   className="w-full h-auto mix-blend-multiply"
                 />
               </div>
-              <figcaption className="mt-2 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">
-                <span>Page {i + 1} of {item.pages.length}</span>
-                <a href={src} download={`${item.name} - page ${i + 1}.webp`} className="inline-flex items-center gap-1.5 hover:text-[var(--crimson)]">
-                  <Download className="w-3.5 h-3.5" /> Download image
-                </a>
-              </figcaption>
             </figure>
           ))}
+        </div>
+
+        <div className="mt-8">
+          <DownloadPages name={item.name} pages={item.pages} />
         </div>
 
         <nav aria-label="More recitations" className="mt-12 pt-8 border-t border-[var(--hairline)] flex items-center justify-between gap-3">

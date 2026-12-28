@@ -94,7 +94,7 @@ export default function RecitationSearch({ type, personCode, children }: Recitat
       value={filters[key]}
       onChange={(e) => update(key, e.target.value)}
       aria-label={label}
-      className="min-w-0 bg-[var(--surface)] border border-[var(--hairline)] focus:border-[var(--crimson)] focus:outline-none px-3 py-2.5 text-[11px] uppercase tracking-[0.14em] text-[var(--ink)]"
+      className="min-w-0 rounded-lg bg-[var(--card)] border border-[var(--card-border)] focus:border-[var(--crimson)] focus:outline-none px-3 py-2.5 text-[11px] uppercase tracking-[0.14em] text-[var(--ink)]"
     >
       <option value="">{label}</option>
       {options.map(([value, text]) => (
@@ -150,7 +150,7 @@ export default function RecitationSearch({ type, personCode, children }: Recitat
       ) : (
         <section ref={listRef} className="scroll-mt-20 max-w-[1440px] mx-auto px-5 sm:px-10 py-10 sm:py-16">
           {/* Every card is in the HTML so search engines find each link; off-page ones are hidden and load no image */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {results.map((item, i) => (
               <div key={item.id} className={i >= first && i < first + PAGE_SIZE ? undefined : "hidden"}>
                 <RecitationCard

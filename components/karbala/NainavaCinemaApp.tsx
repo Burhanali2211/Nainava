@@ -12,13 +12,15 @@ import EditorialArchive from "./EditorialArchive";
 import CinemaFooter from "./CinemaFooter";
 import ChronicleModal from "./ChronicleModal";
 import Reveal from "./Reveal";
+import MobileMotion from "./MobileMotion";
 import HomeLibrary from "@/components/prayers/HomeLibrary";
 
 export default function NainavaCinemaApp() {
   const [selectedChronicle, setSelectedChronicle] = useState<ChronicleItem | null>(null);
 
   return (
-    <main className="min-h-screen bg-[var(--canvas)] text-[var(--ink)] transition-colors duration-300">
+    <main className="min-h-screen bg-[var(--canvas)] text-[var(--ink)] transition-colors duration-300 max-sm:overflow-x-clip">
+      <MobileMotion />
       <CinemaNav onStartWatching={() => setSelectedChronicle(HERO_FEATURE)} />
       <CinemaHero onSelect={setSelectedChronicle} />
       <Reveal>

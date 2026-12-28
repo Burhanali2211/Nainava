@@ -74,7 +74,7 @@ export default function RecitationTypePage({ params }: Props) {
         <section className="max-w-[1440px] mx-auto px-5 sm:px-10 py-10 sm:py-16 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {people.map((p, i) => (
             <Reveal key={p.slug} delayMs={(i % 3) * 40}>
-              <Link href={`/recitation/${type}/${p.slug}`} className="group relative block aspect-[3/4] sm:aspect-[4/3] overflow-hidden bg-[var(--surface)]">
+              <Link href={`/recitation/${type}/${p.slug}`} className="n-media group relative block aspect-[3/4] sm:aspect-[4/3] overflow-hidden bg-[var(--surface)]">
                 <img {...photo(p.image, "(min-width: 1024px) 33vw, 100vw")} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 {/* Shade the two opposite corners that carry the names */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/75" />

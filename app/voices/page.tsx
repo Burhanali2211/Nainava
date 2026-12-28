@@ -25,13 +25,7 @@ export default function VoicesPage() {
             className="w-full h-full object-cover object-center select-none"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0807]/90 via-[#0A0807]/50 to-transparent" />
-          <div
-            className="absolute inset-x-0 bottom-0 h-48 pointer-events-none"
-            style={{
-              background:
-                "linear-gradient(to top, var(--canvas) 0%, var(--scrim-mid) 50%, transparent 100%)",
-            }}
-          />
+          <div className="hero-fade absolute inset-x-0 bottom-0 pointer-events-none" />
         </div>
 
         <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pb-14 sm:pb-20 pt-36">
@@ -62,7 +56,7 @@ export default function VoicesPage() {
                   key={person.id}
                   type="button"
                   onClick={() => setSelectedIdx(idx)}
-                  onMouseEnter={() => setSelectedIdx(idx)}
+                  onMouseMove={() => setSelectedIdx(idx)}
                   className={`w-full text-left py-7 border-b border-[var(--hairline)] transition-all flex items-start justify-between gap-6 ${
                     isSelected ? "opacity-100" : "opacity-55 hover:opacity-100"
                   }`}
@@ -98,7 +92,7 @@ export default function VoicesPage() {
 
           {/* Right: Sticky Reading Dossier & Full-Bleed Visual */}
           <div className="lg:col-span-6 lg:sticky lg:top-28 space-y-8">
-            <div className="relative w-full aspect-[16/10] overflow-hidden bg-[var(--surface)]">
+            <div className="n-media relative w-full aspect-[16/10] overflow-hidden bg-[var(--surface)]">
               <img
                 key={current.id}
                 {...photo(current.image)}

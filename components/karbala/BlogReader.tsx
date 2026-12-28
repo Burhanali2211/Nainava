@@ -213,7 +213,7 @@ export default function BlogReader({ article }: BlogReaderProps) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {related.map((rel) => (
               <Link key={rel.slug} href={`/blog/${rel.slug}`} className="group block">
-                <div className="relative aspect-video overflow-hidden bg-[var(--surface)]">
+                <div className="n-media relative aspect-video overflow-hidden bg-[var(--surface)]">
                   <img
                     {...photo(rel.image)}
                     alt={rel.title}

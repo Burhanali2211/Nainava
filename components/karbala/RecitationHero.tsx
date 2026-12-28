@@ -27,10 +27,7 @@ export default function RecitationHero({ image, urdu, title, description, crumbs
       <div className="absolute inset-0 z-0">
         <img {...photo(image)} alt="" className="w-full h-full object-cover object-center animate-ambient-drift select-none" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0A0807]/90 via-[#0A0807]/55 to-transparent" />
-        <div
-          className="absolute inset-x-0 bottom-0 h-48 pointer-events-none"
-          style={{ background: "linear-gradient(to top, var(--canvas) 0%, var(--scrim-mid) 50%, transparent 100%)" }}
-        />
+        <div className="hero-fade absolute inset-x-0 bottom-0 pointer-events-none" />
       </div>
 
       <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pb-12 sm:pb-16 pt-32">

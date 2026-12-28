@@ -6,7 +6,7 @@ export default function CinemaFooter() {
   return (
     <footer className="w-full">
       {/* Full-Bleed Desert Dawn Finale */}
-      <div className="relative w-full min-h-[60vh] flex items-end overflow-hidden">
+      <div className="relative w-full min-h-[60svh] sm:min-h-[60vh] flex items-end overflow-hidden">
         <img
           {...photo("/images/karbala/desert-dawn.jpg")}
           alt="Desert plains of Nainava at first light of dawn"
@@ -17,18 +17,21 @@ export default function CinemaFooter() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A0807]/90 via-[#0A0807]/35 to-transparent" />
 
-        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-10 py-16 sm:py-24">
-          <p className="font-arabic text-2xl sm:text-3xl text-[#D1A954] mb-3">
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-10 py-12 sm:py-24 max-sm:text-center">
+          <p data-m="up" className="font-arabic text-2xl sm:text-3xl text-[#D1A954] mb-3">
             السَّلَامُ عَلَى الْحُسَيْن
           </p>
-          <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-medium tracking-[0.05em] text-[#F5EFE6] leading-[1.05] max-w-4xl">
-            THE LIGHT OF NAINAVA ENDURES.
+          <h2 data-m="zoom" className="font-display text-3xl sm:text-6xl lg:text-7xl font-medium tracking-[0.05em] text-[#F5EFE6] leading-[1.05] max-w-4xl">
+            LABBAYK, YA HUSSAIN.
           </h2>
+          <p data-m="up" className="mt-4 max-w-2xl max-sm:mx-auto font-editorial italic text-lg sm:text-2xl leading-snug text-[#F5EFE6]/85">
+            You asked, &ldquo;Is there anyone to help me?&rdquo; Centuries later, our hearts still answer: we are here.
+          </p>
         </div>
       </div>
 
       {/* Minimal Netflix-Style Footer Links */}
-      <div className="bg-[var(--canvas)] border-t border-[var(--hairline)] py-14 px-5 sm:px-10">
+      <div className="bg-[var(--canvas)] border-t border-[var(--hairline)] py-10 sm:py-14 px-5 sm:px-10">
         <div className="max-w-[1440px] mx-auto">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 text-xs text-[var(--muted)]">
             <div className="space-y-3">
@@ -100,7 +103,7 @@ export default function CinemaFooter() {
               </Link>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-3 max-sm:col-span-2 max-sm:border-t max-sm:border-[var(--hairline)] max-sm:pt-6">
               <span className="uppercase tracking-[0.2em] text-[var(--ink)] font-semibold block">
                 Nainava
               </span>

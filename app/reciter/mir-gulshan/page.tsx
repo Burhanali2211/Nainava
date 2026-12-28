@@ -72,7 +72,7 @@ export default function MirGulshanPage() {
           </p>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-6">
             {(Object.keys(RECITATION_TYPES) as RecitationType[]).map((type) => (
-              <Link key={type} href={`/recitation/${type}`} className="group border border-[var(--hairline)] hover:border-[var(--gold)] p-5 transition-colors">
+              <Link key={type} href={`/recitation/${type}`} className="n-card group p-5">
                 <span className="block font-display text-3xl sm:text-4xl">{getRecitations(type).length}</span>
                 <span className="mt-1 block text-[11px] uppercase tracking-[0.2em] text-[var(--muted)] group-hover:text-[var(--gold)]">
                   {RECITATION_TYPES[type].label} to read
@@ -99,7 +99,7 @@ export default function MirGulshanPage() {
         <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {RECITER_VIDEOS.map((v) => (
             <a key={v.id} href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer" className="group block">
-              <div className="relative aspect-video overflow-hidden bg-[var(--surface)]">
+              <div className="n-media relative aspect-video overflow-hidden bg-[var(--surface)]">
                 <img
                   src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}
                   alt=""

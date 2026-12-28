@@ -16,8 +16,8 @@ function pageList(page: number, total: number): (number | "…")[] {
 }
 
 const button =
-  "min-w-10 h-10 px-3 inline-flex items-center justify-center border text-xs font-mono transition-colors disabled:opacity-30 disabled:pointer-events-none";
-const idle = "border-[var(--hairline)] hover:border-[var(--ink)]";
+  "min-w-10 h-10 px-3 rounded-lg inline-flex items-center justify-center border text-xs font-mono transition-colors disabled:opacity-30 disabled:pointer-events-none";
+const idle = "border-[var(--card-border)] bg-[var(--card)] hover:border-[var(--card-border-hover)]";
 
 export default function Pagination({ page, total, onChange }: PaginationProps) {
   if (total < 2) return null;

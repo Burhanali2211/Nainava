@@ -12,9 +12,9 @@ interface RecitationCardProps {
 
 export default function RecitationCard({ item, context }: RecitationCardProps) {
   return (
-    <Link href={`/recitation/${item.type}/${personalityOf(item).slug}/${item.id}`} className="group block">
+    <Link href={`/recitation/${item.type}/${personalityOf(item).slug}/${item.id}`} className="n-card group flex h-full flex-col overflow-hidden">
       {/* Top of the first page: heading and opening lines */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#F5EFE6] border border-[var(--hairline)] group-hover:border-[var(--gold)] transition-colors">
+      <div className="relative aspect-[4/3] overflow-hidden bg-[var(--paper)] border-b border-[var(--card-border)]">
         <img
           src={`/images/thumbs/${item.id}.webp`}
           alt={`${item.name}, opening lines`}
@@ -23,7 +23,7 @@ export default function RecitationCard({ item, context }: RecitationCardProps) {
           className="absolute left-0 top-[-14%] w-full max-w-none h-auto mix-blend-multiply transition-transform duration-700 group-hover:scale-[1.03]"
         />
       </div>
-      <div className="mt-3 flex items-start justify-between gap-3">
+      <div className="flex flex-1 items-start justify-between gap-3 p-4 sm:p-5">
         <div className="min-w-0">
           <p dir="rtl" className="font-urdu text-xl text-[var(--gold)] leading-[2.3] text-left">
             <bdi>{item.urdu}</bdi>

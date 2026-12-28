@@ -31,7 +31,7 @@ export default function RecitationPage() {
           {(Object.keys(RECITATION_TYPES) as RecitationType[]).map((type) => {
             const t = RECITATION_TYPES[type];
             return (
-              <Link key={type} href={`/recitation/${type}`} className="group relative block aspect-[3/5] sm:aspect-[4/5] lg:aspect-[5/4] overflow-hidden bg-[var(--surface)]">
+              <Link key={type} href={`/recitation/${type}`} className="n-media group relative block aspect-[3/5] sm:aspect-[4/5] lg:aspect-[5/4] overflow-hidden bg-[var(--surface)]">
                 <img {...photo(t.image, "(min-width: 768px) 50vw, 100vw")} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />
                 <div className="absolute inset-x-0 bottom-0 p-3 sm:p-10 text-[#F5EFE6]">

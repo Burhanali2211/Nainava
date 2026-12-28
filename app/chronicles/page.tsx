@@ -34,13 +34,7 @@ export default function ChroniclesPage() {
             className="w-full h-full object-cover object-center select-none"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0807]/90 via-[#0A0807]/50 to-transparent" />
-          <div
-            className="absolute inset-x-0 bottom-0 h-48 pointer-events-none"
-            style={{
-              background:
-                "linear-gradient(to top, var(--canvas) 0%, var(--scrim-mid) 50%, transparent 100%)",
-            }}
-          />
+          <div className="hero-fade absolute inset-x-0 bottom-0 pointer-events-none" />
         </div>
 
         <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pb-14 sm:pb-20 pt-36">
@@ -91,7 +85,7 @@ export default function ChroniclesPage() {
               href={`/watch/${item.id}`}
               className="group block focus:outline-none"
             >
-              <div className="relative w-full aspect-video overflow-hidden bg-[var(--surface)]">
+              <div className="n-media relative w-full aspect-video overflow-hidden bg-[var(--surface)]">
                 <img
                   {...photo(item.image)}
                   alt={item.title}

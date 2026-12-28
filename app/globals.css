@@ -10,7 +10,14 @@
   --muted: #5C5248;
   --crimson: #9E1B1B;
   --gold: #8C641E;
-  --hairline: rgba(21, 17, 14, 0.14);
+  --hairline: rgba(21, 17, 14, 0.17);
+  --card: #FDF9F2;
+  --card-border: rgba(140, 100, 30, 0.26);
+  --card-border-hover: rgba(140, 100, 30, 0.75);
+  --card-shadow: 0 1px 2px rgba(74, 50, 20, 0.07), 0 8px 24px -12px rgba(74, 50, 20, 0.22);
+  --card-shadow-hover: 0 2px 4px rgba(74, 50, 20, 0.08), 0 18px 36px -14px rgba(74, 50, 20, 0.34);
+  --media-ring: rgba(140, 100, 30, 0.3);
+  --paper: #FFFCF6;
   --scrim-start: rgba(245, 239, 230, 0.96);
   --scrim-mid: rgba(245, 239, 230, 0.55);
   --numeral-stroke: rgba(21, 17, 14, 0.35);
@@ -25,9 +32,75 @@ html.dark {
   --crimson: #C91F1F;
   --gold: #D1A954;
   --hairline: rgba(245, 239, 230, 0.14);
+  --card: #14100E;
+  --card-border: rgba(209, 169, 84, 0.2);
+  --card-border-hover: rgba(209, 169, 84, 0.65);
+  --card-shadow: 0 10px 28px -16px rgba(0, 0, 0, 0.9);
+  --card-shadow-hover: 0 18px 40px -16px rgba(0, 0, 0, 0.95);
+  --media-ring: rgba(245, 239, 230, 0.13);
+  --paper: #EFE8DB;
   --scrim-start: rgba(10, 8, 7, 0.98);
   --scrim-mid: rgba(10, 8, 7, 0.55);
   --numeral-stroke: rgba(245, 239, 230, 0.32);
+}
+
+/* Shared card look for both themes */
+@layer components {
+  /* Text cards */
+  .n-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 0.75rem;
+    box-shadow: var(--card-shadow);
+  }
+  a.n-card {
+    transition: border-color 0.25s, box-shadow 0.25s, translate 0.25s;
+  }
+  a.n-card:hover {
+    border-color: var(--card-border-hover);
+    box-shadow: var(--card-shadow-hover);
+    translate: 0 -3px;
+  }
+  /* Picture cards: rounded, with a fine edge drawn above the photograph.
+     The element must already be positioned (relative or absolute). */
+  .n-media {
+    border-radius: 0.75rem;
+    box-shadow: var(--card-shadow);
+    isolation: isolate;
+  }
+  .n-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border: 1px solid var(--media-ring);
+    border-radius: inherit;
+    pointer-events: none;
+    transition: border-color 0.25s;
+  }
+  a:hover > .n-media::after,
+  button:hover > .n-media::after,
+  a.n-media:hover::after {
+    border-color: var(--card-border-hover);
+  }
+}
+
+/* Fade at the foot of a hero photograph. Kept very short in light mode,
+   where a tall cream wash would cover the white text. */
+.hero-fade {
+  height: 1.5rem;
+  background: linear-gradient(to top, var(--canvas) 0%, transparent 100%);
+}
+
+html.dark .hero-fade {
+  height: 12rem;
+  background: linear-gradient(to top, var(--canvas) 0%, var(--scrim-mid) 50%, transparent 100%);
+}
+
+@media (max-width: 639px) {
+  html.dark .hero-fade-home {
+    height: 2.5rem;
+  }
 }
 
 /* Closing desert banner: fade from the page into the photograph */
@@ -130,6 +203,30 @@ body {
 .reveal-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+/* Phone-only motion for the homepage (see MobileMotion.tsx) */
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  /* Each element animates on its own, so whole sections no longer fade as one block */
+  .js-motion .reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+  .js-motion [data-m] {
+    opacity: 0;
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .js-motion [data-m="up"] { transform: translate3d(0, 26px, 0); }
+  .js-motion [data-m="left"] { transform: translate3d(-32px, 0, 0); }
+  .js-motion [data-m="right"] { transform: translate3d(32px, 0, 0); }
+  .js-motion [data-m="zoom"] { transform: scale(0.92); }
+  .js-motion [data-m][data-seen] {
+    opacity: 1;
+    transform: none;
+  }
+  .m-swap { animation: heroRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
 }
 
 /* Native <dialog> backdrop styling */

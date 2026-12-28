@@ -7,14 +7,19 @@ import { SEO_KEYWORDS_20 } from "@/lib/editorial-data";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://nainava.org";
 
+// What people see when a link to the site is shared
+const SHARE_TITLE = "NAINAVA — Where Hussain Stood, Hearts Still Gather";
+const SHARE_TEXT =
+  "Thirsty, outnumbered, yet he never bowed. Walk the road of Karbala with Hazrat Imam Hussain (AS), and read the noha and manqabat that keep his love alive.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "NAINAVA — Authentic History of Karbala, Ahlulbayt, Noha & Manqabat",
+    default: "NAINAVA — Where Hussain Stood, Hearts Still Gather",
     template: "%s | NAINAVA",
   },
   description:
-    "NAINAVA is your clear, authentic guide to the history of Nainava and Karbala, the Ahlulbayt (AS), 10 Muharram Ashura, verified Hadith references, Noha, and Manqabat in easy English.",
+    SHARE_TEXT,
   keywords: SEO_KEYWORDS_20,
   authors: [{ name: "Burhan Ali", url: "https://itx-ali.netlify.app" }],
   creator: "Burhan Ali",
@@ -27,9 +32,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: "NAINAVA",
-    title: "NAINAVA — Authentic History of Karbala & Ahlulbayt",
+    title: SHARE_TITLE,
     description:
-      "Explore the real history of Nainava, Karbala, the Twelve Imams of Ahlulbayt, and classic Urdu & Arabic elegies in clear, simple English.",
+      SHARE_TEXT,
     images: [
       {
         url: "/images/karbala/hero-nainava.jpg",
@@ -41,9 +46,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NAINAVA — Authentic History of Karbala & Ahlulbayt",
+    title: SHARE_TITLE,
     description:
-      "Verified history of Nainava, Karbala, Ashura, and the Ahlulbayt written in easy English.",
+      SHARE_TEXT,
     images: ["/images/karbala/hero-nainava.jpg"],
   },
 };

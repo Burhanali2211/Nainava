@@ -3,7 +3,7 @@
 import { photo } from "@/lib/photo";
 import React from "react";
 import Link from "next/link";
-import { BookOpen } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import { HERO_FEATURE } from "@/lib/karbala-data";
 
 export default function CinemaHero() {
@@ -76,10 +76,10 @@ export default function CinemaHero() {
 
             <Link
               href="/watch/chapter-1"
-              className="inline-flex items-center justify-center gap-2 sm:gap-2.5 px-2 sm:px-7 py-3.5 whitespace-nowrap bg-white/15 hover:bg-white/25 backdrop-blur-md text-[#F5EFE6] border border-white/20 font-medium text-sm tracking-wide rounded-sm transition-colors"
+              className="group inline-flex items-center justify-center gap-2 sm:gap-3 px-2 sm:pl-7 sm:pr-5 py-3.5 whitespace-nowrap bg-[#9E1B1B] hover:bg-[#B72222] text-white font-semibold text-sm tracking-wide rounded-sm ring-1 ring-inset ring-white/20 shadow-[0_10px_30px_rgba(158,27,27,0.45)] transition-colors"
             >
-              <BookOpen className="w-4 h-4" />
               <span>Read Chapter I</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>

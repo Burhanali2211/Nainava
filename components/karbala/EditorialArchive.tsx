@@ -128,7 +128,7 @@ export default function EditorialArchive() {
             </div>
 
             <div key={`${active.id}-story`} className="m-swap sm:hidden mt-4">
-              <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--gold)]">
+              <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--crimson)]">
                 {active.epithet} · {active.year}
               </p>
               <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{active.summary}</p>

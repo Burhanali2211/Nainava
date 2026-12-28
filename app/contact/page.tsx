@@ -27,7 +27,7 @@ export default function ContactPage() {
       <div className="h-24 bg-[#0A0807]" />
 
       <section className="max-w-5xl mx-auto px-5 sm:px-10 py-14 sm:py-20">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--gold)]">Contact</span>
+        <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--crimson)]">Contact</span>
         <h1 className="mt-3 font-display text-4xl sm:text-6xl font-semibold">Ask me anything</h1>
         <p className="mt-4 max-w-2xl text-base sm:text-lg text-[var(--muted)] leading-relaxed">
           A question, a correction in a recitation, or a kalam you would like to see here: write to me. I am Burhan Ali,

@@ -12,7 +12,7 @@ export default function HomeLibrary() {
         <blockquote className="font-editorial italic text-2xl sm:text-4xl leading-snug">
           &ldquo;My Ahlul Bayt are like the ark of Nuh: whoever comes aboard is saved.&rdquo;
         </blockquote>
-        <figcaption className="mt-4 text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[var(--gold)]">
+        <figcaption className="mt-4 text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[var(--crimson)]">
           Prophet Hazrat Muhammad ﵌ · al-Mustadrak of al-Hakim
         </figcaption>
       </figure>

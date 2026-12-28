@@ -92,7 +92,7 @@ export default function BlogReader({ article }: BlogReaderProps) {
 
         {/* Quick Table of Contents */}
         <div className="py-6 border-y border-[var(--hairline)] space-y-3">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--gold)] block">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--crimson)] block">
             IN THIS GUIDE
           </span>
           <ol className="space-y-2 text-sm text-[var(--muted)]">
@@ -148,7 +148,7 @@ export default function BlogReader({ article }: BlogReaderProps) {
         {article.faqs.length > 0 && (
           <Reveal>
             <section className="space-y-6 pt-4">
-              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--gold)]">
+              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--crimson)]">
                 <HelpCircle className="w-4 h-4" />
                 <span>COMMON QUESTIONS</span>
               </div>
@@ -174,7 +174,7 @@ export default function BlogReader({ article }: BlogReaderProps) {
             id="verified-sources"
             className="scroll-mt-28 pt-8 border-t border-[var(--hairline)] space-y-5"
           >
-            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--gold)]">
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--crimson)]">
               <BookOpen className="w-4 h-4" />
               <span>AUTHENTIC REFERENCES & SOURCES</span>
             </div>
@@ -203,7 +203,7 @@ export default function BlogReader({ article }: BlogReaderProps) {
       {/* Related Guides */}
       <section className="border-t border-[var(--hairline)] py-16 sm:py-24 px-5 sm:px-10">
         <div className="max-w-[1440px] mx-auto">
-          <span className="text-[11px] uppercase tracking-[0.26em] text-[var(--gold)] block mb-2">
+          <span className="text-[11px] uppercase tracking-[0.26em] text-[var(--crimson)] block mb-2">
             CONTINUE READING
           </span>
           <h2 className="font-display text-3xl sm:text-4xl text-[var(--ink)] mb-10">
@@ -220,7 +220,7 @@ export default function BlogReader({ article }: BlogReaderProps) {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
-                <span className="text-[11px] uppercase tracking-[0.2em] text-[var(--gold)] block mt-4">
+                <span className="text-[11px] uppercase tracking-[0.2em] text-[var(--crimson)] block mt-4">
                   {rel.category} · {rel.readTime}
                 </span>
                 <h3 className="font-display text-xl sm:text-2xl text-[var(--ink)] group-hover:text-[var(--crimson)] transition-colors mt-1 flex items-start justify-between gap-2">

@@ -126,7 +126,7 @@ export default function VoicesPage() {
               </p>
 
               <div className="pt-5 border-t border-[var(--hairline)]">
-                <span className="text-[11px] uppercase tracking-[0.22em] text-[var(--gold)] block mb-2">
+                <span className="text-[11px] uppercase tracking-[0.22em] text-[var(--crimson)] block mb-2">
                   Recorded Sermon / Historical Excerpt
                 </span>
                 <p className="font-editorial text-xl sm:text-2xl text-[var(--ink)]/90 leading-relaxed">

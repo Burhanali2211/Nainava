@@ -287,7 +287,7 @@ export default function BlogPage() {
       {/* 20 Core Nainava & Ahlulbayt Topics Strip (Internal SEO Discovery) */}
       <section className="border-t border-[var(--hairline)] py-16 px-5 sm:px-10">
         <div className="max-w-[1440px] mx-auto">
-          <span className="text-[11px] uppercase tracking-[0.26em] text-[var(--gold)] block mb-2">
+          <span className="text-[11px] uppercase tracking-[0.26em] text-[var(--crimson)] block mb-2">
             TOPIC INDEX · 20 CORE GUIDES
           </span>
           <h2 className="font-display text-2xl sm:text-3xl text-[var(--ink)] mb-6">

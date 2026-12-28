@@ -61,7 +61,7 @@ export default function AlFuratPage() {
           <blockquote className="font-display text-3xl sm:text-5xl lg:text-6xl font-medium leading-[1.12] tracking-[0.02em] text-[var(--ink)]">
             &ldquo;O SOUL, AFTER HUSSAIN THERE IS NO SWEETNESS IN LIFE. SHALL YOU DRINK COOL WATER WHILE HUSSAIN ENDURES THIRST?&rdquo;
           </blockquote>
-          <p className="mt-6 text-xs uppercase tracking-[0.24em] text-[var(--gold)]">
+          <p className="mt-6 text-xs uppercase tracking-[0.24em] text-[var(--crimson)]">
             Attributed to Hazrat Abbas ibn Ali ﵇ at the Banks of Al-Furat · 61 AH
           </p>
         </div>
@@ -108,7 +108,7 @@ export default function AlFuratPage() {
       <section className="border-t border-[var(--hairline)] py-20 px-5 sm:px-10">
         <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <span className="text-[11px] uppercase tracking-[0.24em] text-[var(--gold)] block mb-2">
+            <span className="text-[11px] uppercase tracking-[0.24em] text-[var(--crimson)] block mb-2">
               CONTINUE EXPLORING
             </span>
             <h3 className="font-display text-3xl sm:text-4xl text-[var(--ink)]">

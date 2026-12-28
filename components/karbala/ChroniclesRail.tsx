@@ -18,7 +18,7 @@ export default function ChroniclesRail() {
     <section id="chronicles" className="py-14 sm:py-28 border-b border-[var(--hairline)]">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-10 mb-7 sm:mb-10 flex items-end justify-between gap-6">
         <div data-m="left">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[var(--gold)] block mb-2">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[var(--crimson)] block mb-2">
             STORIES THAT STAY WITH YOU
           </span>
           <h2 className="font-display text-[1.6rem] sm:text-5xl font-medium tracking-[0.04em] text-[var(--ink)]">

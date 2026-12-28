@@ -202,7 +202,7 @@ export default function AudioPlayer({ videoId, name, reciter }: { videoId: strin
 
   return (
     <section ref={box} aria-label={`Listen to ${name}`} className="n-card p-4 sm:p-5">
-      <h2 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--gold)]">Listen now</h2>
+      <h2 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--crimson)]">Listen now</h2>
       {reciter && <p className="-mt-1.5 mb-3 text-sm text-[var(--muted)]">Recited by {reciter}</p>}
 
       {failed ? (

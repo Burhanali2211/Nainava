@@ -2,6 +2,7 @@ import { plain } from "@/lib/honorific";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CinemaNav from "@/components/karbala/CinemaNav";
+import PersonAbout from "@/components/karbala/PersonAbout";
 import RecitationHero from "@/components/karbala/RecitationHero";
 import RecitationSearch from "@/components/karbala/RecitationSearch";
 import {
@@ -57,6 +58,8 @@ export default async function RecitationPersonPage(props: Props) {
           { label: person.name },
         ]}
       />
+
+      <PersonAbout slug={person.slug} type={type} />
 
       <RecitationSearch type={type} personCode={person.code} />
 

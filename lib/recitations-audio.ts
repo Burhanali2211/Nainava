@@ -95,7 +95,7 @@ export const RECITATION_AUDIO: Record<string, string> = {
   "n1-036": "ORRW7K1ENtE", // Hussain Ya Hussain | Kashmiri Nowha Hussain yaa Hussain as Hussain yaa Hussain as by Mirgulshan Khanda Budgam 2016
   "n1-038": "s8kkTpDp_NM", // Walo Abbas Alamdaro | Kashmiri Nowha Ho Walo Abbas Alamdaro as Walo Walo by Mirgulshan Khanda Budgam 2016
   "n1-040": "V6olTPw3HLg", // Che Yikhna Meh Bayo | Kashmiri Nowha chih Yikhna meh Baayo bah Khonih Lalnawath by Mirgulshan Khanda Budgam 2016
-  "n1-042": "ziqJFAXBngA", // Bimar-e-Karbala, Waweela | Kashmiri Nowha Wavela sad wavela Wawela sad Wawela by Mirgulshan Khanda Budgam Chelum 2018
+  "n1-042": "0SzYti16A4g", // Bimar-e-Karbala, Waweela | Kashmiri Nowha Welaa Welaa Sad Wawela az daraw yemih dunya by Zahid Hussain Zahid Khanda Budgam 2016
   "n1-044": "eBZgSYVTqJI", // Alwida Ya Hussain Alwida | Kashmiri Nowha Alwida Alwida Alwida Alwida yaa Hussain as Alwida by Mirgulshan Khanda Budgam 2016
   "n1-045": "XuhFvX7XUZg", // Ya Hussain Ya Abbas | Kashmiri Nowha yaa Hussain as yaa Hussain as yaa Abbas as by Mirgulshan khanda Budgam 2017
   "n1-046": "l_dbIkS2Hvk", // Marhaba Mola Hussain | Kashmiri Nowha Marhaba Moula Hussain as Marhaba Moula Hussain as by Mirgulshan Khanda Budgam 2017
@@ -159,6 +159,7 @@ export const RECITATION_AUDIO: Record<string, string> = {
 export const RECITATION_RECITERS: Record<string, string> = {
   "m0-021": "Zahid Hussain Zahid",
   "n1-010": "Zahid Hussain Zahid",
+  "n1-042": "Zahid Hussain Zahid",
   "n1-062": "Zahid Hussain Zahid",
   "n1-072": "Wahid Abbas",
   "n1-112": "Zahid Hussain Zahid",

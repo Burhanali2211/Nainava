@@ -64,13 +64,13 @@ export const RECITATION_TYPES: Record<
   manqabat: {
     label: "Manqabat",
     urdu: "منقبت",
-    image: art("hero-nainava"),
+    image: art("imam-ali-roza"),
     blurb: "When love of the Prophet ﵌ and his family overflows the heart, it becomes poetry.",
   },
   noha: {
     label: "Noha",
     urdu: "نوحہ",
-    image: art("ashura-lanterns"),
+    image: shrine("karbala-azadari"),
     blurb: "Fourteen centuries have passed, and the tears for Karbala have not dried.",
   },
 };

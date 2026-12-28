@@ -35,6 +35,9 @@ const NAV_ITEMS: NavItem[] = [
 
 const NAV_LINKS = NAV_ITEMS.flatMap((item) => ("links" in item ? item.links : [item]));
 
+/** In the phone menu these sit side by side as buttons. */
+const READING = NAV_LINKS.filter((l) => l.href === "/recitation" || l.href.startsWith("/recitation/"));
+
 export default function CinemaNav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -56,6 +59,20 @@ export default function CinemaNav() {
       document.removeEventListener("click", onClick);
     };
   }, [openMenu]);
+
+  // The phone menu closes on a tap anywhere else, on Escape and after moving to another page
+  useEffect(() => setMobileOpen(false), [pathname]);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
+    const onClick = (e: MouseEvent) => !(e.target as Element).closest("[data-drawer]") && setMobileOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onClick);
+    };
+  }, [mobileOpen]);
 
   const within = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   // "Recitation" gives way to the more specific Noha and Manqabat links
@@ -88,10 +105,13 @@ export default function CinemaNav() {
     }
   };
 
+  // The open phone menu needs the solid bar, so the close button reads clearly
+  const solid = scrolled || mobileOpen;
+
   return (
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
-        scrolled
+        solid
           ? "bg-[color-mix(in_srgb,var(--canvas)_94%,transparent)] backdrop-blur-md border-b border-[var(--hairline)] py-3.5"
           : "bg-gradient-to-b from-black/75 via-black/35 to-transparent py-5"
       }`}
@@ -101,14 +121,14 @@ export default function CinemaNav() {
         <Link href="/" className="flex items-baseline gap-3 group">
           <span
             className={`font-display text-xl sm:text-2xl font-bold tracking-[0.26em] transition-colors ${
-              scrolled ? "text-[var(--ink)]" : "text-[#F5EFE6]"
+              solid ? "text-[var(--ink)]" : "text-[#F5EFE6]"
             }`}
           >
             NAINAVA<span className="-ml-[0.18em] text-[#E02424]">.</span>
           </span>
           <span
             className={`font-arabic text-base sm:text-lg hidden sm:inline ${
-              scrolled ? "text-[var(--gold)]" : "text-[#D1A954]"
+              solid ? "text-[var(--gold)]" : "text-[#D1A954]"
             }`}
           >
             نينوى
@@ -119,7 +139,7 @@ export default function CinemaNav() {
         <nav
           aria-label="Primary"
           className={`hidden lg:flex items-center gap-5 xl:gap-7 text-[11px] xl:text-xs uppercase tracking-[0.14em] xl:tracking-[0.2em] font-medium ${
-            scrolled ? "text-[var(--muted)]" : "text-[#F5EFE6]/80"
+            solid ? "text-[var(--muted)]" : "text-[#F5EFE6]/80"
           }`}
         >
           {NAV_ITEMS.map((item) =>
@@ -166,7 +186,7 @@ export default function CinemaNav() {
             onClick={toggleTheme}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs tracking-wider uppercase border transition-colors ${
-              scrolled
+              solid
                 ? "border-[var(--hairline)] text-[var(--ink)] hover:border-[var(--ink)]"
                 : "border-white/25 text-[#F5EFE6] bg-black/25 hover:bg-black/50"
             }`}
@@ -184,23 +204,46 @@ export default function CinemaNav() {
 
           <button
             type="button"
+            data-drawer
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-            className={`lg:hidden p-1.5 ${scrolled ? "text-[var(--ink)]" : "text-[#F5EFE6]"}`}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            className={`lg:hidden inline-flex items-center justify-center w-11 h-11 -my-1.5 rounded-full border ${
+              mobileOpen ? "border-current" : "border-transparent"
+            } ${solid ? "text-[var(--ink)]" : "text-[#F5EFE6]"}`}
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X className="w-7 h-7" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden max-h-[80vh] overflow-y-auto bg-[var(--canvas)] border-b border-[var(--hairline)] px-6 py-6 space-y-4">
+        <>
+        {/* Dims the page, and takes the tap that closes the menu so nothing underneath opens */}
+        <div aria-hidden className="lg:hidden absolute inset-x-0 top-full h-screen bg-black/55 touch-none" />
+        <div data-drawer className="relative mt-3.5 -mb-3.5 border-t lg:hidden max-h-[80vh] overflow-y-auto bg-[var(--canvas)] border-b border-[var(--hairline)] px-6 py-6 space-y-4">
           <nav className="flex flex-col gap-4 text-xs uppercase tracking-[0.2em] text-[var(--ink)]">
             <Link href="/" onClick={() => setMobileOpen(false)}>
               Home
             </Link>
-            {NAV_ITEMS.map((item) =>
+            <div className="grid grid-cols-3 gap-2 border-t border-[var(--hairline)] pt-4">
+              {READING.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex min-h-11 items-center justify-center rounded-lg border px-1 text-center text-[10px] font-semibold tracking-[0.08em] shadow-sm active:scale-95 ${
+                    isActive(link.href)
+                      ? "border-[var(--crimson)] bg-[var(--crimson)] text-white"
+                      : "border-[var(--card-border-hover)] bg-[var(--card)]"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+            {NAV_ITEMS.filter((item) => !("href" in item && READING.includes(item))).map((item) =>
               "links" in item ? (
                 <div key={item.label} className="border-t border-[var(--hairline)] pt-4">
                   <span className="block mb-3 text-[10px] text-[var(--gold)]">{item.label}</span>
@@ -213,7 +256,7 @@ export default function CinemaNav() {
                   </div>
                 </div>
               ) : (
-                <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className={`${tone(isActive(item.href))} ${item.href === "/recitation/noha" ? "border-t border-[var(--hairline)] pt-4" : ""}`}>
+                <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className={`${tone(isActive(item.href))} border-t border-[var(--hairline)] pt-4`}>
                   {item.label}
                 </Link>
               )
@@ -227,6 +270,7 @@ export default function CinemaNav() {
             </Link>
           </nav>
         </div>
+        </>
       )}
     </header>
   );

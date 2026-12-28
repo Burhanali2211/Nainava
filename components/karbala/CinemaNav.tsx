@@ -37,7 +37,7 @@ const NAV_LINKS = NAV_ITEMS.flatMap((item) => ("links" in item ? item.links : [i
 export default function CinemaNav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -64,13 +64,10 @@ export default function CinemaNav() {
 
   useEffect(() => {
     const saved = window.localStorage.getItem("nainava-theme");
-    if (saved === "light") {
-      document.documentElement.classList.remove("dark");
-      setIsDark(false);
-    } else {
-      document.documentElement.classList.add("dark");
-      setIsDark(true);
-    }
+    // Light unless the reader has chosen dark
+    const dark = saved === "dark";
+    document.documentElement.classList.toggle("dark", dark);
+    setIsDark(dark);
 
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();

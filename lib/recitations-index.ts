@@ -34,7 +34,6 @@ export const RECITATION_ROWS: [string, string, string, string, number, string, s
   ["m0-063", "ot", "Kashmiri", "2018", 2, "دین اسلام چھہ سہ دین میر گلشن", "Deen-e-Islam Chhu Su Deen"],
   ["m0-065", "hu", "Kashmiri", "2018", 2, "کربلا چھہ ہاوان حق تہ باطل", "Karbala Chhu Hawan Haq ti Batil"],
   ["m0-067", "li", "Urdu", "2018", 2, "جب حق سے کرو گے پیار تو کہنا پڑتا ہے", "Jab Haq Se Karoge Pyar"],
-  ["m0-069", "ot", "Urdu", "2018", 2, "یہ کشمیر ہمارا ہے", "Yeh Kashmir Hamara Hai"],
   ["m0-071", "md", "Kashmiri", "2018", 2, "لا الٰہ الا اللہ", "La Ilaha Illallah"],
   ["m0-073", "li", "Kashmiri", "2018", 2, "علی ﵇ علی ﵇ مولا مولا", "Ali Ali Mola Mola"],
   ["m0-075", "pr", "Kashmiri", "2018", 2, "از آے منز جہانس رحمت نور سرور ﵌", "Az Aay Manz Jahanas Rehmat-e-Noor-e-Sarwar"],

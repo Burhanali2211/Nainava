@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BIOGRAPHIES } from "@/lib/biographies";
 import type { RecitationType } from "@/lib/recitations-data";
+import LifeFacts from "@/components/karbala/LifeFacts";
 
 /** Blood red for Noha, green for Manqabat. */
 export const accentFor = (type: RecitationType) =>
@@ -17,21 +18,6 @@ export function AnisVerse({ lines }: { lines: string[] }) {
       </blockquote>
       <figcaption className="font-urdu text-sm text-[var(--muted)]">میر ببر علی انیسؔ</figcaption>
     </figure>
-  );
-}
-
-/** The life line: birth, martyrdom and resting place. */
-export function LifeFacts({ facts }: { facts: { label: string; value: string }[] }) {
-  return (
-    // On a phone one under another; on wider screens side by side
-    <dl className="mt-7 max-w-3xl mx-auto flex flex-col sm:flex-row sm:justify-center gap-4 sm:gap-8 text-center">
-      {facts.map((f) => (
-        <div key={f.label} className="sm:flex-1">
-          <dt className="font-urdu text-sm text-[var(--accent)]">{f.label}</dt>
-          <dd className="font-urdu text-base text-[var(--ink)]">{f.value}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }
 

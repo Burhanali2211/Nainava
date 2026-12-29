@@ -3,7 +3,7 @@
  * the resting place, set as large gold, red and green on one plate so they stay in mind. The
  * plate is light by day and dark by night.
  */
-type Fact = { label: string; value: string };
+type Fact = { label: string; value: string; mark?: string };
 
 const GOLD = "text-[var(--gold)] dark:text-[#E0B865]";
 const RED = "text-[#9E1B1B] dark:text-[#F0685C]";
@@ -47,6 +47,9 @@ export default function LifeFacts({ facts, full = false }: { facts: Fact[]; full
     >
       {facts.map((f) => {
         const { day, main, notes } = read(f.value);
+        const grave = f.label === "مدفن";
+        // A grave is always shown with its city
+        const lines = grave ? [notes.join("، ")].filter(Boolean) : full ? notes : [];
         return (
           <div
             key={f.label}
@@ -58,13 +61,14 @@ export default function LifeFacts({ facts, full = false }: { facts: Fact[]; full
                 {day ? (
                   <span className={`!leading-none ${day === "آخر" ? "font-urdu text-2xl sm:text-3xl" : "font-sans font-bold text-3xl sm:text-4xl"}`}>{numerals(day)}</span>
                 ) : (
-                  <Sign grave={f.label === "مدفن"} />
+                  <Sign grave={grave} />
                 )}
               </span>
               <span className={`font-urdu text-[var(--ink)] text-balance ${main.length > 18 ? "text-sm sm:text-lg" : "text-base sm:text-xl"}`}>{numerals(main)}</span>
-              {full && notes.map((n) => (
+              {lines.map((n) => (
                 <span key={n} className="font-urdu text-xs sm:text-sm text-[var(--muted)] text-balance">{numerals(n)}</span>
               ))}
+              {f.mark && <span className="font-urdu text-[0.7rem] sm:text-xs text-[var(--muted)]">({f.mark})</span>}
             </dd>
             {/* A short stroke of the column's colour along the foot */}
             <span aria-hidden className="absolute bottom-0 h-[3px] w-10 rounded-t-full bg-current" />

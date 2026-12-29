@@ -2,7 +2,8 @@ import ScrollClickGuard from "@/components/karbala/ScrollClickGuard";
 import BackToParent from "@/components/karbala/BackToParent";
 import ImageRetry from "@/components/karbala/ImageRetry";
 import NavigationFeedback from "@/components/karbala/NavigationFeedback";
-import type { Metadata } from "next";
+import InstallApp from "@/components/karbala/InstallApp";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SEO_KEYWORDS_20 } from "@/lib/editorial-data";
 
@@ -13,7 +14,13 @@ const SHARE_TITLE = "NAINAVA — Where Hussain Stood, Hearts Still Gather";
 const SHARE_TEXT =
   "Thirsty, outnumbered, yet he never bowed. Walk the road of Karbala with Hazrat Imam Hussain (ع), and read the noha and manqabat that keep his love alive.";
 
+// Colour of the phone's status bar
+export const viewport: Viewport = {
+  themeColor: "#F5EFE6",
+};
+
 export const metadata: Metadata = {
+  appleWebApp: { capable: true, title: "NAINAVA", statusBarStyle: "default" },
   metadataBase: new URL(SITE_URL),
   title: {
     default: "NAINAVA — Where Hussain Stood, Hearts Still Gather",
@@ -107,6 +114,7 @@ export default function RootLayout({
         {/* After ScrollClickGuard, so a press it refuses shows nothing */}
         <NavigationFeedback />
         {children}
+        <InstallApp />
       </body>
     </html>
   );

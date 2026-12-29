@@ -1,13 +1,17 @@
 /**
  * A life at a glance, in one row on every screen: the day of birth, the day of martyrdom and
- * the resting place, set as large gold, red and green on one dark plate so they stay in mind.
+ * the resting place, set as large gold, red and green on one plate so they stay in mind. The
+ * plate is light by day and dark by night.
  */
 type Fact = { label: string; value: string };
 
-const GOLD = "text-[#E0B865]";
-const RED = "text-[#F0685C]";
-const GREEN = "text-[#6CC79A]";
+const GOLD = "text-[var(--gold)] dark:text-[#E0B865]";
+const RED = "text-[#9E1B1B] dark:text-[#F0685C]";
+const GREEN = "text-[#1C5B3C] dark:text-[#6CC79A]";
 const COLOURS: Record<string, string> = { ولادت: GOLD, شہادت: RED, وفات: RED, مدفن: GREEN };
+
+/** Dates are kept in Urdu digits in the data; here they are shown as 0 to 9. */
+const numerals = (text: string) => text.replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
 
 /** Splits "۲۱ رمضان ۴۰ ہجری، ..." into the day, the month and what is left to say. */
 function read(value: string) {
@@ -39,27 +43,27 @@ export default function LifeFacts({ facts, full = false }: { facts: Fact[]; full
     <dl
       dir="rtl"
       lang="ur"
-      className="mt-6 mx-auto flex max-w-2xl overflow-hidden rounded-2xl border border-[#D1A954]/45 bg-[linear-gradient(180deg,#1C1512,#0F0B0A)] shadow-[var(--card-shadow-hover)]"
+      className="mt-6 mx-auto flex max-w-2xl overflow-hidden rounded-2xl border border-[var(--card-border)] bg-[var(--card)] shadow-[var(--card-shadow)]"
     >
       {facts.map((f) => {
         const { day, main, notes } = read(f.value);
         return (
           <div
             key={f.label}
-            className={`relative flex min-w-0 flex-1 basis-0 flex-col items-center px-1.5 sm:px-4 pt-1.5 pb-2.5 text-center [&+&]:border-r [&+&]:border-[#D1A954]/25 ${COLOURS[f.label] ?? GOLD}`}
+            className={`relative flex min-w-0 flex-1 basis-0 flex-col items-center px-1.5 sm:px-4 pt-1.5 pb-2.5 text-center [&+&]:border-r [&+&]:border-[var(--hairline)] ${COLOURS[f.label] ?? GOLD}`}
           >
             <dt className="font-urdu text-sm sm:text-base">{f.label}</dt>
             <dd className="flex w-full flex-col items-center">
               <span className="flex h-10 sm:h-12 items-center justify-center">
                 {day ? (
-                  <span className={`font-urdu !leading-none ${day === "آخر" ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl"}`}>{day}</span>
+                  <span className={`!leading-none ${day === "آخر" ? "font-urdu text-2xl sm:text-3xl" : "font-sans font-bold text-3xl sm:text-4xl"}`}>{numerals(day)}</span>
                 ) : (
                   <Sign grave={f.label === "مدفن"} />
                 )}
               </span>
-              <span className={`font-urdu text-[#F5EFE6] text-balance ${main.length > 18 ? "text-sm sm:text-lg" : "text-base sm:text-xl"}`}>{main}</span>
+              <span className={`font-urdu text-[var(--ink)] text-balance ${main.length > 18 ? "text-sm sm:text-lg" : "text-base sm:text-xl"}`}>{numerals(main)}</span>
               {full && notes.map((n) => (
-                <span key={n} className="font-urdu text-xs sm:text-sm text-[#F5EFE6]/60 text-balance">{n}</span>
+                <span key={n} className="font-urdu text-xs sm:text-sm text-[var(--muted)] text-balance">{numerals(n)}</span>
               ))}
             </dd>
             {/* A short stroke of the column's colour along the foot */}

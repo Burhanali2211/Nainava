@@ -3,7 +3,8 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Moon, Sun, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
+import ThemeSwitch from "@/components/karbala/ThemeSwitch";
 
 type NavLink = { href: string; label: string };
 type NavItem = NavLink | { label: string; links: NavLink[] };
@@ -192,19 +193,7 @@ export default function CinemaNav() {
 
         {/* Actions */}
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs tracking-wider uppercase border transition-colors ${
-              solid
-                ? "border-[var(--hairline)] text-[var(--ink)] hover:border-[var(--ink)]"
-                : "border-white/25 text-[#F5EFE6] bg-black/25 hover:bg-black/50"
-            }`}
-          >
-            {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-            <span className="hidden sm:inline lg:hidden xl:inline">{isDark ? "Light" : "Dark"}</span>
-          </button>
+          <ThemeSwitch isDark={isDark} onToggle={toggleTheme} />
 
           <Link
               href="/watch/stand-of-karbala"

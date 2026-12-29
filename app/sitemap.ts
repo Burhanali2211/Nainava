@@ -43,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     recitationPaths.add(`/recitation/${r.type}`);
     recitationPaths.add(`/recitation/${r.type}/${person}`);
     recitationPaths.add(`/recitation/${r.type}/${person}/${r.id}`);
+    recitationPaths.add(`/recitation/${r.type}/${person}/about`);
   });
   const recitationRoutes: MetadataRoute.Sitemap = Array.from(recitationPaths, (path) => ({
     url: `${SITE_URL}${path}`,

@@ -1,140 +1,288 @@
 /**
- * A short life of each personality, in easy English, shown above their recitations.
- * Dates are Islamic (AH, or BH: before Hijrah), checked against en.wikishia.net in December 2026;
- * some have more than one narration. A blank line starts a new paragraph.
+ * The life of each personality in easy Urdu. The introduction is shown above their Noha and
+ * Manqabat (the same words on both); "Read more" opens the sections on a page of their own.
+ *
+ * Dates are Islamic, checked against en.wikishia.net in December 2026; some have more than one
+ * narration. The verses are by Mir Anis, copied from rekhta.org: change them only against a
+ * printed or published text, never from memory.
  */
 export interface Biography {
-  /** "Born", "Martyred" and "Resting place" are left out where they do not apply. */
-  facts?: { label: string; value: string; note?: string }[];
-  manqabat: string;
-  noha: string;
+  intro: string;
+  /** Two or four lines by Mir Anis */
+  verse: string[];
+  facts?: { label: string; value: string }[];
+  sections: { heading: string; text: string }[];
 }
 
-const born = (value: string, note: string) => ({ label: "Born", value, note });
-const martyred = (value: string, note: string) => ({ label: "Martyred", value, note });
-const passed = (value: string, note: string) => ({ label: "Passed away", value, note });
-const rests = (value: string, note: string) => ({ label: "Resting place", value, note });
+const born = (value: string) => ({ label: "ولادت", value });
+const martyred = (value: string) => ({ label: "شہادت", value });
+const passed = (value: string) => ({ label: "وفات", value });
+const rests = (value: string) => ({ label: "مدفن", value });
+const part = (heading: string, text: string) => ({ heading, text });
+
+const LIFE = "زندگی اور کردار";
+const QUALITIES = "سیرت کی خوشبو";
+const BOND = "ہمارا رشتہ";
+
+// Verses that speak of the love of the family as a whole
+const LOVE = ["الفت ہو جسے اسے ولی کہتے ہیں", "ایسوں کو سعید ازلی کہتے ہیں", "اس بزم میں دھوپ اٹھا کے آتے ہیں جو لوگ", "ہنس کر طوبیٰ لکم علی کہتے ہیں"];
+const GRACE = ["جس پر کہ نظر لطف کی شبیر کریں", "ادنیٰ اعلیٰ سب اس کی توقیر کریں", "جس سنگ کو چاہیں وہ بنا دیں پارس", "جس خاک کو چاہیں ابھی اکسیر کریں"];
+const TEARS = ["اختر سے بھی آبرو میں بہتر ہے یہ اشک", "اللہ ہے مشتری وہ گوہر ہیں یہ اشک", "آنکھوں سے لگا کے ان کو کہتے ہیں ملک", "گوہر نہیں نور چشم کوثر ہیں یہ اشک"];
+const SORROW = ["شبیر کا غم یہ جس کے دل پر ہوگا", "آنسو جو گرے گا شکل گوہر ہوگا", "پوچھے گا خدا جب ایسے در کی قیمت", "تب حشر میں جوہری پیمبر ہوگا"];
 
 export const BIOGRAPHIES: Record<string, Biography> = {
   "hamd-dua": {
-    manqabat: "All praise to Allah, who blessed our hearts with love for His Prophet ﵌ and his family!\n\nRead these words with a smile. Every Alhamdulillah brings more of His gifts, and His mercy is wider than all our needs.",
-    noha: "Ya Allah, we come with wet eyes and empty hands. There is no one else to hear us.\n\nFor the sake of the thirsty of Karbala, forgive us, heal our broken hearts and do not turn us away.",
+    intro: "ہر تعریف اللہ کے لیے ہے، جس نے ہمیں پیدا کیا اور ہمارے دلوں میں اپنے رسول ﵌ اور ان کے اہلِ بیت ﵈ کی محبت رکھی۔ دعا بندے اور رب کے درمیان سب سے قریب راستہ ہے۔ اہلِ بیت ﵈ نے ہمیں سکھایا کہ اللہ سے کیسے مانگا جائے: عاجزی کے ساتھ، امید کے ساتھ، اور محمد و آلِ محمد پر درود کے ساتھ۔ آئیے، خالی ہاتھ اور بھرا ہوا دل لے کر اس کے دروازے پر حاضر ہوں۔",
+    verse: ["اے خالق ذوالفضل و کرم رحمت کر", "اے دافع ہر رنج و الم رحمت کر", "سبقت ہے سدا غضب پہ رحمت کو تری", "اپنی تجھے رحمت کی قسم رحمت کر"],
+    sections: [
+      part("دعا کی اہمیت", "قرآن میں اللہ فرماتا ہے: ”مجھے پکارو، میں تمہاری دعا قبول کروں گا۔“ (سورۂ غافر، آیت ۶۰)۔ دعا صرف مانگنے کا نام نہیں، یہ اپنے رب کو پہچاننے اور اس سے باتیں کرنے کا نام ہے۔"),
+      part("اہلِ بیت ﵈ کی سکھائی ہوئی دعائیں", "دعائے کمیل امام علی ﵇ نے اپنے صحابی کمیل بن زیاد کو سکھائی۔ دعائے عرفہ میں امام حسین ﵇ کی محبتِ الٰہی جھلکتی ہے۔ صحیفۂ سجادیہ امام زین العابدین ﵇ کی دعاؤں کا خزانہ ہے۔"),
+      part(BOND, "جب ہم دعا سے پہلے اور بعد میں درود پڑھتے ہیں تو امید بڑھ جاتی ہے۔ روز تھوڑی دیر اپنے رب کے سامنے بیٹھیے، اپنے لیے بھی مانگیے، دوسروں کے لیے بھی، اور امامِ زمانہ ﵇ کے ظہور کے لیے بھی۔"),
+    ],
   },
   "prophet-muhammad": {
-    facts: [born("17 Rabi al-Awwal", "Year of the Elephant, Makkah"), passed("28 Safar, 11 AH", "In Madinah, aged 63"), rests("Madinah", "Under the Green Dome")],
-    manqabat: "Mubarak! On 17 Rabi al-Awwal the whole world received its mercy. Idols fell, and light filled Makkah.\n\nHis smile was gentle, his word was true and his heart had room for everyone. How blessed we are to be his followers and to love his family! Say it with joy: Allahumma salli ala Muhammad wa Aali Muhammad.",
-    noha: "Imagine Fatima ﵍ at his bedside, watching her father’s eyes close. The voice that called her “mother of her father” fell silent.\n\nHe had asked us to care for his family. Instead her door was burnt, Ali ﵇ was left alone, and his grandsons were poisoned and slain. O Messenger of Allah, forgive us, we weep with your daughter.",
+    intro: "حضرت محمد مصطفیٰ ﵌ اللہ کے آخری نبی اور تمام جہانوں کے لیے رحمت ہیں۔ آپ نے اندھیروں میں ڈوبی ہوئی دنیا کو توحید، انصاف اور محبت کی روشنی دی۔ دشمن بھی آپ کو صادق اور امین کہتے تھے۔ آپ یتیموں کے سہارا تھے، غریبوں کے ساتھ بیٹھتے تھے اور ستانے والوں کو معاف کر دیتے تھے۔ جاتے ہوئے امت کو دو قیمتی چیزیں سونپ گئے: اللہ کی کتاب اور اپنے اہلِ بیت ﵈۔",
+    verse: ["اصحاب نے پوچھا جو نبی کو دیکھا", "معراج میں حضرت نے کسی کو دیکھا", "کہنے لگے مسکرا کے محبوب خدا", "واللہ جہاں دیکھا علی کو دیکھا"],
+    facts: [born("۱۷ ربیع الاول، عام الفیل، مکہ"), passed("۲۸ صفر ۱۱ ہجری، عمر ۶۳ سال"), rests("مدینہ منورہ")],
+    sections: [
+      part(LIFE, "والد کا سایہ پیدائش سے پہلے اٹھ گیا اور بچپن میں والدہ بھی رخصت ہو گئیں۔ دادا حضرت عبدالمطلب اور پھر چچا حضرت ابو طالب ﵇ نے آپ کی پرورش کی۔ چالیس برس کی عمر میں اعلانِ نبوت کا حکم ملا۔ تیرہ برس مکہ میں سختیاں سہیں، پھر مدینہ ہجرت فرمائی اور وہاں ایسا معاشرہ بنایا جس کی بنیاد بھائی چارے پر تھی۔"),
+      part(QUALITIES, "قرآن نے گواہی دی: ”بے شک آپ اخلاق کے بلند ترین درجے پر ہیں۔“ (سورۂ قلم، آیت ۴)۔ فتحِ مکہ کے دن، جب بدلہ لینے کی پوری طاقت تھی، آپ نے عام معافی کا اعلان فرمایا۔"),
+      part("اہلِ بیت ﵈ سے محبت", "آپ ﵌ اپنی بیٹی حضرت فاطمہ ﵍ کے احترام میں کھڑے ہو جاتے تھے، حسن و حسین ﵉ کو کندھوں پر بٹھاتے تھے، اور غدیرِ خم میں فرمایا: ”جس کا میں مولا ہوں، اس کے علی مولا ہیں۔“"),
+      part(BOND, "حضور ﵌ سے محبت ایمان کی جان ہے۔ اس محبت کا حق یہ ہے کہ ہم سچ بولیں، امانت ادا کریں، اور ان کے گھرانے سے وفا کریں۔ اللّٰھم صل علیٰ محمد و آلِ محمد۔"),
+    ],
   },
   "abu-talib": {
-    facts: [born("35 years before", "The Year of the Elephant, Makkah"), passed("26 Rajab, 4 BH", "Year 10 of the mission"), rests("Makkah", "Al-Hajun Cemetery")],
-    manqabat: "What a blessed house! Here the young Muhammad ﵌ found love, and here Ali ﵇ was raised by a noble father.\n\nAbu Talib proudly read the marriage sermon of the Prophet ﵌ and Lady Khadija ﵍, and sang his nephew’s praise in poetry. His love lights the way for us. Salam to the guardian of Islam, the proud father of Haider!",
-    noha: "Who will protect Muhammad ﵌ now? The old guardian is closing his tired eyes.\n\nHe went hungry in the valley and stayed awake at night so that one orphan could sleep safely. When he left, the Prophet ﵌ wept, and stones and insults found him again. O faithful uncle, your absence broke the heart of the Messenger.",
+    intro: "حضرت ابو طالب ﵇ رسولِ خدا ﵌ کے چچا اور امیر المومنین امام علی ﵇ کے والد ہیں۔ جب ننھے محمد ﵌ آٹھ برس کے تھے تو آپ نے انہیں اپنے گھر لیا اور اپنی اولاد سے بڑھ کر چاہا۔ اعلانِ نبوت کے بعد پورا قریش دشمن ہو گیا، مگر آپ ڈھال بن کر کھڑے رہے۔ شیعہ عقیدہ ہے کہ آپ صاحبِ ایمان تھے۔ اسلام کی ابتدا آپ کی وفا کی احسان مند ہے۔",
+    verse: LOVE,
+    facts: [born("عام الفیل سے ۳۵ سال پہلے، مکہ"), passed("۲۶ رجب، دسواں سالِ بعثت"), rests("مکہ، قبرستانِ حجون")],
+    sections: [
+      part(LIFE, "آپ قریش کے معزز سردار تھے۔ سفر میں بھی بھتیجے کو ساتھ رکھتے تھے۔ رسولِ خدا ﵌ اور حضرت خدیجہ ﵍ کے نکاح کا خطبہ آپ ہی نے پڑھا۔ جب قریش نے دباؤ ڈالا کہ محمد ﵌ کو ان کے حوالے کر دیں تو آپ نے صاف انکار کر دیا۔"),
+      part("شعبِ ابی طالب", "قریش نے بنی ہاشم کا بائیکاٹ کر دیا اور وہ تقریباً تین سال ایک گھاٹی میں بھوک اور تنگی میں رہے۔ راتوں کو حضرت ابو طالب ﵇ رسولِ خدا ﵌ کا بستر بدل دیتے اور ان کی جگہ اپنے بیٹے کو سلا دیتے، تاکہ دشمن حملہ کرے تو پیغمبر محفوظ رہیں۔"),
+      part("غم کا سال", "آپ کی وفات اور حضرت خدیجہ ﵍ کی رحلت ایک ہی سال میں ہوئی۔ رسولِ خدا ﵌ نے اس سال کو ”عام الحزن“ یعنی غم کا سال کہا۔"),
+      part(BOND, "حضرت ابو طالب ﵇ ہمیں سکھاتے ہیں کہ محبت صرف زبان سے نہیں ہوتی، مشکل وقت میں ساتھ کھڑے رہنے سے ہوتی ہے۔ سلام ہو محافظِ رسالت پر۔"),
+    ],
   },
   "imam-ali": {
-    facts: [born("13 Rajab, 23 BH", "Inside the Kaaba"), martyred("21 Ramadan, 40 AH", "Struck while praying in Kufa"), rests("Najaf, Iraq", "Imam Ali Shrine")],
-    manqabat: "Mubarak! The wall of the Kaaba opened, and Fatima bint Asad ﵍ came out holding Ali ﵇. No one else was born in the House of Allah!\n\nHis first sight was the face of the Prophet ﵌. At Ghadir the whole caravan heard that he is our master. How lucky is the heart that loves him! Nade Ali, and every worry melts. Haider, Haider, Ya Ali!",
-    noha: "Hasan and Hussain ﵉ carry their father home, his white beard red with blood. Zainab ﵍ sees him and her heart sinks.\n\nThat night he asked them to feed the man who struck him. Then he was gone. A blind old man sat hungry and asked, “Where is my friend?” Only then did he learn it was Ali ﵇. Weep, for the orphans are orphans again.",
+    intro: "امیر المومنین امام علی ﵇ پہلے امام، رسولِ خدا ﵌ کے بھائی، داماد اور وصی ہیں۔ آپ کی ولادت خانۂ کعبہ کے اندر ہوئی اور شہادت مسجدِ کوفہ میں۔ بچپن رسول ﵌ کی گود میں گزرا اور مردوں میں سب سے پہلے آپ نے اسلام کی تصدیق کی۔ میدان میں شیرِ خدا، محراب میں سب سے بڑے عابد، اور خلافت میں یتیموں کے باپ۔ علم، عدل اور شجاعت کا نام علی ہے۔",
+    verse: ["قطرے ہیں یہ سب جس کے وہ دریا ہے علی", "پنہاں ہے کبھی تو گاہ پیدا ہے علی", "ہوتا ہے گماں خدا کا جس پر ہر بار", "اللہ اللہ ایسا بندہ ہے علی"],
+    facts: [born("۱۳ رجب، ہجرت سے ۲۳ سال پہلے، خانۂ کعبہ"), martyred("۲۱ رمضان ۴۰ ہجری"), rests("نجف اشرف، عراق")],
+    sections: [
+      part(LIFE, "ہجرت کی رات آپ رسولِ خدا ﵌ کے بستر پر سوئے تاکہ ان کی جان بچ جائے۔ بدر، احد، خندق اور خیبر میں اسلام کی سربلندی آپ کی تلوار کی مرہونِ منت ہے۔ غدیرِ خم میں ہزاروں حاجیوں کے سامنے رسول ﵌ نے آپ کا ہاتھ بلند کر کے فرمایا: ”من کنت مولاہ فھذا علی مولاہ“۔"),
+      part(QUALITIES, "حاکم ہو کر بھی جو کی خشک روٹی کھاتے اور پیوند لگے کپڑے پہنتے۔ رات کو پیٹھ پر آٹا اٹھا کر یتیموں اور بیواؤں کے گھر پہنچاتے۔ آپ کے خطبات، خطوط اور اقوال نہج البلاغہ میں جمع ہیں۔"),
+      part("شہادت", "۱۹ رمضان کو نمازِ فجر کے سجدے میں ابنِ ملجم نے زہر بھری تلوار سے وار کیا۔ آپ کی زبان پر تھا: ”ربِ کعبہ کی قسم، میں کامیاب ہو گیا۔“ زخمی حالت میں بھی قاتل کے ساتھ انصاف کی وصیت فرمائی۔ ۲۱ رمضان کو شہادت پائی۔"),
+      part(BOND, "علی ﵇ کی محبت دل کا چراغ ہے۔ اس چراغ کی روشنی ہمارے کردار میں نظر آنی چاہیے: نماز کی پابندی، کمزور کی مدد اور ظلم سے نفرت۔ یا علی مدد!"),
+    ],
   },
   "bibi-fatima": {
-    facts: [born("20 Jamadi al-Thani", "8 BH, Makkah"), martyred("3 Jamadi al-Thani, 11 AH", "Madinah, at about 18"), rests("Madinah", "Her grave is still hidden")],
-    manqabat: "Mubarak! On 20 Jamadi al-Thani heaven’s gift came to the house of the Prophet ﵌, and he smiled with joy. She is al-Kawthar, the abundant good.\n\nHe stood to welcome her and seated her in his place. From her came all the Imams after Ali ﵇. Call her with love and your home fills with blessing. Salam upon Zahra, the radiant!",
-    noha: "A daughter of eighteen walks holding the wall. She hides her wound from Ali ﵇ so that he will not suffer more.\n\nAt night her little children cling to her shroud and will not let go. Ali ﵇ lowers her into the earth in secret and tells the Prophet ﵌ that his trust has been returned, broken. O Mother, where is your grave? Where shall we cry?",
+    intro: "حضرت فاطمہ زہرا ﵍ رسولِ خدا ﵌ کی لختِ جگر، امام علی ﵇ کی شریکِ حیات اور حسن، حسین، زینب اور ام کلثوم ﵈ کی والدہ ہیں۔ آپ تمام عورتوں کی سردار ہیں۔ رسول ﵌ نے فرمایا: ”فاطمہ میرا ٹکڑا ہے۔“ آپ نے سادگی میں زندگی گزاری، خود بھوکی رہ کر سائل کو کھلایا اور حق کی خاطر آواز اٹھائی۔ مختصر سی عمر، مگر قیامت تک کے لیے نمونہ۔",
+    verse: TEARS,
+    facts: [born("۲۰ جمادی الثانی، پانچواں سالِ بعثت، مکہ"), martyred("۳ جمادی الثانی ۱۱ ہجری"), rests("مدینہ، قبرِ مبارک پوشیدہ ہے")],
+    sections: [
+      part(LIFE, "بچپن ہی سے آپ نے اپنے بابا کی تکلیفیں دیکھیں اور ان کے زخم دھوئے، اسی لیے آپ کو ”ام ابیہا“ یعنی اپنے بابا کی ماں کہا گیا۔ امام علی ﵇ کے گھر میں خود چکی پیسی، پانی بھرا اور بچوں کی بہترین تربیت کی۔"),
+      part(QUALITIES, "رات بھر عبادت میں کھڑی رہتیں اور پہلے پڑوسیوں کے لیے دعا کرتیں۔ تین دن روزے رکھ کر اپنا افطار مسکین، یتیم اور قیدی کو دے دیا، اور اس ایثار کی گواہی سورۂ دہر میں آئی۔ تسبیحِ فاطمہ آج بھی ہر نماز کے بعد پڑھی جاتی ہے۔"),
+      part("مصائب اور شہادت", "رسولِ خدا ﵌ کے بعد آپ پر مصیبتیں ٹوٹ پڑیں۔ فدک کے حق کے لیے دربار میں بے مثال خطبہ دیا۔ شیعہ روایات کے مطابق دروازے پر ہونے والے ظلم سے زخمی ہوئیں اور اسی حال میں شہادت پائی۔ وصیت کے مطابق رات کی تاریکی میں دفن کی گئیں۔"),
+      part(BOND, "بی بی ﵍ کی محبت ہمیں حیا، صبر اور حق گوئی سکھاتی ہے۔ ان کی مظلومیت پر بہنے والا ہر آنسو ان کے بابا کی خدمت میں پرسہ ہے۔"),
+    ],
   },
   "imam-hasan": {
-    facts: [born("15 Ramadan, 3 AH", "Madinah"), martyred("28 Safar, 50 AH", "Poisoned in Madinah"), rests("Jannat al-Baqi", "Madinah")],
-    manqabat: "Mubarak! In the blessed month of Ramadan the first grandson arrived. The Prophet ﵌ gave the call to prayer in his ear and named him Hasan, the beautiful.\n\nThe most generous of hosts, he never sent a beggar away, and gave before being asked. Come to Karim-e-Ahlul Bayt with open hands and a happy heart. His door is always open!",
-    noha: "Alone even in his own home. The water that should cool him carried poison.\n\nHussain ﵇ held his brother and wept, and Hasan ﵇ said, “There is no day like your day, O Abu Abdillah.” Then arrows struck his coffin, and his brothers drew them out one by one. No dome, no lamp, only dust in Baqi. Salam upon the lonely Imam.",
+    intro: "امام حسن مجتبیٰ ﵇ دوسرے امام اور رسولِ خدا ﵌ کے بڑے نواسے ہیں۔ صورت اور سیرت میں اپنے نانا سے بہت مشابہ تھے۔ سخاوت ایسی کہ ”کریمِ اہلِ بیت“ کہلائے، کوئی سائل آپ کے در سے خالی نہ لوٹتا۔ حلم ایسا کہ برا کہنے والا بھی دوست بن جاتا۔ آپ نے مسلمانوں کا خون بچانے اور دین کی حفاظت کے لیے صلح کی۔ یہ صلح بھی ایک عظیم جہاد تھی۔",
+    verse: ["نانا بغیر دونوں نواسوں کو تھا نہ چین", "بڑھ جاتے تھے حسن کبھی آگے کبھی حسین"],
+    facts: [born("۱۵ رمضان ۳ ہجری، مدینہ"), martyred("۲۸ صفر ۵۰ ہجری"), rests("جنت البقیع، مدینہ")],
+    sections: [
+      part(LIFE, "رسولِ خدا ﵌ نے آپ کا نام حسن رکھا اور فرمایا کہ حسن و حسین جوانانِ جنت کے سردار ہیں۔ امام علی ﵇ کی شہادت کے بعد آپ نے امت کی رہبری سنبھالی۔ جب اپنے لشکر کے بہت سے لوگ ساتھ چھوڑ گئے تو آپ نے شرطوں کے ساتھ معاویہ سے صلح کی، تاکہ دین اور سچے مومن محفوظ رہیں۔"),
+      part(QUALITIES, "کئی بار پیدل حج کیا۔ دو مرتبہ اپنا سارا مال اللہ کی راہ میں دے دیا۔ ایک شخص نے آپ کو سخت باتیں کہیں تو آپ نے مسکرا کر اسے مہمان بنایا، اور وہ آپ کا چاہنے والا بن کر اٹھا۔"),
+      part("شہادت", "معاویہ کی سازش سے آپ کو زہر دیا گیا۔ آپ کے جنازے پر تیر برسائے گئے اور نانا کے پہلو میں دفن نہ ہونے دیا گیا۔ امام حسین ﵇ نے اپنے بھائی کو بقیع میں سپردِ خاک کیا۔"),
+      part(BOND, "امام حسن ﵇ سے محبت کا تقاضا ہے کہ ہمارا دستر خوان کھلا ہو، غصہ قابو میں ہو اور ہاتھ دینے والا ہو۔"),
+    ],
   },
   "imam-hussain": {
-    facts: [born("3 Shaban, 4 AH", "Madinah"), martyred("10 Muharram, 61 AH", "Karbala"), rests("Karbala, Iraq", "Imam Hussain Shrine")],
-    manqabat: "Mubarak! On 3 Shaban the angels came down to greet the Prophet ﵌. It is told that the fallen angel Fitrus touched the cradle and received his wings again.\n\nIf Hussain ﵇ can give wings to an angel, what will he not give to those who love him? His name sweetens the tongue and lifts the head. We are free because of him. Labbaik ya Hussain!",
-    noha: "Close your eyes and see him. Three days thirsty, bending from grief, he looks right and left, and no friend remains. “Is there anyone to help me?”\n\nHis little girl holds the reins of his horse. His sister kisses his neck for their mother. Then from the hill she watches the dagger. The horse returns with an empty saddle. Ya Hussain! Ya Hussain!",
+    intro: "امام حسین ﵇ تیسرے امام اور رسولِ خدا ﵌ کے پیارے نواسے ہیں، جن کے لیے فرمایا گیا: ”حسین مجھ سے ہے اور میں حسین سے ہوں۔“ جب یزید نے بیعت مانگی تو آپ نے سر دے دیا مگر باطل کے آگے جھکایا نہیں۔ کربلا میں تین دن کی پیاس، بہتر وفادار ساتھی، اور اپنا سارا گھر اللہ کی راہ میں قربان کر دیا۔ آج بھی ہر مظلوم دل کی امید حسین ہیں۔",
+    verse: ["اے مومنو فاطمہؑ کا پیارا شبیر", "کل جائے گا بھوکا پیاسا مارا شبیر", "ہو جائیں گے سب تعزیہ خانے سنسان", "آج اور ہے مہمان تمہارا شبیر"],
+    facts: [born("۳ شعبان ۴ ہجری، مدینہ"), martyred("۱۰ محرم ۶۱ ہجری، کربلا"), rests("کربلائے معلیٰ، عراق")],
+    sections: [
+      part(LIFE, "آپ نے رسول ﵌ کی گود، علی ﵇ کے علم اور فاطمہ ﵍ کی تربیت میں پرورش پائی۔ بھائی امام حسن ﵇ کے بعد امامت سنبھالی۔ یزید حکومت پر بیٹھا تو آپ نے فرمایا کہ مجھ جیسا اس جیسے کی بیعت نہیں کر سکتا۔"),
+      part("قیام کا مقصد", "آپ نے صاف فرمایا کہ میں فساد یا حکومت کی خاطر نہیں نکلا، بلکہ اپنے نانا کی امت کی اصلاح کے لیے، نیکی کا حکم دینے اور برائی سے روکنے کے لیے نکلا ہوں۔"),
+      part("عاشورا", "دس محرم کو ایک ایک کر کے ساتھی، بھائی، بھتیجے اور بیٹے شہید ہوئے۔ چھ ماہ کا بچہ بھی تیر کا نشانہ بنا۔ شور و غل میں بھی آپ نے نماز قائم کی۔ آخر میں سجدے کی حالت میں شہید کیے گئے، اور خیمے جلا دیے گئے۔"),
+      part(BOND, "حسین ﵇ پر رونا دل کو زندہ کرتا ہے۔ مگر ان کی محبت صرف آنسو نہیں، یہ سچ پر ڈٹنے، ظلم کے خلاف کھڑے ہونے اور نماز کو تھامے رکھنے کا عہد ہے۔ لبیک یا حسین!"),
+    ],
   },
   "bibi-zainab": {
-    facts: [born("5 Jamadi al-Awwal", "5 AH, Madinah"), passed("15 Rajab, 62 AH", "About a year and a half after Karbala"), rests("Damascus, Syria", "Sayyida Zainab Shrine")],
-    manqabat: "Mubarak! A daughter was born to Ali and Fatima ﵉, and the Prophet ﵌ named her Zainab, the beauty of her father.\n\nShe grew with her mother’s grace and her father’s speech. Wise teacher, proud sister, flag of truth: every daughter can look to her and stand tall. Blessed are they who serve the lady who kept Karbala alive!",
-    noha: "The sister who never walked without her brothers beside her now walks among strangers with tied hands.\n\nShe passes the place where Hussain ﵇ lies without a shroud and cries, “O Muhammad! This is your Hussain on the plain.” At night she counts the children and one is always crying. Who will wipe the tears of Zainab ﵍? Let ours fall for her.",
+    intro: "حضرت زینب ﵍ امام علی ﵇ اور حضرت فاطمہ ﵍ کی بیٹی اور امام حسین ﵇ کی وفادار بہن ہیں۔ علم میں اپنی ماں اور خطابت میں اپنے بابا کی تصویر تھیں۔ کربلا میں بھائی، بیٹے اور بھتیجے قربان ہوتے دیکھے، پھر بھی صبر کا دامن نہ چھوڑا۔ قید میں رہ کر کوفہ اور شام کے درباروں میں ایسے خطبے دیے کہ ظالم کی جیت ہار میں بدل گئی۔ کربلا کا پیغام زینب ﵍ نے زندہ رکھا۔",
+    verse: ["رو کے فرماتی ہیں کس گوشے میں جائے زینبؔ", "ہاتھ کھل جائیں تو منہ اپنا چھپائے زینبؔ"],
+    facts: [born("۵ جمادی الاول ۵ ہجری، مدینہ"), passed("۱۵ رجب ۶۲ ہجری"), rests("دمشق، شام")],
+    sections: [
+      part(LIFE, "آپ کا عقد اپنے چچا زاد حضرت عبداللہ بن جعفر سے ہوا۔ مدینہ اور کوفہ میں خواتین کو قرآن کی تفسیر سکھاتی تھیں۔ امام حسین ﵇ کے سفر میں اپنے بیٹوں عون و محمد کے ساتھ شریک ہوئیں اور دونوں کو بھائی پر قربان کر دیا۔"),
+      part("کربلا کے بعد", "عاشور کی شام جلتے خیموں میں آپ نے بیمار امام زین العابدین ﵇ کی جان بچائی اور یتیم بچوں کو سمیٹا۔ ابنِ زیاد نے طنز کیا تو فرمایا: ”میں نے خوبصورتی کے سوا کچھ نہیں دیکھا۔“ یزید کے دربار میں فرمایا کہ تو ہمارا ذکر کبھی مٹا نہیں سکتا۔"),
+      part(BOND, "بی بی زینب ﵍ ہر بیٹی اور ہر بہن کے لیے حوصلے کا نام ہیں۔ آج جو مجلسِ عزا برپا ہوتی ہے، وہ انہی کی قائم کی ہوئی رسمِ وفا ہے۔"),
+    ],
   },
   "hazrat-abbas": {
-    facts: [born("4 Shaban, 26 AH", "Madinah"), martyred("10 Muharram, 61 AH", "Beside the Euphrates"), rests("Karbala, Iraq", "Al-Abbas Shrine")],
-    manqabat: "Mubarak! On 4 Shaban Ali ﵇ took his new son in his arms and kissed those strong little hands. The Moon of Bani Hashim had risen!\n\nA lion, son of the Lion of Allah, the pride of Umm al-Banin, the standard of loyalty that never bends. Raise his flag with joy. Whoever knocks at Bab al-Hawaij goes home smiling!",
-    noha: "The children hold their empty cups and watch the flag. It moves toward the river. “Uncle is bringing water!”\n\nThen the flag sways. Then it falls. He asks Hussain ﵇ not to take him to the tents, because he cannot face Sakina ﵍ without water. O Abbas, the children no longer want water. They only want you.",
+    intro: "حضرت عباس علمدار ﵇ امام علی ﵇ کے بیٹے اور حضرت ام البنین کے لختِ جگر ہیں۔ حسن ایسا کہ ”قمرِ بنی ہاشم“ کہلائے، اور وفا ایسی کہ وفا کا دوسرا نام عباس ہو گیا۔ کربلا میں لشکرِ حسینی کے علمدار اور بچوں کے سقا تھے۔ امان نامہ ٹھکرا دیا، دریا پر پہنچ کر خود پانی نہ پیا، اور مشک بچانے کی کوشش میں دونوں بازو کٹوا دیے۔",
+    verse: ["ظاہر وہی الفت کے اثر ہیں اب تک", "قربان شہہ جن و بشر ہیں اب تک", "ہوتے ہیں علم آگے جب اٹھتی ہے ضریح", "عباس علی سینہ سپر ہیں اب تک"],
+    facts: [born("۴ شعبان ۲۶ ہجری، مدینہ"), martyred("۱۰ محرم ۶۱ ہجری، کنارِ فرات"), rests("کربلائے معلیٰ، عراق")],
+    sections: [
+      part(LIFE, "آپ نے اپنے بابا سے شجاعت سیکھی۔ ہمیشہ امام حسین ﵇ کو بھائی سے بڑھ کر اپنا آقا و امام سمجھا۔ شمر امان نامہ لایا تو آپ نے جواب دیا کہ ہمیں امان ہو اور رسول کے نواسے کو امان نہ ہو؟ ایسی امان پر لعنت۔"),
+      part("سقائے سکینہ", "پیاسے بچوں کے لیے فرات پر گئے۔ چلو میں پانی اٹھایا، پھر امام کی پیاس یاد کر کے پھینک دیا۔ واپسی پر دشمنوں نے گھیر لیا۔ بازو کٹے، مشک میں تیر لگا، اور آپ گھوڑے سے زمین پر آئے۔ امام حسین ﵇ نے فرمایا کہ اب میری کمر ٹوٹ گئی۔"),
+      part(BOND, "مومنین آپ کو ”باب الحوائج“ کہتے ہیں۔ آپ کا علم ہمیں یاد دلاتا ہے کہ وعدہ نبھانا، امام کی اطاعت کرنا اور دوسروں کی پیاس کو اپنی پیاس سے مقدم رکھنا ہی وفا ہے۔"),
+    ],
   },
   "ali-akbar": {
-    facts: [born("11 Shaban, 33 AH", "Madinah"), martyred("10 Muharram, 61 AH", "Karbala"), rests("Karbala, Iraq", "At his father’s feet")],
-    manqabat: "Mubarak! On 11 Shaban the face of the Prophet ﵌ seemed to shine again in the house of Hussain ﵇.\n\nHandsome, brave and sweet of voice, he fed travellers and lit a fire at night to guide guests to his door. This day is the joy of every young heart. O youth, follow Akbar and walk proudly on the truth!",
-    noha: "A mother combs her son’s hair for the last time. She dreamed of the day he would be a groom.\n\nFrom the field comes a cry, “Father, my salam to you!” Hussain ﵇ falls, rises, and falls again on the way. An old man cannot lift his young son, and calls the children of Hashim to carry him. May no father see such a day.",
+    intro: "حضرت علی اکبر ﵇ امام حسین ﵇ کے جوان بیٹے ہیں۔ ان کی والدہ کا نام حضرت لیلیٰ تھا۔ صورت، سیرت اور گفتگو میں رسولِ خدا ﵌ سے ایسے مشابہ تھے کہ جب نانا کی زیارت کا شوق ہوتا تو لوگ علی اکبر کو دیکھ لیتے۔ کربلا میں بنی ہاشم میں سب سے پہلے میدان میں گئے۔ حق پر ہوں تو موت کی پروا نہیں، یہ ان کا ایمان تھا۔",
+    verse: ["اکبر نے جو گھر موت کا آباد کیا", "صغرا کو دم نزع بہت یاد کیا", "لاشے پہ کمر پکڑ کے کہتے تھے حسین", "تم نے علی اکبر ہمیں برباد کیا"],
+    facts: [born("۱۱ شعبان ۳۳ ہجری، مدینہ"), martyred("۱۰ محرم ۶۱ ہجری، کربلا"), rests("کربلا، اپنے بابا کے قدموں میں")],
+    sections: [
+      part("ایمان کی پختگی", "کربلا کے راستے میں امام حسین ﵇ نے ”انا للہ“ پڑھا تو علی اکبر ﵇ نے پوچھا: بابا! کیا ہم حق پر نہیں؟ امام نے فرمایا: ہم حق پر ہیں۔ عرض کیا: پھر ہمیں موت کی کوئی پروا نہیں۔"),
+      part("میدانِ کربلا", "جب رخصت ہوئے تو امام ﵇ نے آسمان کی طرف دیکھ کر گواہی دی کہ اب وہ جوان جا رہا ہے جو تیرے رسول سے سب سے زیادہ مشابہ ہے۔ آپ نے پیاس کی حالت میں بہادری سے جنگ کی۔ سینے پر برچھی کھا کر گرے اور بابا کو آخری سلام دیا۔"),
+      part(BOND, "علی اکبر ﵇ ہر نوجوان کے لیے مثال ہیں: اچھا اخلاق، والدین کا ادب، اذان اور نماز سے محبت، اور حق کے لیے جوانی قربان کرنے کا حوصلہ۔"),
+    ],
   },
   "hazrat-qasim": {
-    facts: [born("Madinah", "Exact date not recorded"), martyred("10 Muharram, 61 AH", "Before coming of age"), rests("Karbala, Iraq", "With the martyrs")],
-    manqabat: "Mubarak to the house of Hasan ﵇ on this bright flower! He carried his father’s smile into the home of his uncle.\n\nSweet as his own words, brave beyond his years, loved by all who saw him. His faith fills us with pride and hope. May our children grow with the heart of Qasim!",
-    noha: "The strap of his sandal breaks, and the little boy bends to tie it in the middle of swords.\n\n“O uncle!” Hussain ﵇ runs, but the horses have already passed. A mother waits at the curtain of the tent for her son to walk back. He returns in his uncle’s arms. Where are the wedding songs, O mother of Qasim?",
+    intro: "حضرت قاسم ﵇ امام حسن ﵇ کے کم سن فرزند ہیں، جو اپنے چچا امام حسین ﵇ کے سائے میں پلے۔ ابھی بلوغت کو بھی نہ پہنچے تھے کہ کربلا کا امتحان آ گیا۔ چچا نے پوچھا کہ موت کو کیسا سمجھتے ہو؟ عرض کیا: ”شہد سے زیادہ میٹھی۔“ ننھی سی جان، مگر ایمان پہاڑ جیسا۔ بابا کی نشانی نے چچا پر اپنی جان نثار کر دی۔",
+    verse: ["قاسم سا گلبدن علی اکبر سا خوش جمال", "اک جا عقیل و مسلم و جعفر کے نونہال"],
+    facts: [born("مدینہ"), martyred("۱۰ محرم ۶۱ ہجری، کربلا"), rests("کربلا، شہداء کے ساتھ")],
+    sections: [
+      part("اجازتِ جہاد", "امام حسین ﵇ اپنے بھائی کی نشانی کو میدان میں بھیجنے پر آمادہ نہ تھے۔ قاسم ﵇ چچا کے ہاتھ پاؤں چومتے رہے، یہاں تک کہ اجازت مل گئی۔"),
+      part("میدانِ کربلا", "نہ قد کے مطابق زرہ تھی نہ خود۔ لڑتے ہوئے جوتے کا تسمہ ٹوٹ گیا تو جھک کر باندھنے لگے، اسی وقت ظالم نے وار کیا۔ آپ نے پکارا: ”چچا جان!“ امام ﵇ دوڑ کر پہنچے، مگر گھوڑوں کی ٹاپوں نے ننھے جسم کو پامال کر دیا تھا۔"),
+      part(BOND, "حضرت قاسم ﵇ ہمیں سکھاتے ہیں کہ دین کی محبت عمر نہیں دیکھتی۔ اپنے بچوں کو ان کی کہانی سنائیے، تاکہ ان کے دلوں میں بھی یہی شوق جاگے۔"),
+    ],
   },
   "ali-asghar": {
-    facts: [born("60 AH", "Madinah"), martyred("10 Muharram, 61 AH", "Still a suckling baby"), rests("Karbala, Iraq", "Beside his father")],
-    manqabat: "Mubarak! A little moon came to the arms of Lady Rubab, and Imam Hussain ﵇ filled with joy.\n\nThe smallest of the house is the greatest at giving. Parents tie their hopes to his cradle and return with thanks and sweets. Little Asghar, big in mercy, bless every home that has a child!",
-    noha: "Six months old. His lips are dry, and he can no longer cry.\n\nHis father covers him from the sun and asks only for water. The arrow comes. The baby smiles in his father’s arms and is still. Hussain ﵇ walks toward the tent and turns back, seven times, for how will he tell the mother? O Rubab, rock your empty cradle.",
+    intro: "حضرت علی اصغر ﵇ امام حسین ﵇ اور حضرت رباب کے شیر خوار فرزند ہیں۔ عمر صرف چھ ماہ تھی۔ تین دن سے پانی بند تھا اور ماں کا دودھ خشک ہو چکا تھا۔ امام ﵇ بچے کو ہاتھوں پر لے کر پانی مانگنے گئے، تو جواب میں حرملہ کا تیر آیا۔ یہ سب سے ننھا شہید ہے، مگر اس کی خاموش قربانی نے ظلم کا چہرہ ہمیشہ کے لیے بے نقاب کر دیا۔",
+    verse: ["غفلت میں تیرے کوئی بچہ تلف نہ ہو", "ڈر ہے مجھے کہ گردنِ اصغر ہدف نہ ہو"],
+    facts: [born("۶۰ ہجری، مدینہ"), martyred("۱۰ محرم ۶۱ ہجری، شیر خوارگی میں"), rests("کربلا، اپنے بابا کے پاس")],
+    sections: [
+      part("آخری قربانی", "جب کوئی مددگار نہ رہا تو امام حسین ﵇ نے آواز دی: ”ہے کوئی جو ہماری مدد کرے؟“ پھر اپنے ننھے بچے کو لے کر لشکر کے سامنے آئے اور فرمایا کہ اس معصوم کا تو کوئی قصور نہیں۔"),
+      part("شہادت", "حرملہ کے تیر نے بچے کا گلا چھید دیا۔ امام ﵇ نے خون ہاتھ میں لے کر آسمان کی طرف اچھالا اور فرمایا کہ یہ مصیبت مجھ پر اس لیے آسان ہے کہ اللہ دیکھ رہا ہے۔"),
+      part(BOND, "علی اصغر ﵇ کا نام سن کر ہر ماں باپ کا دل تڑپ اٹھتا ہے۔ ان کی یاد ہمیں دنیا کے ہر مظلوم بچے کے لیے درد رکھنا سکھاتی ہے۔"),
+    ],
   },
   "bibi-sakina": {
-    facts: [born("Madinah", "Daughter of Lady Rubab"), { label: "Captivity", value: "Sham, 61 AH", note: "With the family after Ashura" }, { label: "Remembered in", value: "Damascus, Syria", note: "Where mourners visit" }],
-    manqabat: "Mubarak to Hussain ﵇ and Rubab on their sweet daughter, the coolness of her father’s eyes!\n\nHer name means peace and calm. Her laughter filled the house, and her father’s chest was her favourite bed. Daughters are a mercy from Allah. May every girl be loved as Sakina ﵍ was loved!",
-    noha: "“Where is my father?” A small voice in a dark prison, with no lamp and no pillow.\n\nHer ears are still sore, her feet are still blistered. When the head is brought to her, she wipes the dust from his beard and asks who made her an orphan so young. Then no more sound. Zainab ﵍ buries her there, and leaves Sham without her.",
+    intro: "حضرت سکینہ ﵍ امام حسین ﵇ کی لاڈلی بیٹی ہیں، جن کی والدہ حضرت رباب تھیں۔ مجالس میں آپ کا ذکر بابا کے سینے پر سونے والی بچی اور چچا عباس کی پیاسی بھتیجی کے طور پر ہوتا ہے۔ کربلا میں پیاس سہی، خیمے جلتے دیکھے اور قید کی سختیاں اٹھائیں۔ آپ کی یاد ہر اس دل کو نرم کر دیتی ہے جس نے کبھی کسی بیٹی سے پیار کیا ہو۔",
+    verse: ["چلاتی تھی سکینہ کہ جینے کی میں نہیں", "بابا کو ذبح کرتا ہے کیوں اے عدوئے دیں"],
+    facts: [born("مدینہ، والدہ حضرت رباب"), { label: "اسیری", value: "عاشورا کے بعد، کوفہ و شام" }],
+    sections: [
+      part("کربلا اور اسیری", "امام حسین ﵇ آپ سے اور آپ کی والدہ سے بہت محبت کرتے تھے۔ عاشور کو آخری رخصت کے وقت آپ نے بابا کو روکا، اور بعد میں اہلِ حرم کے ساتھ قید ہو کر کوفہ اور شام گئیں۔"),
+      part("ایک ضروری وضاحت", "مجالس میں معروف ہے کہ شام کے زندان میں امام ﵇ کی ایک کم سن بیٹی نے وفات پائی۔ بہت سی روایات میں اس بچی کا نام رقیہ آیا ہے، اور کئی مورخین لکھتے ہیں کہ حضرت سکینہ کربلا کے بعد برسوں زندہ رہیں۔ تاریخ میں اختلاف ہے، مگر خاندانِ رسول کے بچوں پر ڈھائے گئے ظلم میں کوئی اختلاف نہیں۔"),
+      part(BOND, "ہر بیٹی اللہ کی رحمت ہے۔ سکینہ ﵍ کی یاد ہمیں بیٹیوں سے پیار اور یتیموں کے سر پر ہاتھ رکھنا سکھاتی ہے۔"),
+    ],
   },
   "imam-sajjad": {
-    facts: [born("5 Shaban, 38 AH", "Madinah"), martyred("25 Muharram, 95 AH", "Poisoned in Madinah"), rests("Jannat al-Baqi", "Madinah")],
-    manqabat: "Mubarak! On 5 Shaban the adornment of worshippers was born, and the house of Hussain ﵇ lit up.\n\nHe gave us the sweetest words to speak with Allah. Open Sahifa Sajjadiya and feel your heart become light. His prayers are a gift for every joy and every need. Blessed is the one who whispers them!",
-    noha: "A sick young man wakes to smoke and screams. His father’s body lies on the sand, and he cannot bury him.\n\nHeavy iron cuts his neck. The women are behind him, and stones fall from the rooftops. Asked what was hardest, he said, “Sham! Sham! Sham!” He cried for years until his last breath. Who can bear what Sajjad ﵇ saw?",
+    intro: "امام علی زین العابدین ﵇ چوتھے امام اور امام حسین ﵇ کے فرزند ہیں۔ عبادت ایسی کہ ”زین العابدین“ اور ”سید الساجدین“ کہلائے۔ کربلا میں سخت بیمار تھے، پھر طوق و زنجیر پہن کر کوفہ و شام گئے اور دربار میں حق کا اعلان کیا۔ اس کے بعد دعاؤں کے ذریعے امت کو اللہ سے جوڑا۔ صحیفۂ سجادیہ آپ کا وہ تحفہ ہے جو ہر دل کو رلا بھی دیتا ہے اور سنوار بھی دیتا ہے۔",
+    verse: ["تھے زیست سے اپنی ہاتھ دھوئے سجاد", "شب کو کبھی راحت سے نہ سوئے سجاد", "جب تک جیے ہنستے نہ کسی نے دیکھا", "چالیس برس باپ کو روئے سجاد"],
+    facts: [born("۵ شعبان ۳۸ ہجری، مدینہ"), martyred("۲۵ محرم ۹۵ ہجری، زہر سے"), rests("جنت البقیع، مدینہ")],
+    sections: [
+      part(LIFE, "شام کے دربار میں آپ نے اپنا تعارف کرایا تو لوگ رو پڑے اور یزید کا جھوٹ کھل گیا۔ مدینہ واپس آ کر برسوں اپنے بابا کا غم منایا۔ پانی سامنے آتا تو آنسو بہنے لگتے۔"),
+      part(QUALITIES, "رات کے اندھیرے میں غریبوں کے گھر کھانا پہنچاتے تھے، اور انہیں معلوم بھی نہ ہوتا تھا کہ دینے والا کون ہے۔ آپ کا ”رسالۂ حقوق“ بتاتا ہے کہ اللہ، والدین، پڑوسی اور ہر انسان کا ہم پر کیا حق ہے۔"),
+      part(BOND, "صحیفۂ سجادیہ کی کوئی ایک دعا آج ہی پڑھیے، خاص طور پر والدین کے لیے دعا۔ امام ﵇ سے محبت سجدے کو لمبا اور دل کو نرم کر دیتی ہے۔"),
+    ],
   },
   "imam-baqir": {
-    facts: [born("1 Rajab, 57 AH", "Madinah"), martyred("7 Dhul Hijjah, 114 AH", "Poisoned in Madinah"), rests("Jannat al-Baqi", "Madinah")],
-    manqabat: "Mubarak! The month of Rajab opened with a new light, the one who would open all knowledge.\n\nThe Prophet ﵌ had sent him salam through his companion Jabir, before he was born. What an honour! Love of learning is love of Baqir ﵇. Read, understand and share, and feel his blessing with you.",
-    noha: "A child of four, he stood in the ashes of the tents and felt the thirst of Ashura.\n\nHe walked with the captives and saw his grandmothers without cover. He carried that sight all his life, until poison closed his eyes. No crowd weeps at a shrine for him today, only the wind in Baqi.",
+    intro: "امام محمد باقر ﵇ پانچویں امام ہیں۔ آپ کے والد امام زین العابدین ﵇ اور والدہ امام حسن ﵇ کی بیٹی تھیں، یوں دونوں طرف سے فاطمی ہیں۔ کم سنی میں کربلا کے مصائب دیکھے۔ ”باقر“ کا مطلب ہے علم کو کھول کر بیان کرنے والا۔ رسولِ خدا ﵌ نے اپنے صحابی حضرت جابر کے ذریعے آپ کو پہلے ہی سلام بھیجا تھا۔ آپ نے علم کے دریا بہا دیے۔",
+    verse: GRACE,
+    facts: [born("۱ رجب ۵۷ ہجری، مدینہ"), martyred("۷ ذی الحجہ ۱۱۴ ہجری، زہر سے"), rests("جنت البقیع، مدینہ")],
+    sections: [
+      part(LIFE, "آپ کے دور میں حکومتیں آپسی جھگڑوں میں الجھی تھیں۔ امام ﵇ نے اس موقع کو غنیمت جان کر قرآن، حدیث، فقہ اور عقائد کی تعلیم عام کی۔ ہزاروں احادیث آپ سے روایت ہوئیں اور ایک علمی تحریک کی بنیاد پڑی۔"),
+      part(QUALITIES, "بڑے عالم ہو کر بھی اپنے ہاتھ سے کھیت میں کام کرتے تھے، اور فرماتے تھے کہ حلال روزی کمانا بھی اللہ کی اطاعت ہے۔"),
+      part(BOND, "امام باقر ﵇ سے محبت کا حق یہ ہے کہ ہم دین کو سمجھ کر سیکھیں اور دوسروں تک اچھے انداز میں پہنچائیں۔"),
+    ],
   },
   "imam-sadiq": {
-    facts: [born("17 Rabi al-Awwal", "83 AH, Madinah"), martyred("25 Shawwal, 148 AH", "Poisoned in Madinah"), rests("Jannat al-Baqi", "Madinah")],
-    manqabat: "Mubarak twice! On 17 Rabi al-Awwal, the birthday of the Prophet ﵌, his truthful son was born.\n\nThe great teacher filled the world with light, and we proudly carry his name as Jafaris. Every lesson of prayer, fasting and good manners is his gift. What a blessing to belong to the school of Sadiq ﵇!",
-    noha: "In the dark of night they break into his home. The old teacher is pulled away, with no time to put on his cloak.\n\nFlames rise at his door, and he thinks of the burning tents of Karbala and weeps. Poison takes him from his students. His grave, once honoured, was broken. We cry over the dust of Baqi.",
+    intro: "امام جعفر صادق ﵇ چھٹے امام ہیں۔ سچائی ایسی کہ دوست دشمن سب ”صادق“ کہتے تھے۔ آپ کی درس گاہ میں ہزاروں شاگردوں نے دین اور دنیا کا علم حاصل کیا۔ شیعہ فقہ آپ ہی کی تعلیمات کی روشنی میں مرتب ہوئی، اسی لیے ہم ”جعفری“ کہلاتے ہیں۔ نماز، روزہ، اخلاق اور معاملات کا ہر سبق ہم تک پہنچانے میں آپ کا احسان بے حساب ہے۔",
+    verse: GRACE,
+    facts: [born("۱۷ ربیع الاول ۸۳ ہجری، مدینہ"), martyred("۲۵ شوال ۱۴۸ ہجری، زہر سے"), rests("جنت البقیع، مدینہ")],
+    sections: [
+      part(LIFE, "بنی امیہ کا زوال اور بنی عباس کا آغاز ہو رہا تھا۔ امام ﵇ نے اس وقت علم کی شمع روشن کی۔ دین، کلام، طب اور فطرت کے علوم پر گفتگو ہوتی تھی۔ دوسرے مکاتب کے بڑے علماء نے بھی آپ سے فیض پایا۔"),
+      part(QUALITIES, "آخری وقت میں خاندان کو جمع کر کے فرمایا: ”ہماری شفاعت اس شخص کو نہیں پہنچے گی جو نماز کو ہلکا سمجھے۔“"),
+      part("شہادت", "عباسی خلیفہ منصور نے آپ کو بار بار ستایا، گھر کو آگ لگوائی، اور آخر زہر دلوا کر شہید کیا۔"),
+      part(BOND, "جعفری ہونے کا مطلب ہے سچ بولنا، امانت لوٹانا اور ایسا اچھا کردار رکھنا کہ لوگ امام ﵇ کو دعا دیں۔"),
+    ],
   },
   "imam-kazim": {
-    facts: [born("7 Safar, 128 AH", "Abwa, near Madinah"), martyred("25 Rajab, 183 AH", "Poisoned in a Baghdad prison"), rests("Kazimayn, Iraq", "Al-Kazimayn Shrine")],
-    manqabat: "Mubarak! On the road at Abwa a blessed child was born, and Imam Sadiq ﵇ shared food with the people in joy.\n\nPatient, gentle and generous, he is Bab al-Hawaij. Bring him your wishes with a hopeful heart. Those who trust him rise with happy faces. Salam upon the lord of forgiveness!",
-    noha: "No sunrise, no sunset. In a narrow cell he did not know day from night, and chains rubbed his legs to the bone.\n\nHis daughter waited in Madinah for a knock at the door. It never came. Four porters carried his body, still in irons, onto the bridge. No son walked beside him in the crowd. Peace be upon the forgotten prisoner.",
+    intro: "امام موسیٰ کاظم ﵇ ساتویں امام ہیں۔ ”کاظم“ اسے کہتے ہیں جو غصہ پی جائے۔ دشمن کی سختیوں پر صبر کرتے اور برائی کا بدلہ بھلائی سے دیتے تھے۔ عباسی حکومت نے آپ کو برسوں قید میں رکھا، مگر قید خانہ بھی آپ کے لیے عبادت خانہ بن گیا۔ حاجت مند آپ کو ”باب الحوائج“ کہہ کر پکارتے ہیں اور آپ کے در سے مایوس نہیں لوٹتے۔",
+    verse: SORROW,
+    facts: [born("۷ صفر ۱۲۸ ہجری، ابواء"), martyred("۲۵ رجب ۱۸۳ ہجری، قید میں زہر سے"), rests("کاظمین، عراق")],
+    sections: [
+      part(LIFE, "والد امام صادق ﵇ کے بعد آپ نے امت کی رہنمائی کی۔ سخت نگرانی کے باوجود اپنے نمائندوں کے ذریعے مومنین سے رابطہ رکھا۔ ہارون الرشید آپ کی عزت اور مقبولیت سے ڈرتا تھا، اس لیے گرفتار کر کے ایک قید خانے سے دوسرے میں منتقل کرتا رہا۔"),
+      part(QUALITIES, "قید میں دن روزے میں اور رات سجدوں میں گزرتی۔ قرآن ایسی خوش آواز سے پڑھتے کہ سننے والے ٹھہر جاتے۔"),
+      part("شہادت", "بغداد کے قید خانے میں آپ کو زہر دیا گیا۔ جنازہ زنجیروں سمیت پل پر رکھا گیا۔ پھر مومنین نے احترام سے کاظمین میں دفن کیا۔"),
+      part(BOND, "جب غصہ آئے تو امام کاظم ﵇ کو یاد کیجیے۔ معاف کر دینا ہی ان سے محبت کی خوبصورت نشانی ہے۔"),
+    ],
   },
   "imam-raza": {
-    facts: [born("11 Dhul Qadah, 148 AH", "Madinah"), martyred("Last day of Safar, 203 AH", "Poisoned in Tus"), rests("Mashhad, Iran", "Imam Raza Shrine")],
-    manqabat: "Mubarak! On 11 Dhul Qadah the sun of Mashhad rose. Imam Kazim ﵇ was filled with happiness.\n\nThe golden dome shines, pigeons circle and pilgrims smile through happy tears. He is the guarantor who never says no. Say his name and your heart is already in his courtyard. Ya Imam Raza!",
-    noha: "He told his family, “Weep for me now,” as he left Madinah, for he would not come back.\n\nHe came out with his cloak over his head, holding his stomach, and lay on the bare floor in pain. No sister, no family, only his young son who came to hold him. O stranger of Tus, we weep for your loneliness.",
+    intro: "امام علی رضا ﵇ آٹھویں امام ہیں، جن کا روضہ مشہد میں کروڑوں دلوں کی پناہ ہے۔ علم ایسا کہ ”عالمِ آلِ محمد“ کہلائے، اور مہربانی ایسی کہ غلاموں کو ساتھ بٹھا کر کھانا کھاتے۔ مامون نے آپ کو مدینہ سے دور بلا کر ولی عہدی قبول کرنے پر مجبور کیا۔ وطن سے دور ہی زہر سے شہید ہوئے، اسی لیے آپ کو ”غریب الغرباء“ کہا جاتا ہے۔",
+    verse: GRACE,
+    facts: [born("۱۱ ذیقعدہ ۱۴۸ ہجری، مدینہ"), martyred("آخر صفر ۲۰۳ ہجری، زہر سے"), rests("مشہد، ایران")],
+    sections: [
+      part("مدینہ سے خراسان", "رخصت ہوتے ہوئے آپ نے گھر والوں سے فرمایا کہ مجھ پر رو لو، کیونکہ میں واپس نہ آؤں گا۔ نیشاپور میں ہزاروں لوگوں کو حدیثِ سلسلۃ الذہب سنائی: اللہ فرماتا ہے ”لا الٰہ الا اللہ میرا قلعہ ہے“، اور امام ﵇ نے فرمایا کہ اس کی شرطیں ہیں، اور میں ان شرطوں میں سے ہوں۔"),
+      part("علمی مناظرے", "مامون کے دربار میں مختلف مذاہب کے علماء سے گفتگو کی اور ہر ایک کو اس کی اپنی کتاب سے دلیل دی۔"),
+      part(BOND, "آپ ﵇ نے اپنے صحابی ریان سے فرمایا کہ اگر کسی چیز پر رونا آئے تو حسین ﵇ پر روؤ۔ مشہد نہ جا سکیں تو یہیں سے سلام بھیجیے: السلام علیک یا علی بن موسیٰ الرضا۔"),
+    ],
   },
   "imam-taqi": {
-    facts: [born("10 Rajab, 195 AH", "Madinah"), martyred("30 Dhul Qadah, 220 AH", "Poisoned, at 25"), rests("Kazimayn, Iraq", "Beside his grandfather")],
-    manqabat: "Mubarak! On 10 Rajab the child of blessing arrived, and Imam Raza ﵇ kept watch by his cradle with love.\n\nYoung in years and an ocean in knowledge, he is al-Jawad, whose giving never ends. Ask for your daily bread with joy. The generous one loves to give!",
-    noha: "A young man of twenty-five, poisoned by the one who shared his home.\n\nHe burned inside and called for water, and the door was shut. Alone, thirsty, far from his little son, he thought of Hussain ﵇ and closed his eyes. So young, O Jawad, so young. Our tears are the water you were denied.",
+    intro: "امام محمد تقی ﵇ نویں امام ہیں، جن کا لقب ”جواد“ یعنی بہت سخی ہے۔ تقریباً آٹھ برس کی عمر میں امامت ملی، جیسے اللہ نے حضرت عیسیٰ ﵇ کو گہوارے میں نبوت عطا کی۔ کم سنی میں بڑے بڑے علماء آپ کے علم کے سامنے خاموش ہو گئے۔ صرف پچیس برس کی عمر میں زہر سے شہید ہوئے۔ مختصر زندگی، مگر علم اور سخاوت سے بھرپور۔",
+    verse: GRACE,
+    facts: [born("۱۰ رجب ۱۹۵ ہجری، مدینہ"), martyred("آخر ذیقعدہ ۲۲۰ ہجری، زہر سے"), rests("کاظمین، عراق")],
+    sections: [
+      part("علم کا امتحان", "عباسی دربار میں قاضی یحییٰ بن اکثم نے آپ سے احرام میں شکار کا مسئلہ پوچھا۔ امام ﵇ نے اس سوال کی اتنی صورتیں بیان کیں کہ وہ حیران رہ گیا اور دربار آپ کے علم کا قائل ہو گیا۔"),
+      part(QUALITIES, "ضرورت مندوں کی مدد کرنا آپ کی پہچان تھی۔ دور دور سے لوگ اپنے مسائل لے کر آتے اور مطمئن ہو کر لوٹتے۔"),
+      part(BOND, "امام جواد ﵇ نوجوانوں کے لیے روشن مثال ہیں کہ کم عمری میں بھی علم اور کردار سے بلند مقام ملتا ہے۔"),
+    ],
   },
   "imam-naqi": {
-    facts: [born("15 Dhul Hijjah, 212 AH", "Near Madinah"), martyred("3 Rajab, 254 AH", "Poisoned in Samarra"), rests("Samarra, Iraq", "Al-Askari Shrine")],
-    manqabat: "Mubarak! In the days of Dhul Hijjah, near Ghadir, came the guide al-Hadi, pure and noble.\n\nHe taught us how to greet the whole family with Ziyarat Jamia. Recite it and feel yourself standing among them, honoured and welcomed. Blessed are those who are guided by Naqi ﵇!",
-    noha: "Torn from the city of his grandfather, he left his home with soldiers around him.\n\nThey lodged him first in a place for beggars. They made him stand in a drunken court. Year after year he was watched, until poison came. His son walked behind the bier with his collar torn in grief. O Hadi, what did you not suffer?",
+    intro: "امام علی نقی ہادی ﵇ دسویں امام ہیں۔ عباسی حکومت نے آپ کو نانا کے شہر مدینہ سے جدا کر کے سامرہ میں سخت نگرانی میں رکھا۔ پھر بھی آپ نے نہایت حکمت سے مومنین کی رہنمائی کی۔ آپ کی سکھائی ہوئی ”زیارتِ جامعہ کبیرہ“ اہلِ بیت ﵈ کی معرفت کا سمندر ہے۔ ہدایت دینے والے، اسی لیے ”ہادی“ کہلائے۔",
+    verse: SORROW,
+    facts: [born("۱۵ ذی الحجہ ۲۱۲ ہجری، مدینہ کے قریب"), martyred("۳ رجب ۲۵۴ ہجری، زہر سے"), rests("سامرہ، عراق")],
+    sections: [
+      part(LIFE, "متوکل عباسی اہلِ بیت ﵈ سے سخت دشمنی رکھتا تھا، یہاں تک کہ امام حسین ﵇ کی قبر کی زیارت سے روکتا تھا۔ امام ﵇ نے ان حالات میں وکیلوں کا نظام مضبوط کیا، تاکہ دور دراز کے مومنین اپنے امام سے جڑے رہیں۔"),
+      part(QUALITIES, "ایک رات آپ کو متوکل کی محفل میں لایا گیا تو آپ نے دنیا کی بے وفائی اور قبر کی یاد کے ایسے شعر پڑھے کہ محفل رو پڑی۔"),
+      part(BOND, "زیارتِ جامعہ پڑھیے اور سمجھیے کہ ہمارے آئمہ کا مقام کیا ہے۔ معرفت سے محبت گہری ہوتی ہے۔"),
+    ],
   },
   "imam-askari": {
-    facts: [born("8 Rabi al-Thani", "232 AH, Madinah"), martyred("8 Rabi al-Awwal, 260 AH", "Poisoned in Samarra"), rests("Samarra, Iraq", "Al-Askari Shrine")],
-    manqabat: "Mubarak! On 8 Rabi al-Thani came the father of our awaited hope.\n\nThrough him Allah gave us the Imam of our time. That alone fills every heart with gladness! Send him your salam and your love. The house of Askari is the house of the promise.",
-    noha: "Behind guards and walls he spent his days, and could not even show his own son to the world.\n\nAt twenty-eight the poison did its work. His hands trembled so that he could not hold the cup, and a child of five gave him water. Then that child was an orphan. O Imam of our time, we share your tears.",
+    intro: "امام حسن عسکری ﵇ گیارہویں امام اور امامِ زمانہ ﵇ کے والد ہیں۔ عسکر یعنی فوجی چھاؤنی کے علاقے میں قید و نگرانی کی زندگی گزاری، اسی لیے ”عسکری“ کہلائے۔ پہرے اتنے سخت تھے کہ اپنے بیٹے کو صرف خاص مومنین کو دکھا سکے۔ آپ نے امت کو غیبت کے زمانے کے لیے تیار کیا۔ صرف اٹھائیس برس کی عمر میں شہید ہوئے۔",
+    verse: SORROW,
+    facts: [born("۸ ربیع الثانی ۲۳۲ ہجری، مدینہ"), martyred("۸ ربیع الاول ۲۶۰ ہجری، زہر سے"), rests("سامرہ، عراق")],
+    sections: [
+      part(LIFE, "مختصر امامت میں آپ نے خطوط اور نمائندوں کے ذریعے مومنین کی تربیت کی، ان کی مالی مدد کی اور شبہات دور کیے۔"),
+      part("غیبت کی تیاری", "آپ نے مومنین کو سمجھایا کہ میرے بعد میرا بیٹا حجتِ خدا ہوگا اور لوگوں کی نظروں سے پوشیدہ رہے گا۔ دین کے معاملات میں قابلِ اعتماد علماء اور نمائندوں سے رجوع کرنا ہوگا۔"),
+      part(BOND, "امام عسکری ﵇ کو پرسہ دینے کا بہترین طریقہ یہ ہے کہ ہم ان کے فرزند، امامِ زمانہ ﵇ کو یاد رکھیں۔"),
+    ],
   },
   "imam-mahdi": {
-    facts: [born("15 Shaban, 255 AH", "Samarra"), { label: "Today", value: "Alive, in occultation", note: "Major occultation since 329 AH" }, { label: "Our hope", value: "He will return", note: "To fill the earth with justice" }],
-    manqabat: "Mubarak! The night of 15 Shaban is bright with lamps and sweets. The promised one is born!\n\nHe is alive! He knows us, prays for us and will come. Justice will flower, tears will dry and the earth will smile. Lift your hands in joy and hope: Al-ajal, ya Sahib al-Zaman!",
-    noha: "Another Friday has passed, and still you have not come. Where are you, O son of Fatima?\n\nYou walk among us and we do not know you. You weep blood for your grandfather, for your aunt’s tied hands, for the baby of Karbala. And we add to your sorrow with our sins. Forgive us, Master, and come.",
+    intro: "امام مہدی ﵇ بارہویں امام اور اس زمانے کے امام ہیں۔ آپ زندہ ہیں اور اللہ کے حکم سے پردۂ غیب میں ہیں، جیسے بادلوں کے پیچھے سورج، جس کی روشنی پھر بھی ملتی رہتی ہے۔ رسولِ خدا ﵌ نے خوش خبری دی کہ آپ زمین کو عدل و انصاف سے اسی طرح بھر دیں گے جس طرح وہ ظلم سے بھر چکی ہوگی۔ ہر مظلوم کی امید، ہر دعا کی آرزو آپ کا ظہور ہے۔",
+    verse: LOVE,
+    facts: [born("۱۵ شعبان ۲۵۵ ہجری، سامرہ"), { label: "آج", value: "زندہ ہیں، پردۂ غیب میں" }, { label: "ہماری امید", value: "ظہور اور عدل کا قیام" }],
+    sections: [
+      part("غیبتِ صغریٰ", "۲۶۰ سے ۳۲۹ ہجری تک آپ چار خاص نائبوں کے ذریعے مومنین سے رابطہ رکھتے تھے، اور لوگوں کے سوالوں کے جواب ملتے تھے۔"),
+      part("غیبتِ کبریٰ", "۳۲۹ ہجری سے لمبی غیبت کا زمانہ ہے۔ اس دور میں دین کی رہنمائی کے لیے پرہیزگار فقہاء سے رجوع کیا جاتا ہے۔"),
+      part(BOND, "انتظار ہاتھ پر ہاتھ رکھ کر بیٹھنا نہیں، خود کو اچھا بنانا ہے۔ ہر صبح دعائے عہد، ہر وقت دعائے فرج، اور ہر کام میں یہ خیال کہ میرے امام مجھے دیکھ رہے ہیں۔ العجل یا صاحب الزمان!"),
+    ],
   },
   ahlulbayt: {
-    manqabat: "What a blessing to love the family Allah Himself made pure! (Quran 33:33)\n\nOn the day of the cloak, the Prophet ﵌, Ali, Fatima, Hasan and Hussain ﵈ gathered under one sheet, and the Verse of Purity came. Their love is our joy, our honour and our hope of Paradise.",
-    noha: "The house where angels visited was set on fire. The mother was wounded, the father struck in prayer, one son poisoned, one slain thirsty.\n\nThis is how the world repaid the Prophet ﵌. Which wound shall we weep for first?",
+    intro: "اہلِ بیت ﵈ یعنی رسولِ خدا ﵌ کا پاکیزہ گھرانا۔ ایک دن آپ نے علی، فاطمہ، حسن اور حسین ﵈ کو ایک چادر کے نیچے جمع کیا اور دعا کی، تو آیتِ تطہیر اتری کہ اللہ نے ان سے ہر ناپاکی کو دور رکھا ہے۔ ان سے محبت اجرِ رسالت ہے۔ یہ وہ گھر ہے جس سے علم، سخاوت، صبر اور قربانی کی روشنی پوری دنیا میں پھیلی۔",
+    verse: LOVE,
+    sections: [
+      part("قرآن کی گواہی", "آیتِ تطہیر (سورۂ احزاب، آیت ۳۳)، آیتِ مودت (سورۂ شوریٰ، آیت ۲۳) اور آیتِ مباہلہ (سورۂ آلِ عمران، آیت ۶۱) اہلِ بیت ﵈ کی عظمت بیان کرتی ہیں۔"),
+      part("حدیثِ ثقلین", "رسولِ خدا ﵌ نے فرمایا: ”میں تم میں دو گراں قدر چیزیں چھوڑ رہا ہوں: اللہ کی کتاب اور میری عترت، میرے اہلِ بیت۔ جب تک ان دونوں کو تھامے رہو گے، کبھی گمراہ نہ ہو گے۔“"),
+      part(BOND, "محبت کا مطلب پیروی ہے۔ ان کی خوشی میں خوش ہونا، ان کے غم میں غمگین ہونا، اور ان کے بتائے ہوئے راستے پر چلنا۔"),
+    ],
   },
   "karbala-azadari": {
-    manqabat: "We are blessed to be mourners and lovers of Hussain ﵇! His gathering joins hearts, feeds the hungry and teaches courage.\n\nKarbala won. Truth stands tall, and the name of Hussain ﵇ is loved in every land.",
-    noha: "The sand is still red in our hearts. A cradle, a water-skin, an empty saddle, a burning tent.\n\nBeat your chest and let the tears come. Fatima ﵍ is mourning, and we have come to mourn with her.",
+    intro: "کربلا صرف ایک جنگ نہیں، حق اور باطل کے فرق کی ہمیشہ زندہ رہنے والی کہانی ہے۔ عزاداری اس کہانی کو دل میں زندہ رکھنے کا نام ہے۔ مجلس، ماتم، نوحہ اور سبیل ہمیں رسول ﵌ کے گھرانے کا غم بانٹنا سکھاتے ہیں۔ یہ غم مایوس نہیں کرتا، بلکہ دل کو پاک اور حوصلے کو بلند کرتا ہے۔ جہاں حسین ﵇ کا ذکر ہو، وہاں محبت جاگ اٹھتی ہے۔",
+    verse: ["جو چشم غم شہ میں سدا روتی ہے", "ہر لمحہ فزوں اس میں ضیا ہوتی ہے", "اشک غم شبیر کا رتبہ دیکھو", "یاں اشک کا قطرہ ہے وہاں موتی ہے"],
+    sections: [
+      part("عزاداری کی بنیاد", "کربلا کے بعد حضرت زینب ﵍ اور امام زین العابدین ﵇ نے شہداء کا ذکر زندہ رکھا۔ آئمہ ﵈ محرم میں غمگین رہتے، شاعروں سے مرثیہ سنتے اور رونے والوں کے لیے دعا کرتے تھے۔"),
+      part("اربعین", "شہادت کے چالیسویں دن لاکھوں مومنین پیدل کربلا جاتے ہیں۔ راستے بھر اجنبی لوگ ایک دوسرے کو کھانا کھلاتے اور خدمت کرتے ہیں۔"),
+      part(BOND, "عزاداری کا حق یہ ہے کہ مجلس سے اٹھیں تو پہلے سے بہتر انسان ہوں: نماز کے پابند، سچے، اور مظلوم کے ساتھی۔"),
+    ],
   },
   "faith-and-more": {
-    manqabat: "Faith is a gift that makes life bright. Here are words of hope, love and good manners in the path of the Ahlul Bayt ﵈.\n\nBe thankful, be kind and smile: you have been guided to love them.",
-    noha: "Life is short and the grave is near. What will we take with us?\n\nLet these words soften the heart, bring a tear of repentance and turn us back to Allah through the sorrow of the Ahlul Bayt ﵈.",
+    intro: "ایمان وہ دولت ہے جو زندگی کو معنی دیتی ہے۔ اس حصے میں وہ کلام ہے جو امید، توبہ، اچھے اخلاق اور آخرت کی یاد دلاتا ہے۔ اہلِ بیت ﵈ نے سکھایا کہ دین صرف عبادت کا نام نہیں، بلکہ سچ بولنے، ماں باپ کی خدمت کرنے اور دوسروں کے کام آنے کا نام بھی ہے۔ دنیا چند روز کی ہے، اچھا عمل ہی ساتھ جائے گا۔",
+    verse: ["غفلت میں نہ کھو عمر کہ پچھتائے گا", "رونا ہی غم شاہ میں کام آئے گا", "اسباب تعلق سے نہ بھر دل اپنا", "چلتے ہوئے سب کچھ یہیں رہ جائے گا"],
+    sections: [
+      part("اہلِ بیت ﵈ کی نصیحت", "امام علی ﵇ کا قول ہے کہ لوگوں کے ساتھ ایسے رہو کہ مر جاؤ تو تم پر روئیں اور زندہ رہو تو تم سے ملنے کے مشتاق ہوں۔ (نہج البلاغہ، حکمت ۱۰)"),
+      part("توبہ اور امید", "اللہ فرماتا ہے: ”اللہ کی رحمت سے مایوس نہ ہو۔“ (سورۂ زمر، آیت ۵۳)۔ ہر دن واپس پلٹنے کا نیا موقع ہے۔"),
+      part(BOND, "محبتِ اہلِ بیت ﵈ کا رنگ ہمارے گھر، ہمارے بازار اور ہماری زبان میں نظر آنا چاہیے۔"),
+    ],
   },
 };

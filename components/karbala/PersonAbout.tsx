@@ -1,39 +1,60 @@
+import Link from "next/link";
 import { BIOGRAPHIES } from "@/lib/biographies";
 import type { RecitationType } from "@/lib/recitations-data";
 
-/**
- * A few lines about the personality, set straight onto the page: the words, then a small
- * life line from birth to resting place. Blood red for Noha, green for Manqabat.
- */
+/** Blood red for Noha, green for Manqabat. */
+export const accentFor = (type: RecitationType) =>
+  type === "noha" ? "[--accent:#8E1414] dark:[--accent:#E2574C]" : "[--accent:#1C5B3C] dark:[--accent:#5FB88A]";
+
+/** Mir Anis's lines, two to a row on wide screens. */
+export function AnisVerse({ lines }: { lines: string[] }) {
+  return (
+    <figure className="mt-7 max-w-2xl mx-auto border-y border-[var(--hairline)] py-4 text-center">
+      <blockquote className="font-urdu text-xl sm:text-2xl text-[var(--accent)]">
+        {lines.map((line) => (
+          <p key={line}>{line}</p>
+        ))}
+      </blockquote>
+      <figcaption className="font-urdu text-sm text-[var(--muted)]">میر ببر علی انیسؔ</figcaption>
+    </figure>
+  );
+}
+
+/** The life line: birth, martyrdom and resting place. */
+export function LifeFacts({ facts }: { facts: { label: string; value: string }[] }) {
+  return (
+    // On a phone one under another; on wider screens side by side
+    <dl className="mt-7 max-w-3xl mx-auto flex flex-col sm:flex-row sm:justify-center gap-4 sm:gap-8 text-center">
+      {facts.map((f) => (
+        <div key={f.label} className="sm:flex-1">
+          <dt className="font-urdu text-sm text-[var(--accent)]">{f.label}</dt>
+          <dd className="font-urdu text-base text-[var(--ink)]">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** The introduction above the recitations, the same for Noha and Manqabat. */
 export default function PersonAbout({ slug, type }: { slug: string; type: RecitationType }) {
   const about = BIOGRAPHIES[slug];
   if (!about) return null;
-  const accent =
-    type === "noha"
-      ? "[--accent:#8E1414] dark:[--accent:#E2574C]"
-      : "[--accent:#1C5B3C] dark:[--accent:#5FB88A]";
 
   return (
-    <section aria-label="Short life" className={`px-6 sm:px-10 pt-10 sm:pt-14 ${accent}`}>
-      <p className="max-w-2xl mx-auto whitespace-pre-line text-center text-pretty font-editorial text-[1.05rem] sm:text-xl leading-relaxed text-[var(--ink)]">
-        {about[type]}
+    <section lang="ur" dir="rtl" aria-label="تعارف" className={`px-6 sm:px-10 pt-10 sm:pt-14 ${accentFor(type)}`}>
+      <p className="font-urdu max-w-2xl mx-auto line-clamp-[10] text-center text-pretty text-lg sm:text-xl text-[var(--ink)]">
+        {about.intro}
       </p>
-      {about.facts && (
-        // On a phone the line runs downwards; on wider screens, across
-        <ol className="mt-7 sm:mt-9 w-fit sm:w-full max-w-3xl mx-auto sm:grid sm:grid-cols-3">
-          {about.facts.map((f, i) => (
-            <li key={f.label} className="relative pl-6 pb-5 last:pb-0 sm:px-3 sm:pb-0 sm:pt-6 sm:text-center">
-              {i < about.facts!.length - 1 && (
-                <span aria-hidden className="absolute bg-[var(--accent)] opacity-30 left-[3.5px] top-2 -bottom-2 w-px sm:left-1/2 sm:top-[3.5px] sm:bottom-auto sm:w-full sm:h-px" />
-              )}
-              <span aria-hidden className="absolute left-0 top-1.5 sm:left-1/2 sm:top-0 sm:-translate-x-1/2 w-2 h-2 rotate-45 bg-[var(--accent)]" />
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">{f.label}</span>
-              <span className="mt-0.5 block text-sm font-semibold text-[var(--ink)]">{f.value}</span>
-              {f.note && <span className="block text-xs text-[var(--muted)]">{f.note}</span>}
-            </li>
-          ))}
-        </ol>
-      )}
+      <p className="mt-3 text-center">
+        <Link
+          href={`/recitation/${type}/${slug}/about`}
+          className="font-urdu inline-block text-lg text-[var(--accent)] underline underline-offset-8"
+        >
+          مزید پڑھیے
+        </Link>
+      </p>
+      <AnisVerse lines={about.verse} />
+      {about.facts && <LifeFacts facts={about.facts} />}
     </section>
   );
 }

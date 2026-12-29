@@ -1,55 +1,69 @@
 /**
- * A life in three arches, like the niches of a shrine: where it began, how it ended and where
- * the visitor goes today. Each has its own sign and colour, so it stays in the memory.
+ * A life at a glance, in one row on every screen: the day of birth, the day of martyrdom and
+ * the resting place, set as large gold, red and green on one dark plate so they stay in mind.
  */
 type Fact = { label: string; value: string };
 
-// A dawn star for birth, a drop for martyrdom, a crescent for passing and a dome for the grave
-const SIGNS: Record<string, { colour: string; icon: React.ReactNode }> = {
-  ولادت: {
-    colour: "[--tone:var(--gold)]",
-    icon: <path d="M12 2l2.2 4.7L19 5l-1.7 4.8L22 12l-4.7 2.2L19 19l-4.8-1.7L12 22l-2.2-4.7L5 19l1.7-4.8L2 12l4.7-2.2L5 5l4.8 1.7z" />,
-  },
-  شہادت: {
-    colour: "[--tone:#9E1B1B] dark:[--tone:#E2574C]",
-    icon: <path d="M12 2.5C9 7.5 5.5 11 5.5 15a6.5 6.5 0 0 0 13 0c0-4-3.5-7.5-6.5-12.5z" />,
-  },
-  وفات: {
-    colour: "[--tone:#9E1B1B] dark:[--tone:#E2574C]",
-    icon: <path d="M20 15.5A9 9 0 0 1 8.500 4a9 9 0 1 0 11.5 11.500z" />,
-  },
-  مدفن: {
-    colour: "[--tone:#1C5B3C] dark:[--tone:#5FB88A]",
-    icon: <path d="M11.4 1.5h1.2V4c3 1.600 5.900 4 5.900 7.500 0 1.300-.400 2.500-1.100 3.500H19v7h-4.500v-3.500a2.500 2.500 0 0 0-5 0V22H5v-7h1.600a6 6 0 0 1-1.100-3.500C5.500 8 8.400 5.600 11.400 4z" />,
-  },
-};
-const OTHER = { colour: "[--tone:var(--gold)]", icon: SIGNS["ولادت"].icon };
+const GOLD = "text-[#E0B865]";
+const RED = "text-[#F0685C]";
+const GREEN = "text-[#6CC79A]";
+const COLOURS: Record<string, string> = { ولادت: GOLD, شہادت: RED, وفات: RED, مدفن: GREEN };
 
-export default function LifeFacts({ facts }: { facts: Fact[] }) {
+/** Splits "۲۱ رمضان ۴۰ ہجری، ..." into the day, the month and what is left to say. */
+function read(value: string) {
+  const [first, ...rest] = value.split("، ");
+  // A number followed by "ہجری" is a year, not a day
+  const dated = first.match(/^([۰-۹]+(?!\s*ہجری)|آخر)\s+(.+)$/);
+  if (!dated) return { day: null, main: first, notes: rest };
+  const [, day, after] = dated;
+  const year = after.match(/^(.+?)\s+([۰-۹]+ ہجری)$/);
+  return { day, main: year ? year[1] : after, notes: year ? [year[2], ...rest] : rest };
+}
+
+/** Where there is no day to show: a dome for a grave, otherwise an eight-pointed star. */
+function Sign({ grave }: { grave: boolean }) {
   return (
-    // On a phone one below another, joined by a thread; on wider screens side by side
-    <dl dir="rtl" lang="ur" className="mt-8 mx-auto max-w-[17rem] sm:max-w-3xl flex flex-col sm:flex-row sm:items-stretch">
-      {facts.map((f, i) => {
-        const { colour, icon } = SIGNS[f.label] ?? OTHER;
-        // The first part is the thing to remember (the date or the place); the rest explains it
-        const [main, ...rest] = f.value.split("، ");
+    <svg viewBox="0 0 24 24" aria-hidden className="h-7 w-7 sm:h-9 sm:w-9 fill-none stroke-current stroke-[1.3] [stroke-linejoin:round] [stroke-linecap:round]">
+      {grave ? (
+        <path d="M12 2v3M12 5c-1 2-6 3.500-6 8.500 0 1.300.3 2.200.8 3h10.4c.5-.8.800-1.700.8-3C18 8.500 13 7 12 5zM4 22v-5.500h16V22M2.500 22h19M10 22v-2a2 2 0 0 1 4 0v2" />
+      ) : (
+        <path d="M5.600 5.600h12.800v12.800H5.600zM12 3l9 9-9 9-9-9z" />
+      )}
+    </svg>
+  );
+}
+
+/** `full` adds the year, the place and other small lines; without it the plate stays short. */
+export default function LifeFacts({ facts, full = false }: { facts: Fact[]; full?: boolean }) {
+  return (
+    <dl
+      dir="rtl"
+      lang="ur"
+      className="mt-6 mx-auto flex max-w-2xl overflow-hidden rounded-2xl border border-[#D1A954]/45 bg-[linear-gradient(180deg,#1C1512,#0F0B0A)] shadow-[var(--card-shadow-hover)]"
+    >
+      {facts.map((f) => {
+        const { day, main, notes } = read(f.value);
         return (
-          <div key={f.label} className={`flex flex-col sm:flex-row sm:flex-1 sm:basis-0 ${colour}`}>
-            {i > 0 && (
-              <span aria-hidden className="self-center h-6 w-px sm:h-px sm:w-4 bg-[var(--gold)] opacity-60" />
-            )}
-            <div className="relative flex-1 flex flex-col items-center rounded-t-[999px] rounded-b-xl border border-[var(--card-border)] bg-[var(--card)] px-4 pt-5 pb-5 text-center shadow-[var(--card-shadow)]">
-              {/* The inner line of the arch */}
-              <span aria-hidden className="absolute inset-1.5 rounded-t-[999px] rounded-b-lg border border-[var(--tone)] opacity-30" />
-              <span aria-hidden className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--tone)] shadow-md ring-4 ring-[color-mix(in_srgb,var(--tone)_18%,transparent)]">
-                <svg viewBox="0 0 24 24" className="h-6 w-6 fill-[var(--card)]">{icon}</svg>
+          <div
+            key={f.label}
+            className={`relative flex min-w-0 flex-1 basis-0 flex-col items-center px-1.5 sm:px-4 pt-1.5 pb-2.5 text-center [&+&]:border-r [&+&]:border-[#D1A954]/25 ${COLOURS[f.label] ?? GOLD}`}
+          >
+            <dt className="font-urdu text-sm sm:text-base">{f.label}</dt>
+            <dd className="flex w-full flex-col items-center">
+              <span className="flex h-10 sm:h-12 items-center justify-center">
+                {day ? (
+                  <span className={`font-urdu !leading-none ${day === "آخر" ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl"}`}>{day}</span>
+                ) : (
+                  <Sign grave={f.label === "مدفن"} />
+                )}
               </span>
-              <dt className="font-urdu mt-3 text-base text-[var(--tone)]">{f.label}</dt>
-              <dd className="relative flex flex-col items-center">
-                <span className="font-urdu text-2xl text-[var(--ink)]">{main}</span>
-                {rest.length > 0 && <span className="font-urdu text-sm text-[var(--muted)]">{rest.join("، ")}</span>}
-              </dd>
-            </div>
+              <span className={`font-urdu text-[#F5EFE6] text-balance ${main.length > 18 ? "text-sm sm:text-lg" : "text-base sm:text-xl"}`}>{main}</span>
+              {full && notes.map((n) => (
+                <span key={n} className="font-urdu text-xs sm:text-sm text-[#F5EFE6]/60 text-balance">{n}</span>
+              ))}
+            </dd>
+            {/* A short stroke of the column's colour along the foot */}
+            <span aria-hidden className="absolute bottom-0 h-[3px] w-10 rounded-t-full bg-current" />
           </div>
         );
       })}

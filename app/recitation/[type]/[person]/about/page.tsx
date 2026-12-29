@@ -70,7 +70,7 @@ export default async function PersonLifePage(props: Props) {
         <div className="max-w-2xl mx-auto">
           <p className="font-urdu text-xl text-pretty">{about.intro}</p>
           <AnisVerse lines={about.verse} />
-          {about.facts && <LifeFacts facts={about.facts} />}
+          {about.facts && <LifeFacts facts={about.facts} full />}
 
           {about.sections.map((s) => (
             <section key={s.heading} className="mt-9">
